@@ -1,7 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the research article and identify the edition used."
+message: "Please cite this archived research package when using the article, data or software."
 title: "Gap-Modulated Weights on a Log-Density Alphabet under an Equalised Amplitude Budget: Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls"
 authors:
   - family-names: "Carvalho"
     given-names: "Levi Monteiro de"
 version: "2026-12-17-r2"
+type: software
+doi: "10.5281/zenodo.25364674"
+repository-code: "https://github.com/levimonteiro-lab/paper-a-gap-modulated-weights"
+url: "https://zenodo.org/records/25364674"
+date-released: 2026-12-18

@@ -2,6 +2,8 @@
 
 **Levi Monteiro de Carvalho · Research edition of 17 December 2026 · Revision 2**
 
+[**DOI 10.5281/zenodo.25364674**](https://doi.org/10.5281/zenodo.25364674) · [Archived release](https://github.com/levimonteiro-lab/paper-a-gap-modulated-weights/releases/tag/2026-12-17-r2) · [Research partnerships](#research-partnerships)
+
 How much of the difference in a triad score survives when the weights stay the same and only their assignment changes? At 100 primes and _k_ = −0.5 the score is 0.3908 with uniform weights and 0.2246 with the natural assignment. The mean over 1,000 reassignments of the finished weights is 0.2747. Reassigning the raw gaps before constructing the weights gives a different comparison, with a mean of 0.1208 over 50 draws.
 
 **Reading the amplitude budget** · [Guide and worked example](checks/budget/README.md) · [Main article, p. 8](PaperA_core.pdf#page=8). Under the same budget the uniform-to-gap energy ratio is 0.913643 on 30 probes and 1.012240 in the continuous long-time mean. The exact triad score is unchanged by a positive overall rescaling of a profile.
@@ -62,6 +64,10 @@ The build resolves cross-volume labels together. It replaces the four PDFs and r
 
 ## Citation and permissions
 
-Please cite Levi Monteiro de Carvalho and the version you used. [CITATION.cff](CITATION.cff) provides the citation metadata for this research edition.
+Cite the [archived research package](https://doi.org/10.5281/zenodo.25364674) for the specific version used in this study. Zenodo registered the article, supporting volumes, data and software together as a software release. The [DOI for all versions](https://doi.org/10.5281/zenodo.25364673) identifies the project across releases.
+
+Carvalho, L. M. de (2026). *Gap-Modulated Weights on a Log-Density Alphabet under an Equalised Amplitude Budget: Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls* (2026-12-17-r2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25364674
+
+[CITATION.cff](CITATION.cff) provides the machine-readable citation. The main branch adds these citation details after archiving. The scientific files match the release.
 
 © 2026 Levi Monteiro de Carvalho. All rights reserved in the author's original material. This repository grants no express copyright or patent licence. Third-party materials remain subject to their respective terms.
