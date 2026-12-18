@@ -1,0 +1,70 @@
+{
+  "source_hashes_checked": 37,
+  "resultant_lengths": {
+    "gap": [
+      0.9476627816321884,
+      0.03253078382980613
+    ],
+    "uniform": [
+      0.9307600589029238,
+      0.01938033760974654
+    ],
+    "shuffle": [
+      0.8926078536646259,
+      0.09546983412786406
+    ]
+  },
+  "all_targets_three_delta_gap_below_uniform": {
+    "none": 40,
+    "logfreq": 40
+  },
+  "smallest_height_jitter_amplitude_count_of_40": 36,
+  "entropy_gap_minus_uniform": -0.034717523867437095,
+  "lambda_vs_prime_energy": {
+    "ratios": [
+      0.7456196775947643,
+      0.7108405147469221,
+      0.6868084245598042,
+      0.6638669392266254,
+      0.6641102188759361,
+      0.6537619898681657
+    ],
+    "mean": 0.6875012941453696,
+    "population_sd": 0.032059869954811714
+  },
+  "M2_seed_to_ratio": {
+    "137": 11.120489989970006,
+    "42": 50.77159619395457,
+    "999": 0.7339638479721934,
+    "2024": 32.51402112959991
+  },
+  "H2_mean_argmin": [
+    0.8,
+    0.7,
+    0.9
+  ],
+  "thomson_cells": {
+    "zeros_coldest": 31,
+    "dirichlet_hottest": 31,
+    "both": 29,
+    "zeros_below_random": 32
+  },
+  "thomson_packed_at_0.25": 158,
+  "desc_03_min_max_ratio": [
+    4.508419020795232,
+    26.433849319498073,
+    5.863219278769579
+  ],
+  "s3": {
+    "100": {
+      "below_one": 200,
+      "below_prime": 133,
+      "n": 200
+    },
+    "500": {
+      "below_one": 200,
+      "below_prime": 131,
+      "n": 200
+    }
+  }
+}

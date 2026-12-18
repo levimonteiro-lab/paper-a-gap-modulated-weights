@@ -1,0 +1,110 @@
+\section{Transfer protocols and scope}\label{sec:dyn-protocols}
+\paragraph{Relation to dynamical toys.}
+The index $R_\delta$ is a \emph{spectral} nonlinear diagnostic:
+it is computed from modal amplitudes induced by the weight vector
+on the prime spectrum, without integrating trajectories.
+By contrast, late-time kinetic energy and escape fractions in the
+$N$-body and Julia-type toys are \emph{dynamical} observables.
+The two layers answer different questions:
+
+\begin{itemize}
+  \item $R_\delta$ under $S1$ tests whether the ordered gap
+        architecture reduces near-resonant triad products relative
+        to the uniform baseline at fixed amplitude budget;
+        comparison to gap-multiset shuffles is protocol-dependent
+        (Section~\ref{sec:nonlin-S1-audit});
+  \item KE and escape record the trajectory-level response when the
+        same weights are inserted as forcing amplitudes; they are not
+        used to claim arithmetic confinement.
+\end{itemize}
+Neither layer replaces the other.  Spectral triad suppression under
+$S1$ can hold while dynamical toys remain near-degenerate in KE
+after the same budget equalisation; conversely, a dynamical
+difference without $S1$ cannot be attributed cleanly to arithmetic
+structure.  Toys are exploratory transfers; spectral claims rest on
+Dirichlet diagnostics and S1 triad audits
+(Section~\ref{sec:scope-dynamical}).
+
+
+\paragraph{Protocol layer for dynamical toys.}
+Every exploratory transfer (maps, continuum probes, later two-mode
+iterations inspired by REV2) is required to attach the same weight-side package used for
+$T(s)$: gap versus uniform versus shuffle, under both raw and equalised
+$S1$ budgets, reporting $R_E^{\mathrm{raw}}$, $R_E^{S1}$,
+$H_{\mathrm{spec}}^{S1}$, and log-frequency $R_\delta^{S1}$ only
+(one implementation: \texttt{R\_delta\_triad}, mode$=$log); a $k$-grid
+with the floor-validity gate $\le 20\%$; and a scale check in $N_p$
+in the spirit of Table~\ref{tab:scale-Np-canonical}.  Runner:
+\texttt{run\_protocol\_Ts\_style.py}.  Dynamical observables (escape, KE,
+solution entropy) remain separate and must not be identified with the
+canonical triad tables.
+
+\subsection{What early dynamical toys showed (without strict \(S1\))}\label{sec:early-dyn}
+
+Exploratory transfers---soft-gravity \(N\)-body, Thomson-type traps,
+Julia-type escape diagnostics, and short continuum probes
+(Section~\ref{app:dynamical-toys})---were initially run under raw or
+only partially controlled amplitude rules.  In that regime the outcome
+was inconclusive for arithmetic structure:
+
+\begin{enumerate}
+  \item In the two July paired runs (seed 137, prime and zero channels,
+        \(k=-0.5\)), activating \(\psi\) gave late kinetic-energy ratios
+        of 0.568 and 0.478 relative to the corresponding unregulated runs.
+        Section~\ref{app:dynamical-toys} gives the two horizons and the escape outcome.
+  \item Without an equalised budget, differences in late-time energy or
+        escape fraction could not be attributed cleanly to the ordering
+        of \((p_n,g_n)\) rather than to total injected amplitude.
+\end{enumerate}
+Those runs remain useful as stability checks (the filter can be inserted
+without immediate numerical collapse). Toys are exploratory transfers;
+spectral claims rest on Dirichlet diagnostics and S1 triad audits.
+In particular, they are not used as evidence for arithmetic confinement
+or for properties of \(T(s)\).
+
+\subsection{The auxiliary field \(\psi\)}
+\label{sec:psi-field}
+
+In the two particle runs of 27 July 2026 the scalar regulator starts
+at \(\psi_0=0.5\) in the active arm. At each step the executors use
+\begin{equation}
+  \psi_{n+1}=\max\!\left(0,\psi_n+\Delta t
+      \left[\frac{\alpha}{1+\sum_j\|\mathbf v_j\|^2}-\beta\psi_n\right]\right),
+  \qquad \mathbf d_i=-\psi_{n+1}s_F\,\mathbf v_i .
+ \label{eq:psi}
+\end{equation}
+For the common prime-plus-zero input let \(f\) be the mean absolute force
+component across particles and coordinates. The
+\href{evidence/dynamical_mvp/nbody_core.py}{soft-gravity executor}
+uses \(s_F=f\) for \(f>10^{-12}\), otherwise \(s_F=0.05\); the
+\href{evidence/dynamical_mvp/thomson_core.py}{Thomson executor} uses
+\(s_F=\max(f,0.05)\). In each case the regulator acts on the velocities.
+The later five-seed comparison kept it off. TRIAD's feedback to \(k\)
+and the separate \href{evidence/history/fields/casc02/run_casc02.py}{CASC field protocol}
+use their own update laws.
+
+\subsection{Potential utilisation}\label{sec:dyn-field-transfers}
+
+The same gap-modulated weights that organise the Dirichlet interference
+energy and reduce triad leakage under \(S1\) may be transferred as
+multiplicative amplitudes into nonlinear models (particle systems,
+iterative maps, or continuum equations).  Exploratory toys of this kind
+are recorded in Section~\ref{app:dynamical-toys}. At the canonical
+spectral anchor the ordered score lies below uniform. The rebuilt-gap and
+finished-weight permutation controls answer different questions
+(Section~\ref{sec:supp-perm-mean}). The equal-budget particle and map
+outputs gave small gap--uniform differences under their measured conditions.
+The four preregistered field comparisons had different outcomes.
+ZENV-01 met its tie criterion on the measured energy-variance contrast.
+CASC-01 gave an adverse result for the regulator on its designated metric.
+The stability checks blocked comparative adjudication in ZENV-03 and
+CASC-02. The field comparison in Section~\ref{sec:dyn-fields} identifies the checks, executor and observable in each case.
+Physical resonant instabilities and plasma applications remain proposed.
+
+Brief heuristic transfer remarks appear in Appendix~\ref{app:heuristic-gap-weights}.
+The spectral-slope transfer under arithmetic forcing is relegated to the
+archive file (Section~\ref{sec:spectral-attractor}).
+A semiclassical Thomson--arithmetic emission toy---classical prime motor
+coupled to a static zero-indexed probe response under a high-pressure gate---is
+developed in Section~\ref{sec:semiclassical-emission}.
+

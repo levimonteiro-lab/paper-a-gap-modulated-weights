@@ -1,0 +1,40 @@
+{
+  "source_files": 30,
+  "seeded_julia": {
+    "seed_rows": 40,
+    "summary_rows_recomputed": 56
+  },
+  "seeded_nbody": {
+    "seed_rows": 70,
+    "summary_rows_recomputed": 112
+  },
+  "band_matched_runs": 864,
+  "wall_fraction_at_least_one_quarter": 158,
+  "wall_by_N": {
+    "8": 0,
+    "16": 10,
+    "30": 148
+  },
+  "wall_by_drive": {
+    "dirichlet": 45,
+    "random_band": 41,
+    "riemann_zeros": 36,
+    "von_mangoldt": 36
+  },
+  "grids_below_fixed_zeta": {
+    "random": 23,
+    "gue": 18,
+    "blue_noise": 1
+  },
+  "long_stability_status_counts": {
+    "BLOW_WALL": 205,
+    "STABLE": 110
+  },
+  "rows_in_discrete_map_records": {
+    "mandelbrot_dual_panel": 7,
+    "continuum_logistic_forcing_min": 6,
+    "rev2_discrete_design": 6,
+    "rev2_discrete_second_var": 8
+  },
+  "five_seed_emission_correlations": "Documentary source; original report in archive/PaperA_supp.pdf."
+}

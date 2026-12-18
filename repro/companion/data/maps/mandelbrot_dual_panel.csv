@@ -1,0 +1,8 @@
+layer,N_p,N_z,k,floor_pct,S1_REF,RE_raw_gap,RE_S1_gap,H_S1_gap,H_S1_uni,H_S1_shuf_mean,Rd_S1_gap,Rd_S1_uni,Rd_S1_shuf_mean,Rd_S1_shuf_std,gap_lt_uni_Rd,shuf_lt_gap_Rd,Rdelta_impl,claim,norm,scheme,escape_frac,mean_escape,mean_field,mean_w,N_p_toy,width,height,max_iter
+Dirichlet_weight,100,30,-0.5,10.0,4.654459552017185,4.358240604823525,0.913642569116769,3.231042268791457,3.2788069651054417,3.2095647744075366,0.2246109210296277,0.39082282113678823,0.09802648861499066,0.035000775206045776,True,True,skeleton.R_delta_triad mode=log,weight layer only; family 0.225/0.391 at N_p=100,S1,gap_anchor,,,,,,,,
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,raw,gap,0.79,6.177215189873418,21.68,0.4369259086251742,24,160,120,80
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,raw,uniform,0.7933333333333333,6.16202731092437,21.421875,1.0,24,160,120,80
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,raw,shuffle,0.7890972222222222,6.225773169713638,21.784965277777776,nan,24,160,120,80
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,S1,gap,0.79,6.177215189873418,21.68,0.4369259086251742,24,160,120,80
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,S1,uniform,0.7896875,6.161060546102098,21.6903125,0.422248041623452,24,160,120,80
+Mandelbrot_toy,,,,,,,,,,,,,,,,,,toy escape; NOT canonical R_delta scale,S1,shuffle,0.7896180555555555,6.251793271821756,21.767083333333332,nan,24,160,120,80

@@ -1,0 +1,167 @@
+\section{Dynamical transfer experiments}
+\label{app:dynamical-toys}
+
+This section records the exploratory dynamical realisations that use the canonical gap weights as forcing amplitudes.
+Equation~\eqref{eq:psi} describes the July particle regulator. The map
+and field protocols below specify their own inputs and observables.
+
+\subsection{\(N\)-body soft-gravity MVP}
+\begin{itemize}
+  \item \(N=30\), shared initial conditions, moderate arithmetic amplitude.
+  \item For the paired prime-plus-zero runs at \(T=40\), \(k=-0.5\), seed 137,
+the \href{evidence/dynamical_mvp/nbody_mvp_fixed_n30_t40_seed137.txt}{recorded}
+late kinetic-energy ratio (on/off) is \(0.567946\). Both runs registered escape.
+  \item Ordered gap forcing is not clearly stronger than pure gravity; \(k=-0.5\) is not singled out as a kinetic-energy minimum.
+  \item A M\"obius channel produces only weak, non-monotonic changes.
+  \item Alternative weight assignments (uniform, logarithmic, random shuffle) yield late-time energies of the same order as ordered gaps; the logarithmic control is systematically hotter.
+\end{itemize}
+
+\subsection{Thomson-type trap}
+\begin{itemize}
+  \item \(N=20\).
+  \item Gap forcing is comparable to baseline and to random-gap controls.
+  \item For the paired prime-plus-zero runs at \(T=30\), \(k=-0.5\), seed 137,
+the \href{evidence/dynamical_mvp/thomson_mvp_fixed_n20_t30_seed137.txt}{recorded}
+late kinetic-energy ratio (on/off) is \(0.478367\).
+\end{itemize}
+
+A separate semiclassical emission spectrometry toy---Thomson power proxy
+coupled to a static Dirichlet filter on Riemann zeros under a high-pressure
+gate, with shuffle falsification---is developed in this companion
+(Section~\ref{sec:semiclassical-emission}).
+
+\subsection{Julia and Mandelbrot map probes}
+\label{app:julia-mandelbrot}
+
+Both measured maps use the floored gap law on prime modes. For
+\(g_2=1\) and subsequent preceding gaps, \(w_p=\max(0.05,1+k g_p/\ln p)\)
+before any arm-specific rescaling. Write
+\[
+  K_p(n,x,y)=\sin(n\ln p)\cos(2\pi x/p)
+            +i\cos(n\ln p)\sin(2\pi y/p).
+\]
+
+\paragraph{Julia escape diagnostic.}
+For \(z_n=x+iy\), the five-seed, 40-prime, 20-ordinate comparison used
+\[
+ z_{n+1}=z_n^2+c+0.02 A\sum_p \frac{w_p}{\sqrt p}\,K_p(n,x,y)
+      +0.01\sum_{j=1}^{20}\frac{Z_j(n,x,y)}{\sqrt j},
+\]
+\[
+ Z_j(n,x,y)=\sin(0.01n\gamma_j+\gamma_j x/50)
+          +i\cos(0.01n\gamma_j+\gamma_j y/50).
+\]
+Here \(c=-0.8+0.156i\), and \(A=1\) in Table~\ref{tab:s1-decoupling-dyn}.
+The global prime scale \(A\) leaves the ordinate term fixed.
+The \href{evidence/history/receivers/tests_gap_toys/common/julia_core.py}{Julia recurrence}
+and its \href{evidence/history/receivers/tests_gap_toys/A_julia/run_julia_gap.py}{profile settings}
+specify both channels. The fixed profiles share the same escape field across
+seeds within each profile; the rebuilt-gap shuffle changes the profile. The table also
+retains the exponential-gap RMS arm.
+
+\paragraph{Mandelbrot parameter scan.}
+For the 24-mode panel \(z_0=0\), \(c=x+iy\) varies across a \(160\times120\)
+grid. The \href{evidence/history/receivers/tests_revalidation/04_mandelbrot/test_mandelbrot_dual_panel.py}{Mandelbrot recurrence} is
+\[
+ z_{n+1}=z_n^2+c+0.015\sum_p\frac{w_p}{\sqrt p}K_p(n,\Re c,\Im c).
+\]
+The coordinates in the kick stay fixed at \(c\) throughout an orbit;
+the iteration changes its temporal phases. This panel uses prime modes
+only, and compares gap, uniform and permuted raw gaps at \(k=-0.5\).
+Both maps use \(|z|>4\) as the crossing condition and count an escape
+when the stored crossing iteration is strictly below the cap
+(40 for Julia, 80 for Mandelbrot).
+
+\paragraph{Scope of earlier constructions.}
+A previous description proposed a drive \(F=A\sum_j
+w_j(k)e^{i\theta_j}/\sqrt{n_j}\) on a finite prime or mixed integer
+catalogue with fixed phases, including composite supports with surrogate
+gaps (\(g_j=\ln n_j\) or a constant), uniform or logarithmic profiles,
+finished-weight permutations and a sweep of \(k\) through both signs.
+In \(z_{n+1}=z_n^2+c+\varepsilon F\) that construction simply shifts
+\(c\) by the same constant throughout the orbit. The two recorded panels
+above used their stated coordinate-dependent kicks, at the design value
+\(k=-0.5\) and without adaptive \(\psi\). Their finite-time observations
+compare the stated arms and leave the composite-supported construction open.
+
+\paragraph{Parameter embedding \(c_p=c_0 w_p\) (dual escape audit).}
+A Mandelbrot--Julia arithmetic channel with parameter embedding
+$c_p=c_0 w_p$ (gap weights, dual raw/$S1$ escape energy) is an
+exploratory map toy: under equalised $S1$ the escape ratio
+$R_E^{\mathrm{esc}}$ collapses near unity, and a Fourier-mode triad
+proxy on the escape field does not track the canonical Dirichlet
+$R_\delta^{S1}$ ordering. Absolute toy $R_\delta$ values are not
+identified with Steps~A--D.
+Raw runs additionally log \(\log\langle w\rangle\) and
+\(\mathrm{mean}\lvert c_p\rvert\) (scale diagnostics); the $S1$ arm
+equalises \(\sum\lvert w\rvert p^{-1/2}\) only.  No claim is made beyond
+this exploratory toy.
+
+\paragraph{Dual panel: weight audit vs Mandelbrot escape.}
+\label{par:mandelbrot-dual-panel}
+Figure~\ref{fig:mandelbrot-dual-panel} records the locked dual panel:
+left---the 100-prime canonical weight audit ($0.225/0.391$);
+right---Mandelbrot mean escape using the same profile construction on the
+first 24 primes, raw and locally matched in $S1$ (three raw-gap
+reassignments for the shuffle mean).  Under equalised $S1$, escape is near-degenerate
+while gap$<$uni on $R_\delta^{S1}$ is retained: spectral advantage does
+not imply dynamical confinement.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/mandelbrot_dual_panel.png}
+\caption{Dual panel (Mandelbrot transfer).
+Left: Dirichlet weight audit (canonical log $R_\delta$).
+Right: mean escape under raw vs $S1$ for gap/uniform/shuffle---near
+degeneracy under $S1$.  Source:
+\texttt{test\_mandelbrot\_dual\_panel.py},
+\href{repro/companion/data/maps/mandelbrot_dual_panel.csv}{archived panel table}.}
+\label{fig:mandelbrot-dual-panel}
+\end{figure}
+
+\subsection{Additional continuum probes}
+Earlier exploratory continuum examples motivate comparison with matched
+controls. The adjudicated and blocked field experiments are listed in
+Sections~\ref{sec:dyn-field-transfers} and~\ref{sec:dyn-fields}.
+Their metrics include energy variance, interface-gradient response and
+stability gates, each with its own interpretation.
+
+\paragraph{Logistic map with log-frequency forcing (minimum protocol).}
+A forced logistic recurrence measured the Fourier entropy of the orbit.
+The natural-minus-flat difference was \(-0.25554\) nats at native scale
+and \(+0.00701\) at equal \(S_1\); the rebuilt-gap shuffle had its own
+mean. The output triad proxy was zero on these runs.
+(Protocol: \(\omega_p=\ln p\); dual raw/$S1$; primary metric
+$H_{\mathrm{spec}}$ of the late-time orbit Fourier spectrum; any
+solution triad proxy is \emph{not} Steps~A--D $R_\delta$.
+No fine $k$-grid; no further runs claimed on this system.
+\texttt{tests\_revalidation/05\_continuum/}.)
+
+\paragraph{Later two-mode map inspired by the REV2 draft.}
+A simplified discrete two-variable iteration \((u_n,v_n)\) with mild
+quadratic coupling is driven by
+\(\sum_p w_p\,e^{-it_n\log p}\) at successive Riemann heights
+\(t_n=\gamma_{1+(n\bmod 40)}\) (zeros as clock).  Late effective energy
+\(H_{\mathrm{eff}}=\langle\lvert u\rvert^2+\lvert v\rvert^2\rangle\)
+gave a natural-minus-flat difference of \(-0.38005\) at native scale and
+\(+0.00248\) at equal \(S_1\); the matched shuffle mean was higher. A numerical second
+variation of \(H_{\mathrm{eff}}\) under mean-zero weight perturbations
+is a Hessian probe only: it does \emph{not} establish a Weil-type
+positivity theorem, nor does it replace the Dirichlet dual audit of
+Steps~A--D.  Exploratory toy
+(\texttt{test\_rev2\_discrete\_min.py}).
+
+\subsection{Summary statement}
+Toys are exploratory transfers; spectral claims rest on Dirichlet
+diagnostics and S1 triad audits.  The dynamical toys show only that the
+gap weights can be inserted as forcing amplitudes without immediate
+numerical collapse. They do not establish a confinement or
+pattern-forming superiority of ordered prime gaps over control schemes,
+nor do they alter any spectral conclusion of the main text.
+In particular, soft-gravity \(N\)-body and Julia runs under S1 amplitude
+equalisation gave similar values of late kinetic energy
+and escape fraction. This measures dynamical response, not the spectral
+structure of \(w\) captured by \(R_E^{\mathrm{raw}}\), \(H_{\mathrm{spec}}\), and
+\(R_\delta\) (Section~\ref{sec:scope-dynamical}).
+Concrete modelling of physical instabilities or continuum
+media is left for future work.
+

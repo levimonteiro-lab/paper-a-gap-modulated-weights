@@ -1,0 +1,49 @@
+{
+  "script": "run_thomson_repulsion_T4.py",
+  "run_utc": "2026-08-09T00:09:09.500928+00:00",
+  "claim_ref": "CANONICAL_CLAIMS_FROZEN.md T4; ZERO_USAGE_AUDIT_2026-08-08.md",
+  "do_not": "Do not cite as evidence that zeta zeros are dynamically special",
+  "prediction": "GUE / equispaced reproduce zero-vs-random suppression \u2192 spacing not \u03b6-arithmetic",
+  "grid": {
+    "F": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "N": 8,
+    "T": 160.0,
+    "n_seeds": 8,
+    "n_z": 8
+  },
+  "drives": [
+    "riemann_zeros",
+    "random_band",
+    "gue_synthetic",
+    "equispaced"
+  ],
+  "gates": {
+    "zeros_cooler": true,
+    "gue_cooler": false,
+    "equispaced_cooler": false,
+    "high_F": [
+      0.2,
+      0.4,
+      0.8
+    ]
+  },
+  "verdict_supported_repulsion": false,
+  "zeros": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Drafting\\Paper_A_Arithmetic_Spectral\\data\\zeta_zeros_500.txt",
+    "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+    "n_available": 500,
+    "range": [
+      14.134725141734695,
+      811.1843588465063
+    ],
+    "is_proxy": false
+  },
+  "numpy": "2.5.1"
+}

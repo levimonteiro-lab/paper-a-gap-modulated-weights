@@ -1,0 +1,87 @@
+{
+  "claim_id": "paperC.descriptor",
+  "status": "DIAGNOSTIC",
+  "feeds_frozen_text": false,
+  "preregistration": "PREREGISTRATION_DESCRIPTOR_03.md",
+  "n_modes": 8,
+  "n_seeds": 50,
+  "seed_run": 4200,
+  "seed_eps": 271828,
+  "a_grid": [
+    0.24,
+    0.03,
+    -0.18,
+    -0.39,
+    -0.6
+  ],
+  "b_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "criterion": 0.25,
+  "band": [
+    0.6931471805599453,
+    3.367295829986474
+  ],
+  "baseline": 0.0718394719208745,
+  "F_AMP": 0.8,
+  "anchors": {
+    "equi": 14.693,
+    "zeta": 5.302
+  },
+  "verdicts": {
+    "zeta": {
+      "expected": 5.615678963275384,
+      "measured": 5.279950262807793,
+      "rel": 0.059784169049395756,
+      "pass": true,
+      "inside_mesh": true,
+      "slope": -0.13284591531984583,
+      "resid_std": 0.2425371287784146
+    },
+    "L_chi4": {
+      "expected": 5.231216425571663,
+      "measured": 6.547177058150089,
+      "rel": 0.2515592025873062,
+      "pass": false,
+      "inside_mesh": true,
+      "slope": -0.1364713826257398,
+      "resid_std": 0.34474809455096656
+    },
+    "blue": {
+      "n": 20,
+      "rel_median": 0.32344287399350313,
+      "rel_p90": 1.3582544947043322,
+      "frac_within": 0.45,
+      "outside_mesh": 8,
+      "pass": false,
+      "measured_median": 22.75136214544758
+    }
+  },
+  "order_pred": [
+    "L_chi4",
+    "zeta"
+  ],
+  "order_got": [
+    "zeta",
+    "L_chi4"
+  ],
+  "catalog": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Drafting\\Paper_A_Arithmetic_Spectral\\data\\zeta_zeros_500.txt",
+    "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+    "n_available": 500,
+    "range": [
+      14.134725141734695,
+      811.1843588465063
+    ],
+    "is_proxy": false
+  },
+  "L_info": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Scripts\\L-functions\\artifacts\\L_chi4_zeros.json",
+    "n": 8
+  },
+  "elapsed_s": 788.8
+}

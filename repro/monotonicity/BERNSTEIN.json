@@ -1,0 +1,46 @@
+{
+  "claim": "For each listed prefix R(k) is strictly increasing on [-1/2,0]. The derivative bounds apply on each open floor cell, with one-sided limits at the endpoints. R is continuous at each knot.",
+  "parameters": {
+    "gap": "preceding prime, g_2=1, x_i=g_i/log(p_i)",
+    "weight": "max(1/20,1+k*x_i), amplitude w_i/(sqrt(p_i)+1)",
+    "delta": "[1/10, 1/10 + 2*2^-52], a common fixed choice in cutoff and Gaussian",
+    "energy": "sum(a_i^2) + eta, with any constant eta in [0, 2^-52]",
+    "scope": "Mathematical delta=1/10, eta=0 is included. Tolerance enclosures also cover the indicated guards for this formula on unrescaled weights. They do not represent an unrestricted floating-point error analysis."
+  },
+  "verification": {
+    "method": "Exact integer nearest neighbours, outward Arb balls, cubic Bernstein coefficients on each separately verified floor cell.",
+    "precision_bits": 160,
+    "python": "3.12.10",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "platform": [
+      "Windows",
+      "AMD64"
+    ],
+    "script_sha256": "b2e98301c239d4254510f19942198f3516e5788d6ef132745c936e1755a7d424"
+  },
+  "prefixes": [
+    {
+      "n": 100,
+      "retained_pairs": 181,
+      "floor_cells": 11,
+      "positive_Bernstein_coefficients": 44,
+      "D_strict_lower": "0.047029370",
+      "R_derivative_strict_lower": "0.015634",
+      "R_at_minus_one_half_ball": "[0.224610921029628 +/- 3.87e-16]",
+      "R_uniform_ball": "[0.390822821136789 +/- 5.98e-16]",
+      "R_uniform_minus_R_natural_ball": "[0.166211900107161 +/- 7.16e-16]"
+    },
+    {
+      "n": 1000,
+      "retained_pairs": 2320,
+      "floor_cells": 114,
+      "positive_Bernstein_coefficients": 456,
+      "D_strict_lower": "0.141072760",
+      "R_derivative_strict_lower": "0.025098",
+      "R_at_minus_one_half_ball": "[0.289109920827824 +/- 4.42e-16]",
+      "R_uniform_ball": "[0.517128163942361 +/- 4.25e-16]",
+      "R_uniform_minus_R_natural_ball": "[0.228018243114537 +/- 4.53e-16]"
+    }
+  ]
+}

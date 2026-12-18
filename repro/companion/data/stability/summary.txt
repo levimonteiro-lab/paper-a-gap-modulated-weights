@@ -1,0 +1,24 @@
+LONG STABILITY CAMPAIGN SUMMARY
+configs completed: 315
+KE_BLOW=500.0 WALL=6.0 DT=0.025
+
+Dirichlet: BLOW_WALL=31, STABLE=14
+vonMangoldt: BLOW_WALL=28, STABLE=17
+zeros: BLOW_WALL=30, STABLE=15
+zeros_F0.01: BLOW_WALL=29, STABLE=16
+zeros_F0.02: BLOW_WALL=29, STABLE=16
+zeros_F0.04: BLOW_WALL=29, STABLE=16
+zeros_F0.06: BLOW_WALL=29, STABLE=16
+
+zeros KE blow onset (t_blow_ke >= 0), sorted by N, F:
+
+Frontier (zeros): softest F with status in {STABLE,WARM} at each N (any T>=160 preferred):
+  N=8: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.0693)
+  N=12: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.157)
+  N=16: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.257)
+  N=20: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.381)
+  N=24: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.53)
+  N=32: max safe-ish F=0.10 (STABLE, T=40.0, KE_late=0.758)
+  N=40: no STABLE/WARM in campaign
+  N=48: no STABLE/WARM in campaign
+  N=64: no STABLE/WARM in campaign

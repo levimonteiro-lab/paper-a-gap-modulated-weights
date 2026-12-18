@@ -1,0 +1,94 @@
+{
+  "step": "C",
+  "purpose": "A/B gap weight convention density g/logp vs mean_norm g/<g>",
+  "MODE": "log",
+  "DELTA": 0.1,
+  "N_P": 100,
+  "S1_REF_density": 4.654459552017185,
+  "S1_REF_mean_norm": 6.283992870960391,
+  "K_LIST": [
+    -0.5,
+    -0.25,
+    0.0
+  ],
+  "decisions": [
+    {
+      "convention": "density",
+      "k": -0.5,
+      "Rd_gap": 0.2246109210296277,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf": 0.11561870196370468,
+      "Rd_shuf_std": 0.025010525151063303,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": false,
+      "floor_pct": 10.0,
+      "design_valid": true,
+      "S1_REF_used": 4.654459552017185
+    },
+    {
+      "convention": "density",
+      "k": -0.25,
+      "Rd_gap": 0.34411473320404273,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf": 0.21183913554742215,
+      "Rd_shuf_std": 0.03200141138996143,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true,
+      "S1_REF_used": 4.654459552017185
+    },
+    {
+      "convention": "density",
+      "k": 0.0,
+      "Rd_gap": 0.39082282113678823,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf": 0.39082282113678823,
+      "Rd_shuf_std": 0.0,
+      "gap_lt_uni": false,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true,
+      "S1_REF_used": 4.654459552017185
+    },
+    {
+      "convention": "mean_norm",
+      "k": -0.5,
+      "Rd_gap": 0.2488971082254465,
+      "Rd_uni": 0.3908228211367885,
+      "Rd_shuf": 0.2754009020668705,
+      "Rd_shuf_std": 0.014521081804448272,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": true,
+      "floor_pct": 8.0,
+      "design_valid": true,
+      "S1_REF_used": 6.283992870960391
+    },
+    {
+      "convention": "mean_norm",
+      "k": -0.25,
+      "Rd_gap": 0.3320955146989192,
+      "Rd_uni": 0.3908228211367885,
+      "Rd_shuf": 0.3627904824025377,
+      "Rd_shuf_std": 0.006454235740967683,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": true,
+      "floor_pct": 0.0,
+      "design_valid": true,
+      "S1_REF_used": 6.283992870960391
+    },
+    {
+      "convention": "mean_norm",
+      "k": 0.0,
+      "Rd_gap": 0.3908228211367885,
+      "Rd_uni": 0.3908228211367885,
+      "Rd_shuf": 0.39082282113678846,
+      "Rd_shuf_std": 5.851389114294502e-17,
+      "gap_lt_uni": false,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true,
+      "S1_REF_used": 6.283992870960391
+    }
+  ]
+}

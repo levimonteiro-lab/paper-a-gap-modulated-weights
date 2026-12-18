@@ -1,0 +1,10 @@
+# A-05 · Contraleitura de ASTRA por Bernstein
+
+Fixado antes da apuração de 5 de dezembro de 2026. Os três prefixos são os primeiros 100, 500 e 1.000 primos. O domínio fechado é −11/20 ≤ k ≤ 0, com δ = 1/10, piso C = 1/20 e denominador de amplitude √p + 1. Usaremos a fórmula matemática do suplemento, sem termo aditivo na energia. O gap é o precedente, com g₂ = 1. A fração no piso conta inclusive a igualdade, sobre todos os modos do prefixo e antes de qualquer reescala comum.
+
+1. Gerar os primos e todos os pares i ≤ j. Escolher o alvo mais próximo em coordenada logarítmica pelas fronteiras inteiras entre produtos. Confirmar a inclusão ou exclusão no corte δ por aritmética intervalar. Contar separadamente as diagonais.
+2. Separar todos os pontos (C−1)/xᵢ que pertencem ao domínio, com xᵢ = gᵢ/log pᵢ. Verificar a ordem, as fronteiras, o ramo de cada peso em cada trecho e a contagem inclusiva nos pontos do piso. A maior ocupação ocorre na ponta esquerda porque cada peso bruto cresce com k. Testar também essa ponta diretamente por 11gᵢ ≥ 19 log pᵢ.
+3. Em cada trecho, somar os coeficientes das potências dos pesos que dão U e E. Converter 2U′E−3UE′ para a base cúbica de Bernstein na própria célula. Quatro coeficientes estritamente positivos certificam sinal positivo em todo o trecho. As derivadas nas pontas são unilaterais. Se algum coeficiente não decidir o sinal, subdividir a mesma célula e registrar as partes que ficarem indecididas ou um testemunho de sinal contrário. Manter todos os prefixos e o domínio original.
+4. Registrar contagens, intervalos dos coeficientes, uma cota inferior para R′ se positiva e os valores de R em −11/20, −1/2 e 0. Somente depois da apuração independente, cotejar os dois pontos em comum com o certificado histórico e comparar os totais com SOL. A evidência concerne a esta métrica e estes três prefixos.
+
+Definição arquivada em `OPENAI/2026-12-05_paper_A_suplemento/Mathematical_supplement.tex`, §§1–2. A regra de ocupação consta de `Paper_A.tex`, parágrafo do piso antes do orçamento. O leitor só usa inteiros e a biblioteca de bolas já disponível no PC. Não requer entrada de ordenadas ou material reservado.

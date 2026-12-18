@@ -1,0 +1,52 @@
+{
+  "V-A": {
+    "medido": "2.0",
+    "criterio": "A* pela regra da fase 0",
+    "passou": true
+  },
+  "V-CHAOS": {
+    "medido": "0.617",
+    "criterio": "||d omega||/omega_rms > 0.1",
+    "passou": true
+  },
+  "V-CFL": {
+    "medido": "1.013",
+    "criterio": "max < 0.6 (todos os bracos)",
+    "passou": false
+  },
+  "V-BOUND": {
+    "medido": "0 corridas com NaN",
+    "criterio": "== 0",
+    "passou": true
+  },
+  "V-DECAY": {
+    "medido": "3.2e-12",
+    "criterio": "<E>(A=0)/<E>(A*) < 1e-3",
+    "passou": true
+  },
+  "V-BUDGET": {
+    "medido": "1.1e-16",
+    "criterio": "< 1e-9 (rms=1)",
+    "passou": true
+  },
+  "V-NYQ": {
+    "medido": "0.096",
+    "criterio": "<= 0.5 pi/dt",
+    "passou": true
+  },
+  "V-CAT": {
+    "medido": "8c56185f573fe02e",
+    "criterio": "== 8c56185f...",
+    "passou": true
+  },
+  "V-N": {
+    "medido": "[20, 20, 20, 20]",
+    "criterio": "== 20 x4",
+    "passou": true
+  },
+  "V-RES": {
+    "medido": 0,
+    "criterio": "== 0",
+    "passou": true
+  }
+}

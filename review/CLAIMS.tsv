@@ -1,0 +1,292 @@
+volume	source_file	source_line	PDF_page_label	environment_or_target	printed_number	label	caption_or_opening
+PaperA_core	PaperA_core.tex	97	2	section*.2	1	par:protocol-locks	Protocol locks
+PaperA_core	PaperA_core.tex	119	3	section*.3	1	par:related-constructions	Related constructions
+PaperA_core	PaperA_core.tex	145	3	section*.4	1	par:frozen-claim-map	Frozen claim map
+PaperA_core	PaperA_core.tex	198	4	subsection.1.1	1.1	sec:scope-nonclaims	Scope and Non-Claims
+PaperA_core	PaperA_core.tex	233	5	section.2	2	sec:unified-T	The weighted Dirichlet sum and its diagnostics
+PaperA_core	PaperA_core.tex	236	5	subsection.2.1	2.1	sec:def-T-v1	Definition of \(T(s)\)
+PaperA_core	PaperA_core.tex	243	5	equation.2.1	1	eq:T-unified	Definition of \(T(s)\)
+PaperA_core	PaperA_core.tex	250	5	section*.5	2.1	par:notation-gap	Notation: ``gap''
+PaperA_core	PaperA_core.tex	316	6	equation.2.2	2	eq:E-interference	Why the log axis
+PaperA_core	PaperA_core.tex	332	6	subsection.2.2	2.2	sec:analytic-context	Analytic context: explicit formulae and zero probes
+PaperA_core	PaperA_core.tex	340	6	section*.7	2.2	par:motivation-not-identification	Hermitian explicit formula
+PaperA_core	PaperA_core.tex	389	7	section*.8	2.2	par:probe-height-not-landscape	Probe energies and stationary points
+PaperA_core	PaperA_core.tex	399	7	section*.9	2.2	par:A-ops-not	Operational diagnostics
+PaperA_core	PaperA_core.tex	406	7	subsection.2.3	2.3	sec:weight-families	Weight families and normalisation protocols
+PaperA_core	PaperA_core.tex	431	8	section*.10	2.3	par:s1-guide	Weight families and normalisation protocols
+PaperA_core	PaperA_core.tex	477	8	subsection.2.4	2.4	sec:gap-channel-k	Gap-channel design parameter
+PaperA_core	PaperA_core.tex	514	9	section*.11	2.4	par:pareto-design-anchor	Pareto design anchor (formal)
+PaperA_core	PaperA_core.tex	599	10	subsection.2.5	2.5	sec:k-definition-gate	The parameter \(k\): definition, gate and design region
+PaperA_core	PaperA_core.tex	775	14	subsection.2.6	2.6	sec:k-grid-validation	Numerical validation of the design parameter \(k\)
+PaperA_core	PaperA_core.tex	794	14	table.1	1	tab:k-grid-stats	Gap-weight statistics for \(N=10\,000\) primes under selected values of the modulation parameter \(k\)
+PaperA_core	PaperA_core.tex	834	14	subsection.2.7	2.7	sec:core-probe-summary	Probe energies and the comparison at fixed budget
+PaperA_core	PaperA_core.tex	844	15	subsection.2.8	2.8	sec:not-a-zero-detector	Zero-ordinate and midpoint controls
+PaperA_core	PaperA_core.tex	930	16	subsection.2.9	2.9	sec:symmetrisation	Reflection gauge at \(\sigma =1/2\)
+PaperA_core	PaperA_core.tex	937	16	equation.2.3	3	eq:S-sym	Reflection gauge at \(\sigma =1/2\)
+PaperA_core	PaperA_core.tex	946	16	section*.21	2.9	par:half-as-gauge	Reflection axis and probe line
+PaperA_core	PaperA_core.tex	961	17	section.3	3	sec:nonlin-S1-audit	Non-Linear Audit under the Equalised $S1$ Budget
+PaperA_core	PaperA_core.tex	974	17	subsection.3.1	3.1	sec:nonlin-protocol	Protocol and the $S1$ budget
+PaperA_core	PaperA_core.tex	986	17	section*.23	3.1	par:design-k	Design of $k$
+PaperA_core	PaperA_core.tex	992	17	section*.24	3.1	par:S1-capacity-critical-line	$S1$ as critical-line capacity
+PaperA_core	PaperA_core.tex	1054	18	subsection.3.2	3.2	sec:nonlin-alphabet-controls	Alphabet, controls, and the design point
+PaperA_core	PaperA_core.tex	1056	18	section*.26	3.2	par:mdl-weights	Arithmetic as a short generator
+PaperA_core	PaperA_core.tex	1076	19	section*.27	3.2	par:shuffle-invariants	What survives a gap shuffle
+PaperA_core	PaperA_core.tex	1093	19	section*.28	3.2	par:alphabet-control	Alphabet control: what \(R_\delta \) reads, and what it does not
+PaperA_core	PaperA_core.tex	1177	21	section*.29	3.2	par:two-questions-gaps	Two questions about gaps
+PaperA_core	PaperA_core.tex	1206	21	section*.30	3.2	par:occupancy-association	Controls
+PaperA_core	PaperA_core.tex	1236	21	section*.31	3.2	par:three-baselines	Four weighting conditions on the same modes
+PaperA_core	PaperA_core.tex	1255	22	table.2	2	tab:four-weight-conditions	Weight controls at the design anchor. The two deterministic rows and both permutation ensembles share the same 181 contributing pairs out of 5,050. Ensemble entries give means and standard deviations across draws. In the canonical 50-shuffl
+PaperA_core	PaperA_core.tex	1306	23	section*.33	3.2	par:all-permutation-bound	A certified mean over all assignments
+PaperA_core	PaperA_core.tex	1316	23	equation.3.4	4	eq:permutation-jensen	A certified mean over all assignments
+PaperA_core	PaperA_core.tex	1371	24	table.3	3	tab:three-k-notions	Three distinct roles of the modulation parameter $k$ (density weights, log-frequency $R_\delta $, floor gate $\le 20\%$). These are \emph {not} interchangeable optimisation criteria
+PaperA_core	PaperA_core.tex	1400	24	section*.36	3.2	par:why-k-half	Choice of operating point
+PaperA_core	PaperA_core.tex	1410	25	table.4	4	tab:k-not-always-best	Situations in which $k\approx -0.5$ is \emph {not} the best $k$ for a single isolated objective. Hybrid toys and Lyapunov windows are exploratory and do not redefine the Dirichlet design anchor
+PaperA_core	PaperA_core.tex	1446	25	equation.3.5	5	eq:R-delta-S1	Choice of operating point
+PaperA_core	PaperA_core.tex	1504	26	subsection.3.3	3.3	sec:nonlin-gain-residual	Gain and residual: energy versus architecture
+PaperA_core	PaperA_core.tex	1506	26	section*.37	3.3	par:RE-decomposition	Decomposition of the observed $R_E$ advantage
+PaperA_core	PaperA_core.tex	1547	26	section*.38	3.3	par:gain-residual	Gain and residual in the vacuum
+PaperA_core	PaperA_core.tex	1569	27	section*.39	3.3	par:arch-fixed-budget	Architecture under a fixed budget
+PaperA_core	PaperA_core.tex	1588	27	section*.40	3.3	par:energy-vs-shape	Energy versus architecture
+PaperA_core	PaperA_core.tex	1607	28	subsection.3.4	3.4	sec:nonlin-triad-mechanism	Triad leakage index and mechanism
+PaperA_core	PaperA_core.tex	1609	28	subsubsection.3.4.1	3.4.1	sec:triad-index	Triad leakage index $R_\delta $
+PaperA_core	PaperA_core.tex	1612	28	section*.41	3.4.1	par:C-address	Log-addresses and intermodulation
+PaperA_core	PaperA_core.tex	1693	29	subsubsection.3.4.2	3.4.2	sec:master-finite-proof	Strict finite-prefix order in the modulation parameter
+PaperA_core	PaperA_core.tex	1728	30	section*.42	3.4.2	par:extended-monotonicity	Extension to three prefixes
+PaperA_core	PaperA_core.tex	1741	30	section*.43	3.4.2	par:refined-grid	A finer design grid
+PaperA_core	PaperA_core.tex	1776	31	subsubsection.3.4.3	3.4.3	sec:mechanism-sketch	Mechanism sketch: from $g/\log p$ to the diagnostics
+PaperA_core	PaperA_core.tex	2037	32	section*.50	3.5	par:robust-vs-metric-Rdelta	Robust versus metric-dependent results
+PaperA_core	PaperA_core.tex	1929	33	figure.1	1	fig:conceptual-pipeline	Conceptual pipeline of the weight law. Prime gaps enter only through the weight law; the Dirichlet packet \(T(s)\) carries the reweighted log-modes. Interference energy yields \(R_E^{\mathrm {raw}}=E_{\rm uni}/E_{\rm gap}\); equalising the 
+PaperA_core	PaperA_core.tex	1959	34	table.5	5	tab:nonlin_audit	Dual-normalisation $k$-sweep under \emph {density} weights $w=\max (1+k\,g/\log p,\,0.05)$, log-frequency $R_\delta $ ($\delta =0.1$ abs.\ in $\ln p$), strict $S1$ ($N_p=100$, $N_z=30$, $S_{1,\mathrm {REF}}=4.6545$). Canonical design absolu
+PaperA_core	PaperA_core.tex	2003	34	table.6	6	tab:Rdelta-AB-definition	Dependence of $R_\delta ^{S1}$ on the resonance definition at $k=-0.5$ (density weights, $N_p=100$, $\delta =0.1$). Log: absolute tolerance in $\ln p$. Linear: relative additive primes. Locked log shuffle: $N_{\mathrm {shuf}}=50$, $0.121\pm
+PaperA_core	PaperA_core.tex	2025	35	table.7	7	tab:Rdelta-AB-weights	Dependence of $R_\delta ^{S1}$ on the gap-weight convention at $k=-0.5$, mode$=$log, $\delta =0.1$ absolute ($N_p=100$). Each arm uses its own $S_{1,\mathrm {REF}}$ at the floored design point (density paper default: $4.6545$; mean-norm \em
+PaperA_core	PaperA_core.tex	2115	35	section*.51	3.5	par:scale-no-asymptotics	Scale and the absence of an asymptotic law
+PaperA_core	PaperA_core.tex	2101	36	table.8	8	tab:scale-Np-canonical	Scale at the design anchor $k=-0.5$ (density, mode$=$log, floor gate). $R_E^{\mathrm {raw}}$ decreases with $N_p$ but remains $\gg 1$; $R_\delta ^{\mathrm {gap}}<R_\delta ^{\mathrm {uni}}$ is stable through $N_p=10^3$. At $N_p=10^4$ only $R
+PaperA_core	PaperA_core.tex	2154	37	figure.2	2	fig:panel-raw-S1-KE	Three-panel comparison of normalisation modes. \textbf {(a)} Truncation curve $R_E^{\mathrm {raw}}(N_p)$ before amplitude-budget matching. \textbf {(b)} Historical additive-frequency diagnostic on the first 100 primes. It matches \(p_i+p_j\
+PaperA_core	PaperA_core.tex	2167	37	figure.3	3	fig:validation-Rd-vs-k	Locked $k$-sweep of canonical $R_\delta ^{S1}$ (mode$=$log) for $N_p\in \{100,500,1000\}$. Vertical line: design anchor $k=-0.5$. Floor-invalid $k$ (saturation $>20\%$) appear as grey vertical markers on the original 29-point grid. The firs
+PaperA_core	PaperA_core.tex	2190	38	figure.4	4	fig:skeleton-k-panels	\textbf {(M1)} Canonical $k$-sweep ($N_p=100$, density weights, mode$=$log, strict $S1$, $S_{1,\mathrm {REF}}\approx 4.6545$), supporting claims C1--C3. Top: floor saturation with the $20\%$ validity gate (dashed); the grey band marks floor
+PaperA_core	PaperA_core.tex	2205	39	figure.5	5	fig:Rdelta-vs-delta	Canonical log-frequency $R_\delta ^{S1}$ versus $\delta $ at $k=-0.5$ (density, S1, $N_p=100$). Gap remains below uniform for all tested $\delta $; shuffle mean remains below gap (control). Source: Step~B (same implementation family as Tabl
+PaperA_core	PaperA_core.tex	2223	39	figure.6	6	fig:scale-Np	\textbf {(M2)} Scale check at the design anchor $k=-0.5$ (density weights, canonical log family, strict $S1$), supporting claims C1--C2; numbers as in Table~\ref {tab:scale-Np-canonical}. Left: uniform-to-gap mean energy ratio $R_E^{\mathrm
+PaperA_core	PaperA_core.tex	2282	40	section*.52	3.5.1	par:repro-canonical	Reproducibility (canonical $S1$ triad audit)
+PaperA_core	PaperA_core.tex	2308	41	section.4	4	sec:s1-decoupling	Scope of the equal-budget comparison
+PaperA_core	PaperA_core.tex	2325	41	table.9	9	tab:s1-RE-floor	Dual $R_E^{\mathrm {raw}}/R_E^{S1}$ and floor audit at the design anchor $k=-0.5$ under the canonical density$+$log protocol ($N_p=100$, $N_z=30$; from Table~\ref {tab:nonlin_audit}). The gap weights include the floor \(0.05\). \(R_E^{\rm r
+PaperA_core	PaperA_core.tex	2360	41	section*.53	4	sec:transfers-context	Transfer experiments and historical record
+PaperA_core	PaperA_core.tex	2361	41	section*.53	4	par:scope-pointer	Transfer experiments and historical record
+PaperA_core	PaperA_core.tex	2370	42	section.5	5	sec:RE-finite-size	Truncation-size dependence of the energy ratio
+PaperA_core	PaperA_core.tex	2428	43	section*.54	5	par:block-interference	Interference between blocks
+PaperA_core	PaperA_core.tex	2496	44	figure.7	7	fig:master-dense-prefix	Ordered prime prefixes at 1,000 fixed ordinates, native weights with floor \(0.05\). Top left, energy and mean absolute slope ratios. Top right, mean energy for each law. Bottom left, mean gap weight. Bottom right, across-height standard de
+PaperA_core	PaperA_core.tex	2504	45	section.6	6	sec:weight-families-S1	Weight Families, Floor Constraint, and the $S1$ Budget
+PaperA_core	PaperA_core.tex	2505	45	section.6	6	sec:canonical-weights	Weight Families, Floor Constraint, and the $S1$ Budget
+PaperA_core	PaperA_core.tex	2513	45	subsection.6.1	6.1	sec:weight-definitions	Weight families
+PaperA_core	PaperA_core.tex	2532	45	equation.6.6	6	eq:w-gap	Gap (linear, unconstrained)
+PaperA_core	PaperA_core.tex	2547	45	equation.6.7	7	eq:w-gap-floor	Gap with floor
+PaperA_core	PaperA_core.tex	2569	45	equation.6.8	8	eq:w-exp-rms	Exponential gap with RMS normalisation
+PaperA_core	PaperA_core.tex	2582	46	equation.6.9	9	eq:w-power	Power
+PaperA_core	PaperA_core.tex	2592	46	equation.6.10	10	eq:w-uniform	Uniform
+PaperA_core	PaperA_core.tex	2601	46	equation.6.11	11	eq:w-log	Logarithmic
+PaperA_core	PaperA_core.tex	2620	46	equation.6.12	12	eq:w-shuffle	Shuffle
+PaperA_core	PaperA_core.tex	2629	46	subsection.6.2	6.2	sec:S1-budget	The $S1$ budget
+PaperA_core	PaperA_core.tex	2637	46	equation.6.13	13	eq:S1-def	The $S1$ budget
+PaperA_core	PaperA_core.tex	2646	46	equation.6.14	14	eq:S1-rescale	The $S1$ budget
+PaperA_core	PaperA_core.tex	2683	47	subsection.6.3	6.3	sec:floor-audit	The positivity floor
+PaperA_core	PaperA_core.tex	2692	47	section*.63	6.3	par:floor-gate-rationale	Design-validity threshold (protocol, not a theorem)
+PaperA_core	PaperA_core.tex	2763	48	subsection.6.4	6.4	sec:weight-summary	Summary
+PaperA_core	PaperA_core.tex	2824	49	section.7	7	sec:conclusion	Conclusion
+PaperA_core	PaperA_core.tex	2888	50	section*.66	7	sec:limitations	Limitations
+PaperA_core	PaperA_core.tex	2964	52	appendix.A	A	app:methods-dual-audit	Methods appendix: dual-audit protocol and statistics
+PaperA_core	PaperA_core.tex	2967	52	section*.74	A	par:provenance-summary	Provenance
+PaperA_core	PaperA_core.tex	3083	54	section*.82	A	par:protocol-locks-full	Protocol locks Z1--Z12 (full statement)
+PaperA_core	PaperA_core.tex	3130	55	appendix.B	B	app:tables-alphabet-control	Tables for the alphabet-control statements
+PaperA_core	PaperA_core.tex	3143	55	table.10	10	tab:app-rdelta	EXP-RDELTA-SCAN-01: leakage index \(\rho \) of the gap weights relative to flat weights on the primes, and the rank of the prime value among the two null clouds, as a function of the tolerance \(\delta \). ``sep.'' is the fraction of null a
+PaperA_core	PaperA_core.tex	3162	55	table.11	11	tab:app-antichain-sd	EXP-ANTICHAIN-SD-01: rank of the primes (\(r/201\)) among \(200\) width-matched antichains (stretch factor \(1.2\), semiprimes up to \(2000\)), for the four observables of the alphabet control. Width gate: sd\((\ln m)\) primes \(1.195\), cl
+PaperA_core	PaperA_core.tex	3177	56	table.12	12	tab:app-sidon	EXP-SIDON-RELAX-01: number \(N^{>}_{\mathrm {acc}}\) of near-coincident second-order addresses beyond exact collisions (unordered pairs of distinct index pairs \((i\le j)\neq (k\le l)\) with \(0<|\ln (p_ip_j)-\ln (p_kp_l)|<\delta \)) for th
+PaperA_core	PaperA_core.tex	3195	56	table.13	13	tab:app-weil	EXP-WEIL-02/03: the arithmetic term of the hermitian identity (Paragraph~\ref {par:motivation-not-identification}; \(N_p=100\), \(\sigma =0.02\)), primes versus the two mean-matched null clouds; the width-matched antichain rank is in Table~
+PaperA_core	PaperA_core.tex	3207	56	appendix.C	C	app:theorem-vs-measure	The budget identity and the scope of the finite proofs
+PaperA_core	PaperA_core.tex	3212	56	lemma.1	1	lem:budget-identity	budget identity
+PaperA_core	PaperA_core.tex	239		display source			\begin{equation} T(s) = \sum_{p \le P} w_p \, p^{-s}, \qquad
+PaperA_core	PaperA_core.tex	314		display source			\begin{equation} E(s) = |T(s)|^2 \label{eq:E-interference}
+PaperA_core	PaperA_core.tex	344		display source			\[ \sum_{\rho}\widehat f(z_\rho)\, \overline{\widehat f(\overline{z_\rho})}
+PaperA_core	PaperA_core.tex	438		display source			\[ \left|T_w(\tfrac12+it)\right| =\left|\sum_p c_p e^{-it\log p}\right|
+PaperA_core	PaperA_core.tex	448		display source			With signed weights, cancellation can make the modulus smaller.\\[2pt] Energy & The long-time mean \(\sum_p|c_p|^2\) can differ. On finite probes the cross terms can also survive.\\[2pt]
+PaperA_core	PaperA_core.tex	450		display source			On finite probes the cross terms can also survive.\\[2pt] Triad score & The triads use \(w_p/(\sqrt p+1)\). Scaling one profile by \(s>0\) multiplies numerator and denominator
+PaperA_core	PaperA_core.tex	453		display source			by \(s^3\). Its \(R_\delta\) therefore stays unchanged.\\[2pt] Receiver & Delivered power and output require a drive model and a response measurement or calculation.\\
+PaperA_core	PaperA_core.tex	481		display source			\[ \langle u\rangle = \Bigl\langle 1+k\,g_p/\log p\Bigr\rangle=\tfrac12. \]
+PaperA_core	PaperA_core.tex	485		display source			\[ k \;=\; -\frac{1}{2\,\langle g_p/\log p\rangle}. \]
+PaperA_core	PaperA_core.tex	516		display source			\[ \mathcal{K}_{\mathrm{valid}} \;=\;
+PaperA_core	PaperA_core.tex	737		display source			\[ \frac{R_o}{\mathbb E_\pi R_\pi} = f_v f_p\left(\frac{\mathbb E_\pi Q_\pi}{Q_o}\right)^{3/2}
+PaperA_core	PaperA_core.tex	852		display source			\[ \frac{\langle E(1/2,t_{\mathrm{mid}})\rangle} {\langle E(1/2,\gamma)\rangle},
+PaperA_core	PaperA_core.tex	933		display source			\begin{equation} S(s)=T(s)+T(1-s), \qquad
+PaperA_core	PaperA_core.tex	981		display source			\[ w_p=\max\Bigl(1+k\,\frac{g_p}{\log p},\,C_{\mathrm{floor}}\Bigr). \]
+PaperA_core	PaperA_core.tex	994		display source			\[ T_w\bigl(\tfrac12+it\bigr) =
+PaperA_core	PaperA_core.tex	1002		display source			\[ \bigl\lvert T_w\bigl(\tfrac12+it\bigr)\bigr\rvert \le S_1(w)
+PaperA_core	PaperA_core.tex	1018		display source			\[ \lim_{L\to\infty}\frac1L\int_0^L|T_w(\tfrac12+it)|^2\,dt =\sum_p |a_p|^2,\qquad a_p=w_p/\sqrt p .
+PaperA_core	PaperA_core.tex	1041		display source			\[ S_1(w)=\sum_p |w_p|\,p^{-1/2} \]
+PaperA_core	PaperA_core.tex	1116		display source			\begin{align*} C_{2\to1}(X)&=\#\{(i,j):i\le j,\ x_ix_j\in X\},\\ C_{2\leftrightarrow2}(X)&=\sum_{m}\binom{r_X(m)}2,\qquad
+PaperA_core	PaperA_core.tex	1291		display source			\[ \mathbb E_\pi[N]=m_{111}S_{\ne}+m_{21}S_{=},\qquad \mathbb E_\pi[E]=\overline{w^2}\sum_i c_i^2 .
+PaperA_core	PaperA_core.tex	1313		display source			\begin{equation} \mathbb E_\pi[R_\pi]\ \ge\ \frac{(\mathbb E_\pi[U_\pi])^{5/2}}{(\mathbb E_\pi[U_\pi E_\pi])^{3/2}} .
+PaperA_core	PaperA_core.tex	1439		display source			\begin{equation} R_{\delta} =
+PaperA_core	PaperA_core.tex	1467		display source			\[ R_E^{\mathrm{raw}} =
+PaperA_core	PaperA_core.tex	1481		display source			\[ R_E^{S1} =
+PaperA_core	PaperA_core.tex	1511		display source			\[ R_E^{S1} \;=\;
+PaperA_core	PaperA_core.tex	1532		display source			\[ \Bigl(\frac{S_1(\mathrm{uni})}{S_1(\mathrm{gap})}\Bigr)^2 \;\approx\; 4.77,
+PaperA_core	PaperA_core.tex	1646		display source			\[ R_{\delta} \;=\;
+PaperA_core	PaperA_core.tex	1784		display source			\[ w_p(k) \;=\;
+PaperA_core	PaperA_core.tex	1802		display source			\[ T\bigl(\tfrac12+it\bigr) \;=\;
+PaperA_core	PaperA_core.tex	2433		display source			\[ E_a^0=\|S_a+M_a\|^2+\|L_a\|^2,\qquad C_a=2\Re\langle S_a+M_a,L_a\rangle,\qquad E_a=E_a^0+C_a .
+PaperA_core	PaperA_core.tex	2439		display source			\[ R_E^{\rm raw}-R_0=\frac{C_u-R_0C_g}{E_g}. \]
+PaperA_core	PaperA_core.tex	2518		display source			\[ x_n \;=\; \frac{g_n}{\log p_n}, \qquad
+PaperA_core	PaperA_core.tex	2528		display source			\begin{equation} w_n^{\mathrm{gap}} \;=\;
+PaperA_core	PaperA_core.tex	2540		display source			\begin{equation} w_n^{\mathrm{gap\_floor}} \;=\;
+PaperA_core	PaperA_core.tex	2555		display source			\begin{equation} x_n^{\mathrm{c}} \;=\;
+PaperA_core	PaperA_core.tex	2578		display source			\begin{equation} w_n^{\mathrm{power}} \;=\;
+PaperA_core	PaperA_core.tex	2588		display source			\begin{equation} w_n^{\mathrm{uniform}} \;=\;
+PaperA_core	PaperA_core.tex	2597		display source			\begin{equation} w_n^{\mathrm{log}} \;=\;
+PaperA_core	PaperA_core.tex	2612		display source			\begin{equation} w_n^{\mathrm{shuffle}(s)} \;=\;
+PaperA_core	PaperA_core.tex	2633		display source			\begin{equation} S_1(w) \;=\;
+PaperA_core	PaperA_core.tex	2642		display source			\begin{equation} w \;\longmapsto\;
+PaperA_core	PaperA_core.tex	2697		display source			\[ \mathcal{K}_{\mathrm{valid}} \;=\;
+PaperA_core	PaperA_core.tex	2828		display source			\[ T(s)=\sum_p w_p\,p^{-s}, \qquad
+PaperA_supp	PaperA_supp.tex	73	2	subsection.0.1	0.1	sec:fib-phi-matched	Geometric catalogues: Fibonacci versus \(\varphi ^n\)
+PaperA_supp	PaperA_supp.tex	135	3	section*.4	0.1	par:phase-action-robust	Robustness under stochastic origin shifts
+PaperA_supp	PaperA_supp.tex	189	4	section*.5	0.1	par:fluctuation-phase-neg	Fluctuation-phase diagnostic (non-identification with $\zeta $)
+PaperA_supp	PaperA_supp.tex	224	4	section.1	1	sec:scope-dynamical	Spectral diagnostics and scope of transfer
+PaperA_supp	PaperA_supp.tex	339	6	section.2	2	sec:geometry-spectrum	Geometry-Spectrum Correspondence
+PaperA_supp	PaperA_supp.tex	369	7	section.3	3	sec:rmt	Connections with Random Matrix Theory
+PaperA_supp	PaperA_supp.tex	387	7	subsection.3.1	3.1	sec:spectral-entropy	Spectral entropy and constrained randomness
+PaperA_supp	PaperA_supp.tex	467	9	section.4	4	sec:von-mangoldt	Arithmetic Completion via the von Mangoldt Function
+PaperA_supp	PaperA_supp.tex	496	10	table.1	1	tab:RE_Lambda	Energy ratios for the prime-only and von~Mangoldt formulations (\(k=-0.5\), \(C_{\mathrm {floor}}=0.05\), 100 zeros, preceding-gap convention with \(g_{2}=1\))
+PaperA_supp	PaperA_supp.tex	540	10	section.5	5	app:heuristic-gap-weights	Heuristic transfer remarks
+PaperA_supp	PaperA_supp.tex	560	11	section.6	6	app:heuristic-reduced-force	Heuristic reduced-force model
+PaperA_supp	PaperA_supp.tex	606	11	section.7	7	sec:provenance-gate	Provenance gate (protocol record)
+PaperA_supp	PaperA_supp.tex	732	14	section.8	8	app:A2-catalog	Log-address catalog \(A_2\) at the design anchor
+PaperA_supp	PaperA_supp.tex	765	15	table.2	2	tab:A2-top5	Top five \(A_2\) contributors at design (gap vs uniform), same \(S1\). Product \(n=p_ip_j\); nearest prime mode \(p_k\); \(\lvert \Delta \ln \rvert \) in the log-frequency band \(\delta =0.1\)
+PaperA_supp	PaperA_supp.tex	795	15	section.9	9	sec:supp-analytic-context	Analytic context (moved from the core, Section~\ref {sec:analytic-context})
+PaperA_supp	PaperA_supp.tex	828	16	section*.20	9	par:weil-positivity-elsewhere	Weil positivity in the cited theorem
+PaperA_supp	PaperA_supp.tex	861	16	section*.21	9	par:resonator-precedent	Two homonyms with the resonance-correlation literature
+PaperA_supp	PaperA_supp.tex	954	18	section.10	10	sec:supp-prime-cutoff	A prime cutoff that is not this prime cutoff (moved from the core, Section~\ref {sec:not-a-zero-detector})
+PaperA_supp	PaperA_supp.tex	957	18	section*.28	10	par:cvs-truncation-contrast	A prime cutoff that is not this prime cutoff
+PaperA_supp	PaperA_supp.tex	1011	19	section.11	11	sec:supp-alphabet-control-full	Alphabet control, full record (moved from the core, Paragraph~\ref {par:alphabet-control})
+PaperA_supp	PaperA_supp.tex	1016	19	section*.29	11	par:alphabet-control-full	Alphabet control: what \(R_\delta \) reads, and what it does not (full record)
+PaperA_supp	PaperA_supp.tex	1139	21	section.12	12	sec:supp-log-addresses-full	Log-addresses and intermodulation, full record (moved from the core, Paragraph~\ref {par:C-address})
+PaperA_supp	PaperA_supp.tex	1141	21	section*.30	12	par:C-address-full	Log-addresses and intermodulation (full record)
+PaperA_supp	PaperA_supp.tex	1199	22	section.13	13	app:supp-probe-benchmarks	Supplementary probe-energy benchmarks
+PaperA_supp	PaperA_supp.tex	1201	22	subsection.13.1	13.1	sec:critical-line-diag	Critical-line diagnostics of the arithmetic energy landscape
+PaperA_supp	PaperA_supp.tex	1263	23	table.3	3	tab:critical-line	Critical-line metrics of the energy landscape $E(\sigma ,t)=|T(\sigma +it)|^2$ for the first $N_p=10\,000$ primes and the first ten non-trivial zeros (unconstrained weights, window $[0.30,0.80]$). The first and second \(\sigma \) derivative
+PaperA_supp	PaperA_supp.tex	1338	25	subsection.13.2	13.2	sec:amp-norm	Amplitude normalisation on the critical strip
+PaperA_supp	PaperA_supp.tex	1356	25	equation.13.4	4	eq:A1	Amplitude normalisation on the critical strip
+PaperA_supp	PaperA_supp.tex	1363	25	equation.13.5	5	eq:A2	Amplitude normalisation on the critical strip
+PaperA_supp	PaperA_supp.tex	1373	25	section*.33	13.2	sec:reflection-vs-A12	Reflection and amplitude normalisation
+PaperA_supp	PaperA_supp.tex	1380	25	section*.34	13.2	sec:design-anchor-diag	Design anchor and permutation controls
+PaperA_supp	PaperA_supp.tex	1381	25	section*.34	13.2	sec:perm-controls-E	Design anchor and permutation controls
+PaperA_supp	PaperA_supp.tex	1412	26	figure.1	1	fig:E-maps-norm	Energy maps \(E(\sigma ,t=\gamma _n)\) for the design weights \(k=-0.5\), floor \(0.05\). Left to right: raw \(\lvert T\rvert ^2\), amplitude normalisation \(A1\), modal normalisation \(A2\), and reflection-symmetrised \(\lvert S\rvert ^2\)
+PaperA_supp	PaperA_supp.tex	1422	26	section.14	14	sec:supp-perm-mean	Finished-weight permutations and the conditional sieve control
+PaperA_supp	PaperA_supp.tex	1528	28	section.15	15	sec:supp-finite-proof	Two finite certificates for the slope of the triad score
+PaperA_supp	PaperA_supp.tex	1599	29	subsection.15.1	15.1	sec:supp-expanded	A wider interval and an intermediate prefix
+PaperA_supp	PaperA_supp.tex	1638	30	subsection.15.2	15.2	sec:supp-order	How the floor changes the two order controls
+PaperA_supp	PaperA_supp.tex	1690	31	subsection.15.3	15.3	sec:supp-class	A second parameter on a two-gap class
+PaperA_supp	PaperA_supp.tex	1725	32	section*.43	15.3	par:supp-cv	What a matched spread leaves open
+PaperA_supp	PaperA_supp.tex	21		display source			Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls\\[0.4em]\large Supplementary material} \author{Levi Monteiro de Carvalho} \date{Mathematical supplement, 17 December 2026 \(\cdot\) Revision 2}
+PaperA_supp	PaperA_supp.tex	105		display source			\[ w_n \;=\; \max\Bigl(1-\kappa\,\frac{g_n}{\ln p_n},\; w_{\min}\Bigr), \]
+PaperA_supp	PaperA_supp.tex	244		display source			\begin{equation} R_\delta= \frac{\sum_{i\le j:\,|\Delta_{ij}|\le\delta}
+PaperA_supp	PaperA_supp.tex	276		display source			\[ S_1(w)=\sum_n |w_n|\,p_n^{-1/2} \;=\; S_1(w^{\mathrm{ref}}), \]
+PaperA_supp	PaperA_supp.tex	390		display source			\[ \lim_{H\to\infty}\frac{1}{H}\int_0^H |f(t)|^2\,dt =\sum_p |w_p|^2/p .
+PaperA_supp	PaperA_supp.tex	423		display source			\[ R(\Delta)=\sum_{n\le N}\frac1n\,e^{-i\Delta\log n} \]
+PaperA_supp	PaperA_supp.tex	470		display source			\begin{equation} T_\Lambda(s) =
+PaperA_supp	PaperA_supp.tex	478		display source			\begin{equation} w(p)=\max\{0.05,\,1+k\,g_p/\ln p\},\qquad w(p^m)=1\quad(m\ge2).
+PaperA_supp	PaperA_supp.tex	547		display source			\[ w_p^{\mathrm{raw}} = 1 + k\frac{g_p}{\log p}, \]
+PaperA_supp	PaperA_supp.tex	580		display source			\[ \Delta F(\sigma) =
+PaperA_supp	PaperA_supp.tex	587		display source			\[ \Delta F'\Bigl(\tfrac12\Bigr) =
+PaperA_supp	PaperA_supp.tex	807		display source			\[ \psi(x) \;=\;
+PaperA_supp	PaperA_supp.tex	1204		display source			\[ E(\sigma,t) = \bigl|T(\sigma+it)\bigr|^2, \]
+PaperA_supp	PaperA_supp.tex	1340		display source			\[ E(\sigma,t)=\lvert T(\sigma+it)\rvert^2, \qquad
+PaperA_supp	PaperA_supp.tex	1350		display source			\begin{align} E_{A1}(\sigma,t) &=
+PaperA_supp	PaperA_supp.tex	1433		display source			\[ U_\pi=\sum_{(i,j)} b_{ij}v_iv_jv_h,\qquad E_\pi=\sum_i c_i^2v_i^2,\qquad R_\pi=U_\pi/E_\pi^{3/2}.
+PaperA_supp	PaperA_supp.tex	1443		display source			\[ \frac{\mathbb E_\pi R_\pi}{\mathbb E_\pi U_\pi} = \mathbb E_*[E_\pi^{-3/2}]
+PaperA_supp	PaperA_supp.tex	1457		display source			\[ b_{ij}\{(d_i+d_j+d_h)m_{311}+(D-d_i-d_j-d_h)m_{2111}\} \]
+PaperA_supp	PaperA_supp.tex	1498		display source			\[ H_\pi=E_\pi^{-3/2}\sum_G B_G\langle v_iv_j\rangle_G\langle v_h\rangle_G . \]
+PaperA_supp	PaperA_supp.tex	1555		display source			\[ D(k)\ \ge\ 2\,\underline{U'}(\ell)\,E(\ell) -3\,U(r)\,\overline{E'}(r).
+PaperA_supp	PaperA_supp.tex	1569		display source			\[ D(a),\quad D(a)+hD'(a)/3,\quad D(b)-hD'(b)/3,\quad D(b),
+PaperA_supp	PaperA_supp.tex	1640		display source			\[ u_i^W=1-\frac{g_{\pi(i)}}{2\ln p_{\pi(i)}},\qquad u_i^G=1-\frac{g_{\pi(i)}}{2\ln p_i}.
+PaperA_supp	PaperA_supp.tex	1672		display source			\[ R_W-R_G=\tfrac12(U_W-U_G)(Z_W+Z_G) +\tfrac12(Z_W-Z_G)(U_W+U_G).
+Dynamical_companion	Dynamical_companion.tex	66	2	section.2	2	sec:julia	Quadratic maps and softened particles
+Dynamical_companion	Dynamical_companion.tex	117	3	section.3	3	sec:thomson	Confined charges and gated emission
+Dynamical_companion	Dynamical_companion.tex	236	5	section.5	5	sec:dyn-fields	What the field calculations resolve
+Dynamical_companion	toy_supp_scope.tex	1	7	section.6	6	sec:dyn-protocols	Transfer protocols and scope
+Dynamical_companion	toy_supp_scope.tex	42	7	subsection.6.1	6.1	sec:early-dyn	What early dynamical toys showed (without strict \(S1\))
+Dynamical_companion	toy_supp_scope.tex	66	8	subsection.6.2	6.2	sec:psi-field	The auxiliary field \(\psi \)
+Dynamical_companion	toy_supp_scope.tex	74	8	equation.6.1	1	eq:psi	The auxiliary field \(\psi \)
+Dynamical_companion	toy_supp_scope.tex	86	8	subsection.6.3	6.3	sec:dyn-field-transfers	Potential utilisation
+Dynamical_companion	toy_supp_emission.tex	4	8	section.7	7	sec:semiclassical-emission	Semiclassical Emission Spectrometry and Cavity-Mediated Arithmetic Duality
+Dynamical_companion	toy_supp_emission.tex	36	9	section*.12	7	par:resonator-not-montgomery	Terminology
+Dynamical_companion	toy_supp_emission.tex	57	9	subsection.7.1	7.1	sec:emission-motor	Classical motor and gap-weighted arithmetic forcing
+Dynamical_companion	toy_supp_emission.tex	76	9	equation.7.2	2	eq:gap-weights-emission	Classical motor and gap-weighted arithmetic forcing
+Dynamical_companion	toy_supp_emission.tex	131	10	subsection.7.2	7.2	sec:emission-resonator	Probe-response channel and static spectral response
+Dynamical_companion	toy_supp_emission.tex	132	10	subsection.7.2	7.2	sec:emission-probe	Probe-response channel and static spectral response
+Dynamical_companion	toy_supp_emission.tex	141	10	equation.7.5	5	eq:Em-zeros	Probe-response channel and static spectral response
+Dynamical_companion	toy_supp_emission.tex	153	10	equation.7.6	6	eq:R-gamma	Probe-response channel and static spectral response
+Dynamical_companion	toy_supp_emission.tex	177	10	subsection.7.3	7.3	sec:emission-gate	High-pressure cavity gate and resolution of low-mode trapping
+Dynamical_companion	toy_supp_emission.tex	201	11	equation.7.7	7	eq:emission-prob	High-pressure cavity gate and resolution of low-mode trapping
+Dynamical_companion	toy_supp_emission.tex	225	11	equation.7.8	8	eq:corr-baseline	High-pressure cavity gate and resolution of low-mode trapping
+Dynamical_companion	toy_supp_emission.tex	229	11	subsection.7.4	7.4	sec:emission-controls	Robustness checks and falsification controls
+Dynamical_companion	toy_supp_emission.tex	294	12	table.1	1	tab:emission-controls	Falsification controls for the semiclassical emission toy (\(N_{\mathrm {seed}}=5\); \(\pm \) is one population standard deviation across seeds, not a standard error). Correlation is computed on the eligible band \(\gamma \ge \gamma _3\) ex
+Dynamical_companion	toy_supp_emission.tex	298	12	subsection.7.5	7.5	sec:emission-limits	Limitations and protocol summary
+Dynamical_companion	toy_supp_emission.tex	330	12	table.2	2	tab:params-emission	Protocol for the semiclassical arithmetic-emission experiments
+Dynamical_companion	toy_supp_thomson.tex	3	12	section.8	8	sec:thomson-regimes	Cross-drive regimes in a confined Thomson probe
+Dynamical_companion	toy_supp_thomson.tex	100	14	section*.22	8	par:thomson-gate-threshold	Emission gate as a threshold mechanism
+Dynamical_companion	toy_supp_thomson.tex	128	14	section*.23	8	par:thomson-gate-response	Gate-response curve
+Dynamical_companion	toy_supp_thomson.tex	179	15	section*.24	8	par:thomson-policy-contrast	Policy contrast under burst (beyond threshold trapping)
+Dynamical_companion	toy_supp_thomson.tex	205	15	section*.25	8	par:thomson-gate-delta-policy	Gate and $\Delta _{\mathrm {policy}}$ (aligned summary)
+Dynamical_companion	toy_supp_thomson.tex	249	15	section*.26	8	par:thomson-emission-policy	Emission policy and the role of the burst rule
+Dynamical_companion	toy_supp_thomson.tex	245	16	figure.2	2	fig:gate-TL-TV	\textbf {(O1)} Gate mechanism layer (claim C4). Left: trapping fraction $T=P(m=g)$ and below-gate leakage $L=P(m<g)$ versus gate softness $p_{\mathrm {soft}}$, without burst ($b=0$) and with two-mode burst ($b=2$); softness alone trades tra
+Dynamical_companion	toy_supp_thomson.tex	265	16	section*.27	8	par:thomson-mode-catalogue	Mode-catalogue size and policy contrast
+Dynamical_companion	toy_supp_thomson.tex	314	17	section*.30	8	par:thomson-fourier	Fourier spectra of drive and kinetic response
+Dynamical_companion	toy_supp_thomson.tex	341	17	section*.31	8	par:thomson-phase-entropy	Trajectory phase-space entropy (coarse-grained)
+Dynamical_companion	toy_supp_thomson.tex	373	18	subsection.8.1	8.1	sec:thomson-operating	Thomson probe: operating point and failure modes
+Dynamical_companion	toy_supp_thomson.tex	374	18	subsection.8.1	8.1	par:thomson-stability	Thomson probe: operating point and failure modes
+Dynamical_companion	toy_supp_thomson.tex	394	18	table.3	3	tab:thomson-design	Thomson probe under \emph {band-matched} drives: $\gamma $ affinely mapped into the \(\{\ln p\}\) band, with equal squared-amplitude drive budgets \(\sum _j a_j^2\). The random and zero arms both have eight modes. Entries are medians of lat
+Dynamical_companion	toy_supp_thomson.tex	566	20	section*.36	8.1	par:thomson-limitations	Limitations (Thomson and equalised toys)
+Dynamical_companion	toy_supp_thomson.tex	597	21	section*.37	8.1	par:thomson-model-units	Model units versus physical specification
+Dynamical_companion	toy_supp_thomson.tex	611	21	section*.38	8.1	par:thomson-probe-not-plant	Thomson as a probe, not a target plant
+Dynamical_companion	toy_supp_thomson.tex	627	21	section*.39	8.1	par:thomson-phase-sync	Phase and synchronisation
+Dynamical_companion	toy_supp_thomson.tex	640	21	section*.40	8.1	par:thomson-open-loop	Open-loop drive and reservoir threshold
+Dynamical_companion	toy_supp_slope.tex	2	21	section.9	9	sec:spectral-attractor	Spectral slope under arithmetic forcing (relegated to the archive)
+Dynamical_companion	toy_supp_models.tex	2	22	section.10	10	app:dynamical-toys	Dynamical transfer experiments
+Dynamical_companion	toy_supp_models.tex	34	22	subsection.10.3	10.3	app:julia-mandelbrot	Julia and Mandelbrot map probes
+Dynamical_companion	toy_supp_models.tex	101	23	section*.45	10.3	par:mandelbrot-dual-panel	Dual panel: weight audit vs Mandelbrot escape
+Dynamical_companion	toy_supp_models.tex	118	24	figure.3	3	fig:mandelbrot-dual-panel	Dual panel (Mandelbrot transfer). Left: Dirichlet weight audit (canonical log $R_\delta $). Right: mean escape under raw vs $S1$ for gap/uniform/shuffle---near degeneracy under $S1$. Source: \texttt {test\_mandelbrot\_dual\_panel.py}, \href
+Dynamical_companion	toy_supp_equal_budget.tex	2	25	section.11	11	app:supp-dynamic-benchmarks	Supplementary equal-budget dynamical benchmarks
+Dynamical_companion	toy_supp_equal_budget.tex	38	25	table.4	4	tab:s1-decoupling-dyn	Spectral--dynamic decoupling under strict $S1$ at $k=-0.5$ (zeros channel ON; $5$ seeds; \emph {toy} $N_p=40$, $N_z=20$). Dynamical metrics are near-degenerate across schemes; spectral metrics on this toy set are protocol-scale illustration
+Dynamical_companion	toy_core.tex	2	25	section.12	12	toy-core-summary	Measurements transferred from the main text
+Dynamical_companion	toy_core.tex	20	25	subsection.12.1	12.1	toy-core-plate	Phase alignment on a plate and the grain calibration
+Dynamical_companion	toy_core.tex	55	26	subsection.12.2	12.2	toy-core-escape	Escape times and the comparison of index scales
+Dynamical_companion	toy_core.tex	72	26	figure.4	4	fig:supplement-escape-Rdelta	Supplemental \emph {toy}-protocol diagnostics under strict $S1$ at $k=-0.5$ (zeros ON). \textbf {(a)} Julia escape-time boxplots: trajectory-level near-degeneracy. \textbf {(b)} Histogram of a \emph {non-canonical} toy-scale $R_\delta $ pro
+Dynamical_companion	Dynamical_companion.tex	15		display source			\title{From prime-gap weights to driven dynamics\\[3pt] \large A companion to the finite spectral audit} \author{Levi Monteiro de Carvalho}
+Dynamical_companion	Dynamical_companion.tex	41		display source			\[ \Sone(w)=\sum_p |w_p|/\sqrt p . \]
+Dynamical_companion	Dynamical_companion.tex	179		display source			\[ x_{n+1}=3.7x_n(1-x_n)+0.02\sum_{p}w_p\sin(n\log p+\phi_p). \]
+Dynamical_companion	toy_supp_scope.tex	70		display source			\begin{equation} \psi_{n+1}=\max\!\left(0,\psi_n+\Delta t \left[\frac{\alpha}{1+\sum_j\|\mathbf v_j\|^2}-\beta\psi_n\right]\right),
+Dynamical_companion	toy_supp_emission.tex	38		display source			\[ R_{\mathrm{pr}}(\gamma_m) \;=\;
+Dynamical_companion	toy_supp_emission.tex	61		display source			\[ 0.2\,\frac{\mathbf r_j-\mathbf r_i} {(\|\mathbf r_j-\mathbf r_i\|^2+10^{-3})^{3/2}}\qquad (j\ne i).
+Dynamical_companion	toy_supp_emission.tex	69		display source			\begin{equation} w_p(k) =
+Dynamical_companion	toy_supp_emission.tex	79		display source			\[ g_2 = 1, \qquad
+Dynamical_companion	toy_supp_emission.tex	85		display source			\[ \mathbf f_i(t)=0.08\sum_p\frac{w_p}{\sqrt p} \bigl(\sin\phi_p(t)\cos y_i,\ \cos\phi_p(t)\sin x_i\bigr),
+Dynamical_companion	toy_supp_emission.tex	104		display source			\begin{equation} \Psi_k(t)=\sum_p\frac{w_p(k)}{\sqrt{p}}e^{-it\ln p}. \end{equation}
+Dynamical_companion	toy_supp_emission.tex	113		display source			\begin{equation} P(t) =
+Dynamical_companion	toy_supp_emission.tex	120		display source			\[ \frac{\mathrm{d}}{\mathrm{d}t}\,\mathcal{R} =
+Dynamical_companion	toy_supp_emission.tex	137		display source			\begin{equation} E_m =
+Dynamical_companion	toy_supp_emission.tex	145		display source			\begin{equation} R_{\mathrm{pr}}(\gamma_m) =
+Dynamical_companion	toy_supp_emission.tex	194		display source			\begin{equation} P(\gamma_m) \propto
+Dynamical_companion	toy_supp_emission.tex	211		display source			\[ \mathrm{counts}[\gamma_1] =
+Dynamical_companion	toy_supp_emission.tex	220		display source			\begin{equation} \mathrm{corr}\bigl(R,\,\mathrm{counts}\mid \gamma\ge\gamma_3\bigr) =
+Dynamical_companion	toy_supp_thomson.tex	133		display source			\[ T := P(m=g) \]
+Dynamical_companion	toy_supp_thomson.tex	137		display source			\[ f_{\mathrm{leak}} := P(m<g) \]
+Dynamical_companion	toy_supp_thomson.tex	141		display source			\[ \Delta m := \langle m\rangle - g \approx 0. \]
+Dynamical_companion	toy_supp_thomson.tex	208		display source			\[ T := P(m=g),\qquad U := P(m>g),\qquad
+Dynamical_companion	toy_supp_thomson.tex	299		display source			\[ S\approx 1.8\ \text{(Dirichlet)},\quad S\approx 2.2\ \text{(von Mangoldt)},\quad
+Dynamical_companion	toy_supp_models.tex	39		display source			\[ K_p(n,x,y)=\sin(n\ln p)\cos(2\pi x/p) +i\cos(n\ln p)\sin(2\pi y/p).
+Dynamical_companion	toy_supp_models.tex	46		display source			\[ z_{n+1}=z_n^2+c+0.02 A\sum_p \frac{w_p}{\sqrt p}\,K_p(n,x,y) +0.01\sum_{j=1}^{20}\frac{Z_j(n,x,y)}{\sqrt j},
+Dynamical_companion	toy_supp_models.tex	50		display source			\[ Z_j(n,x,y)=\sin(0.01n\gamma_j+\gamma_j x/50) +i\cos(0.01n\gamma_j+\gamma_j y/50).
+Dynamical_companion	toy_supp_models.tex	65		display source			\[ z_{n+1}=z_n^2+c+0.015\sum_p\frac{w_p}{\sqrt p}K_p(n,\Re c,\Im c). \]
+Dynamical_companion	toy_supp_equal_budget.tex	6		display source			\[ S_1(w)=\sum_{p} |w_p|\,p^{-1/2} \]
+Historical_companion	Historical_companion.tex	10		display source			\title{Historical experiments behind the dynamical comparisons\\[4pt]\large A companion to the Paper A research master} \author{Levi Monteiro de Carvalho} \date{17 December 2026 \(\cdot\) Revision 2}
+Historical_companion	Historical_companion.tex	40		display source			\[ z_j=\frac{g_j-\bar g}{\operatorname{sd}_0(g)+10^{-8}},\qquad b_j=\max(0.12,1+kz_j),\qquad
+Historical_companion	Historical_companion.tex	67		display source			\begin{align*} u^+&=u_*+\Delta t[-\Pi(u_*\Pi(u_*^2))-0.65\Pi(u_*v) +0.85v+0.50fu_*],\\
+Historical_companion	Historical_companion.tex	276		display source			\[ \sum_{p\le X}p^{-s}+\sum_{n=1}^{X}\mu(n)n^{-s} =1+\sum_{\substack{2\le n\le X\\n\ {\rm composite}\\\mu(n)\ne0}}

@@ -1,0 +1,61 @@
+{
+  "checks": "passed",
+  "strict_arb_intervals_for_jensen_minus_natural": {
+    "100": [
+      "0.036079967364",
+      "0.036079967365"
+    ],
+    "1000": [
+      "0.062004015386",
+      "0.062004015387"
+    ]
+  },
+  "historical_prime_assignments": {
+    "100": {
+      "triads": 181,
+      "order_difference": 0.05007305723384992,
+      "weight_permutations_at_or_below_natural": 63,
+      "pairing_component": 0.014452237997518505,
+      "pairing_fraction_of_order_difference": 0.28862303993191446
+    },
+    "1000": {
+      "triads": 2320,
+      "order_difference": 0.07228554595437159,
+      "weight_permutations_at_or_below_natural": 30,
+      "pairing_component": 0.009876195570760611,
+      "pairing_fraction_of_order_difference": 0.1366275296169819
+    }
+  },
+  "saved_sieve_panel": {
+    "alphabets": 101,
+    "assignments_per_alphabet": 1000,
+    "prime": 0.014452237997518491,
+    "control_quantiles_5_50_95": [
+      0.006612392321549763,
+      0.011863123331758155,
+      0.017038663911639624
+    ],
+    "below_equal_above": [
+      81,
+      0,
+      19
+    ],
+    "positive_controls": 100,
+    "ascending_rank": 82,
+    "corrected_upper_tail": 0.19801980198019803,
+    "common_range": [
+      83,
+      90
+    ],
+    "exact_hits_removed_range": [
+      10,
+      16
+    ],
+    "retained_trios_range": [
+      149,
+      170
+    ],
+    "extension_required": false,
+    "max_absolute_difference": 5.967448757360216e-16
+  }
+}

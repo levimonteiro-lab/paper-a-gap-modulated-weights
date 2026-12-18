@@ -1,0 +1,6 @@
+Dual panel Mandelbrot
+Left: Dirichlet weight audit (canonical R_δ log family).
+Right: Mandelbrot escape under same weight schemes raw/S1.
+Key check: gap advantage in R_δ does NOT automatically give
+dynamical confinement; under S1 escape is near-degenerate.
+Do not identify toy metrics with 0.225/0.391.

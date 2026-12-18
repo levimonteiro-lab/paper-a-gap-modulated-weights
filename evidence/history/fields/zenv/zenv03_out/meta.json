@@ -1,0 +1,22 @@
+{
+  "A_star": 2.0,
+  "decay_ratio": 3.2393276942381175e-12,
+  "budget_max_dev": 1.1102230246251565e-16,
+  "sha_gamma": "8c56185f573fe02ee696bf99391e7c317ae655b310d26baa65aa55b748d68f2f",
+  "nrep": 20,
+  "xi": 0.5,
+  "recalculos": 0,
+  "smoke": false,
+  "c": 0.032257020229849616,
+  "omega_max_frac_nyq": 0.09608795805755413,
+  "var_gamma": 0.004519582671789814,
+  "min_env": 0.885239411837579,
+  "nu": 0.002,
+  "alpha": 0.1,
+  "dt": 0.02,
+  "T_burn": 60.0,
+  "T_meas": 60.0,
+  "l2_corridas": 320,
+  "l2_segundos": 8659.9,
+  "l2_s_por_corrida": 27.06
+}

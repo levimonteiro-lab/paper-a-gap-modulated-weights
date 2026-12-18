@@ -1,0 +1,23 @@
+{
+  "Np": 150,
+  "Nz": 20,
+  "k_design": -0.5,
+  "floor": 0.05,
+  "n_shuffle": 50,
+  "n_boot": 1000,
+  "seed": 42,
+  "sigma_window": [
+    0.2,
+    0.8
+  ],
+  "zeros_catalog": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Drafting\\Paper_A_Arithmetic_Spectral\\data\\zeta_zeros_500.txt",
+    "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+    "n_available": 500,
+    "range": [
+      14.134725141734695,
+      811.1843588465063
+    ],
+    "is_proxy": false
+  }
+}

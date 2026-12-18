@@ -1,0 +1,95 @@
+CANONICAL R_δ FAMILY + CLAIMS — LOCKED (Paper A)
+================================================
+Claim wording (contract):  ../../CANONICAL_CLAIMS_FROZEN.md   ← authoritative
+  C1 = weights/floor/k design
+  C2 = S1 budget (raw vs S1 metrics)
+  C3 = primary numbers + locked orderings (RE_raw≫1; Rd gap<uni)
+  C4 = scale + valid k window
+  + Thomson short lock  [SUBSTITUIDO 2026-08-08 -> T1-T5 em CANONICAL_CLAIMS_FROZEN.md]
+    (a versao STABLE/HOT/WARM + BLOW_KE/BLOW_WALL era artefato de normalizacao)
+  + Explicit non-claims + DO NOT list
+Numbers summary:           VALIDATION_SUMMARY.txt
+Implementation:            spectral_audit_skeleton.R_delta_triad  mode=log
+Runner:                    run_canonical_validation.py / run_protocol_Ts_style.py
+
+Any main-text sentence must map to this lock or go to exploratory/supplement.
+Do not weaken, inflate, or rephrase without a new numbered audit + CSV.
+
+-----------------------------------------------------------------------------
+C1 — Operator energy advantage (raw)
+-----------------------------------------------------------------------------
+  R_E^{raw} = E_uniform / E_gap > 1 at k=-0.5, density weights, floor 0.05
+  Locked: N_p=100 → ≈4.36 (floor 10%); N_p=500 → ≈3.71; N_p=1000 → ≈3.46;
+          N_p=10^4 RE-only → ≈3.10 (floor 12%)
+  S1_REF ≈ 4.6545 at N_p=100, k=-0.5 (floored)
+  DO NOT: equate with R_E^{S1}≈0.91; claim confinement from R_E^{raw} alone
+
+-----------------------------------------------------------------------------
+C2 — Triad leakage R_δ^{S1} (log, equalised S1)
+-----------------------------------------------------------------------------
+  Claim: R_δ^{S1}(gap) < R_δ^{S1}(uniform) at valid design (floor ≤20%)
+  Locked absolutes (N_p=100, N_z=30, δ=0.1, mode=log):
+    gap ≈ 0.225 | uniform ≈ 0.391 | shuffle ≈ 0.12±0.03 (N_SHUF=50)
+  Scale: gap < uni for N_p ∈ {50,100,200,500,1000}
+  Valid k (N_p=100, floor≤20%): ≈ [-0.63, 0]; k≲-0.65 saturation only
+
+  SHUFFLE FACT (density+log): ensemble mean R_δ^{S1}(shuf) typically BELOW gap.
+  Report as order control — NOT narrative “gap beats shuffle”.
+
+  DO NOT: mix linear triad tables with 0.225/0.391;
+          claim gap < shuffle; non-skeleton R_δ next to locked abs without note;
+          replace k=-0.5 story by R_δ min at k≈-0.63
+
+-----------------------------------------------------------------------------
+C3 — Design anchor k ≈ -0.5
+-----------------------------------------------------------------------------
+  k=-0.5 is design / mean-weight / budget / floor operating point (Pareto).
+  NOT unique minimiser of R_δ^{S1}; NOT free-energy / critical-temperature claim.
+  Facts: floor ~8–11% at design; R_δ can be lower near k≈-0.63 boundary.
+  DO NOT: “k=-0.5 optimises resonance” without naming metric; hide edge minima.
+
+-----------------------------------------------------------------------------
+C4 — Controls and scope
+-----------------------------------------------------------------------------
+  Controls: uniform + shuffle under same S1 budget.
+  Toys (Mandelbrot, N-body, Thomson): transfer probes; spectral C1–C2 need NOT
+  imply dynamical confinement under S1.
+
+  Thomson main-text OP  [RETIRADO 2026-08-08 - artefato de normalizacao]
+    A construcao antiga usava gamma CRU (banda [14.1,43.3]) contra ln p
+    ([0.69,3.37]) sob orcamento exp(clip(omega,0,25)/2): o canal de zeros
+    recebia 7e6x mais potencia sob o mesmo F. Ver ZERO_USAGE_AUDIT_2026-08-08.md
+    ~~Dirichlet F=0.10 STABLE | vonMangoldt F=0.10 STABLE~~
+    ~~zeros F=0.10 HOT (no BLOW_KE at T=40) | zeros F=0.04 WARM~~
+    ~~Failure modes: BLOW_KE (zeros, large F/N) vs BLOW_WALL~~
+  SUBSTITUIDO POR (864 runs band-matched, T1-T5):
+    Nenhum modo de falha em todo o grid F<=0.80 x N<=30 x T<=160: 864/864 STABLE.
+    Ordenacao KE_late/baseline: dirichlet > random ~ vonMangoldt > zeros.
+    O canal de ZEROS e o MAIS FRIO (0.485x o controle aleatorio em F=0.80),
+    nao o mais quente. Supressao dose-dependente, p<1e-4 em F>=0.10 (T=160).
+    Controle T4: repulsao de niveis REFUTADA (equiespacada = repulsao maxima
+    e a MAIS quente). Mecanismo sobrevivente: ressonancia triadica (T5).
+    Fonte: supplement/table_thomson_FNT_bandmatched.csv
+  Gate layer: hard greedy → T≈1, TV≈0; burst=2 → TV(struct,shuf)~0.35–0.5 on m≥g
+          (lock band); TV(struct,uni) may be larger (~0.7 in O1b). Caption O1b
+          describes plotted values (0.45–0.7), not both pairs forced into 0.35–0.5.
+
+  DO NOT: photons/KE as unnormalised policy; gate tracking + policy TV under pure
+          greedy hard gate; Layer-1 graph metrics as improving R_E/R_δ; zeros of ζ
+          as automatic nodes of |T|.
+
+-----------------------------------------------------------------------------
+Global DO NOT
+-----------------------------------------------------------------------------
+1. Mix raw and S1 in one sentence without labels
+2. Change R_δ implementation mid-paper without retagging all absolutes
+3. Escalate patterns into RH / QG claims
+4. Full N×F×T grids in main text (summary only)
+5. Reopen C1–C4 for style — only new audits with CSV + seed + meta
+
+-----------------------------------------------------------------------------
+Legacy note (superseded wording)
+-----------------------------------------------------------------------------
+Older drafts of this file listed “gap < shuffle” as a forbidden inflation
+and “k=-0.5 not R_δ min” — those are now formalised as C2 and C3 in
+CANONICAL_CLAIMS_FROZEN.md. Prefer that file for claim prose.

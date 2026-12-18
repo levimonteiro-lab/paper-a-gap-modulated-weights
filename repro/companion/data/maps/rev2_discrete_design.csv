@@ -1,0 +1,7 @@
+block,k,norm,scheme,H_eff,growth,H_spec_sol,mean_w,S1_w,claim
+design_schemes,-0.5,raw,gap,0.09304820391021468,1.0,1.427755302231534,0.4369259086251742,2.2948958267637494,none beyond exploratory toy
+design_schemes,-0.5,raw,uniform,0.4730952351138217,1.0,1.4315809054577748,1.0,5.434947236085154,none beyond exploratory toy
+design_schemes,-0.5,raw,shuffle,0.0824992528849517,1.0,1.9595669758199687,nan,nan,none beyond exploratory toy
+design_schemes,-0.5,S1,gap,0.09304820391021468,1.0,1.427755302231534,0.4369259086251742,2.2948958267637494,none beyond exploratory toy
+design_schemes,-0.5,S1,uniform,0.09056396688794095,1.0,1.364719772437614,0.422248041623452,2.29489582676375,none beyond exploratory toy
+design_schemes,-0.5,S1,shuffle,0.12758331263566655,1.0,1.9658324626687154,nan,2.2948958267637494,none beyond exploratory toy

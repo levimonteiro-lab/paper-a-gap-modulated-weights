@@ -1,0 +1,14 @@
+{
+  "repro": {
+    "scipy_ok": true,
+    "phi_max_dev": 1.1934897514720433e-15,
+    "lap_max_dev": 3.552713678800501e-15
+  },
+  "k_match": -0.8939,
+  "nrep": 20,
+  "recalculos": 0,
+  "smoke": false,
+  "l2_corridas": 60,
+  "l2_segundos": 4289.2,
+  "l2_s_por_corrida": 71.5
+}

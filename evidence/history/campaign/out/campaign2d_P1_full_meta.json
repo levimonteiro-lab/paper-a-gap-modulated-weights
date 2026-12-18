@@ -1,0 +1,94 @@
+{
+  "experiment": "CAMPAIGN-2D-P1-full",
+  "claim_id": "CAMPAIGN-2D",
+  "status": "FULL_RUN",
+  "plant": "P1",
+  "n_seeds": 40,
+  "seed_base": 20260809,
+  "arms": [
+    "gap",
+    "uniform",
+    "shuffle-gaps",
+    "random-band"
+  ],
+  "n_steps_p2": null,
+  "workers": 6,
+  "summary": {
+    "gap": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 9.115306390904435,
+      "M1_mean": 9.103726076704396,
+      "M1_std": 0.6573174353989378,
+      "M1_p5": 8.005560749506964,
+      "M1_p95": 10.031624936941299
+    },
+    "uniform": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 9.792939961184317,
+      "M1_mean": 9.698616701578741,
+      "M1_std": 0.8777970022540833,
+      "M1_p5": 8.361040783235248,
+      "M1_p95": 10.896782241103738
+    },
+    "shuffle-gaps": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 8.572967244810528,
+      "M1_mean": 8.681777587531359,
+      "M1_std": 0.5174883062379461,
+      "M1_p5": 8.092710803247181,
+      "M1_p95": 9.993640100334252
+    },
+    "random-band": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 8.468111550400916,
+      "M1_mean": 8.468033550651104,
+      "M1_std": 0.2067897229342551,
+      "M1_p5": 8.09528227822594,
+      "M1_p95": 8.755989596176411
+    }
+  },
+  "H1": {
+    "gap_median": 9.115306390904435,
+    "shuffle_median": 8.572967244810528,
+    "shuffle_p5": 8.092710803247181,
+    "gap_lt_shuf_p5": false,
+    "H1_pass": false,
+    "empirical_p_one_sided_shuf_le_gap_med": 0.85,
+    "delta_med_gap_minus_shuf": 0.5423391460939069,
+    "cohen_d_gap_minus_shuf": 0.7132942723920708,
+    "n_gap": 40,
+    "n_shuf": 40,
+    "note": "H1 expects gap colder (lower M1). Positive delta = gap hotter."
+  },
+  "arm_separation": {
+    "medians": {
+      "gap": 9.115306390904435,
+      "uniform": 9.792939961184317,
+      "shuffle-gaps": 8.572967244810528,
+      "random-band": 8.468111550400916
+    },
+    "order_cold_to_hot": [
+      "random-band",
+      "shuffle-gaps",
+      "gap",
+      "uniform"
+    ],
+    "spread_abs": 1.3248284107834003,
+    "spread_rel_to_median": 0.14979736723525086,
+    "low_sensitivity": false
+  },
+  "elapsed_s": 258.65924763679504,
+  "csv": "campaign2d_P1_full.csv",
+  "protocol": "PREREGISTRATION_2D_GAP_FORCING.md",
+  "feeds_frozen_text": false,
+  "framing": "falsification of H1; not effect-hunting; Paper A independent",
+  "timestamp": "2026-08-13T16:22:26.189398+00:00"
+}

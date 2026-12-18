@@ -1,0 +1,33 @@
+{
+  "V-REPRO": {
+    "medido": "phi 1.2e-15; lap 3.6e-15; scipy=True",
+    "criterio": "phi<=1e-10 (adapt e fixo) e lap<=1e-12, scipy presente",
+    "passou": true
+  },
+  "V-PAIR": {
+    "medido": "hash IC igual nos 3 bracos",
+    "criterio": "identico por replica",
+    "passou": true
+  },
+  "V-NAN": {
+    "medido": "ADAPT:0% FIX:0% KMATCH:0%",
+    "criterio": ">=50% finito (senao t_relax BLOQUEADA, nao veta)",
+    "passou": true,
+    "relax_ok": false
+  },
+  "V-N": {
+    "medido": "[20, 20, 20]",
+    "criterio": "== 20 x3",
+    "passou": true
+  },
+  "V-BOUND": {
+    "medido": "0 corridas com NaN em phi",
+    "criterio": "== 0",
+    "passou": true
+  },
+  "V-RES": {
+    "medido": 0,
+    "criterio": "== 0",
+    "passou": true
+  }
+}

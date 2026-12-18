@@ -1,0 +1,35 @@
+{
+  "inputs": [
+    {
+      "source": "reports/02e_TestC_prime_blocks_z10_max100000.txt",
+      "sha256": "c3de3205c4ab72e48a88af83b3281febe09e49dba3b8ef3ce132a8e5200beeac"
+    },
+    {
+      "source": "reports/02b_ratio_vs_Np_z10_max100000.txt",
+      "sha256": "95e906aef78a852291058ca4c8b395c8dab8608706fc3a4c64ed7e75428a8737"
+    },
+    {
+      "source": "data/zeta_zeros_500.txt",
+      "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46"
+    },
+    {
+      "source": "2026-12-05_paperA_variacao_gaps/RESULTADO.json",
+      "sha256": "2c8ad0641e064553f2547d5e81e59afad39ed40e238da32e13f4cd4f5a6360a8"
+    },
+    {
+      "source": "sol/RESULTADO.json",
+      "sha256": "1b1ca8687c07a8b38edb31317ff60ffb1a770b6c52f752aa3ee16cafcd6afd7d"
+    },
+    {
+      "source": "astra/CERTIFICADO.json",
+      "sha256": "0448c60f429b2d6247b61f5642e941f13544697942d650c22871e001f5ad49a0"
+    }
+  ],
+  "extraction": [
+    "blocks.tsv retains N_p through E_large, in original order.",
+    "ratios.tsv retains N_p through R_E, in original order.",
+    "heights.txt contains entries 1 through 10.",
+    "scores.json retains only the 0.1 score, floor counts, k and summary counts from the December 5 grid.",
+    "The two interval records are regenerated in a temporary directory. Their machine metadata is excluded from comparisons."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "V-REPRO": {
+    "medido": "hS:4.4e-15 rS:4.9e-15 pS:4.4e-15 pW:6.5e-01",
+    "criterio": "S x3 a 1e-6 (veta); W_prime verbatim = diag",
+    "passou": true
+  },
+  "V-WDIAG": {
+    "medido": "49.4133 vs 50.06",
+    "criterio": "DIAGNOSTICO: tie-break do numpy",
+    "passou": true,
+    "veta": false
+  },
+  "V-BUDGET": {
+    "medido": "7.1e-15",
+    "criterio": "< 1e-9 (eq)",
+    "passou": true
+  },
+  "V-NYQ": {
+    "medido": "0.250",
+    "criterio": "<= 0.25 pi/dt",
+    "passou": true
+  },
+  "V-CAT": {
+    "medido": "8c56185f573fe02e",
+    "criterio": "== 8c56185f...",
+    "passou": true
+  },
+  "V-N": {
+    "medido": "[20, 20, 20, 20]",
+    "criterio": "== 20 nos 4 bracos adjudicadores",
+    "passou": true
+  },
+  "V-RES": {
+    "medido": 0,
+    "criterio": "== 0",
+    "passou": true
+  }
+}

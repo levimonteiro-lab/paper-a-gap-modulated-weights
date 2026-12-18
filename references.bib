@@ -1,0 +1,258 @@
+% [2026-09-07, C150] Os campos de auditoria (PROVENANCE / OPERATION Z11e / vereditos) passaram de `note' a `annote'.
+% Motivo: `plain' imprime `note' na bibliografia do PDF (e o underscore em AVALIACAO_ZETA_... rebentava o bbl: 12 erros).
+% `annote' e ignorado por plain/unsrt e o texto fica integral aqui. Nada apagado. Backup: references.bib.pre_annote_20260907.
+
+@article{Riemann1859,
+  author  = {Riemann, B.},
+  title   = {{\"{U}ber die Anzahl der Primzahlen unter einer gegebenen Gr\"{o}{\ss}e}},
+  journal = {Monatsberichte der Berliner Akademie},
+  year    = {1859}
+}
+
+@article{vonMangoldt1895,
+  author  = {von Mangoldt, H.},
+  title   = {{Zu Riemanns Abhandlung} {``\"{U}ber die Anzahl der Primzahlen unter einer gegebenen Gr\"{o}{\ss}e''}},
+  journal = {Journal f\"{u}r die reine und angewandte Mathematik},
+  volume  = {114},
+  pages   = {255--305},
+  year    = {1895}
+}
+
+@article{Weil1952,
+  author  = {Weil, A.},
+  title   = {Sur les ``formules explicites'' de la th\'{e}orie des nombres premiers},
+  journal = {Communications du S\'{e}minaire Math\'{e}matique de l'Universit\'{e} de Lund},
+  pages   = {252--265},
+  year    = {1952}
+}
+
+@book{Davenport2000,
+  author    = {Davenport, H.},
+  title     = {Multiplicative Number Theory},
+  edition   = {3},
+  publisher = {Springer},
+  year      = {2000}
+}
+
+@article{BerryKeating1999,
+  author  = {Berry, M. V. and Keating, J. P.},
+  title   = {The {R}iemann zeros and eigenvalue asymptotics},
+  journal = {SIAM Review},
+  volume  = {41},
+  pages   = {236--266},
+  year    = {1999}
+}
+
+@book{Lapidus2000,
+  author    = {Lapidus, M. L. and van Frankenhuijsen, M.},
+  title     = {Fractal Geometry and Number Theory: Complex Dimensions of Fractal Strings and Zeros of Zeta Functions},
+  publisher = {Birkh\"{a}user},
+  year      = {2000}
+}
+
+@article{LapidusMaier1995,
+  author  = {Lapidus, M. L. and Maier, H.},
+  title   = {The {R}iemann hypothesis and inverse spectral problems for fractal strings},
+  journal = {Journal of the London Mathematical Society},
+  volume  = {52},
+  number  = {1},
+  pages   = {15--34},
+  year    = {1995}
+}
+
+@article{AlpogeFurman2026,
+  author  = {Alp{\"o}ge, Levent and Furman, Ralph},
+  title   = {More than two thirds of the zeta zeros are simple and on the
+             critical line},
+  journal = {arXiv preprint},
+  volume  = {arXiv:2608.13637 [math.NT]},
+  year    = {2026},
+  month   = {aug},
+  doi     = {10.48550/arXiv.2608.13637},
+  url     = {https://arxiv.org/abs/2608.13637},
+  pages   = {21 pp.},
+  annote  = {Rank--trace inequality on a finite compression of Weil's
+             Hermitian form; Sylvester inertia for off-line pairs.
+             Formally verified in Lean 4 (anthropics/zeta-23-lean).
+             MSC 11M06, 11M26, 15A42.
+             PROVENANCE: per the paper, the proof was found autonomously by
+             an automated system (Claude, Anthropic) and verified and
+             communicated by the listed authors.  The SAME object circulated
+             earlier as the preprint `zeta-two-thirds.pdf' (2026-08-10) and
+             was assessed in this corpus as
+             AVALIACAO_ZETA_TWO_THIRDS_2026-08-12.md, whose verdict was
+             `nao deve ser citado como apoio'.  That verdict STANDS: the
+             citation in par:weil-positivity-elsewhere is RESTRICTIVE (it
+             fixes the referent of `Weil positivity' and denies a link), not
+             supportive.  Nothing from the 2/3 theorem transfers to C1--C4}
+}
+
+@article{Groskin2026,
+  author  = {Groskin, Akiva},
+  title   = {High-Precision Approximation of {R}iemann Zeros via the
+             Truncated {W}eil Form},
+  journal = {arXiv preprint},
+  volume  = {arXiv:2605.20224 [math.NT]},
+  year    = {2026},
+  month   = {may},
+  note    = {arXiv version 4, 14 August 2026},
+  annote  = {Version 4, arXiv stamp on the first page. Public implementation of the
+             Connes--van Suijlekom Galerkin matrix for the truncated Weil
+             quadratic form with prime cutoff $p\le c$.
+             ATTRIBUTION: this reference is the IMPLEMENTATION and the
+             numerical study.  The spectral-truncation FRAMEWORK is
+             ConnesVanSuijlekom2021 (verified 2026-08-29).  The specific
+             application to the WEIL FORM has two reported lineages --
+             Connes--van Suijlekom and Connes--Consani--Moscovici (per
+             arXiv:2607.02828). At the August review neither primary had been verified, so
+             the on-line theorem is attributed to `the construction', not
+             to any one paper. The December master supplement identifies Proposition 4.1
+             of arXiv:2511.23257 and Theorem 1.1(iii) of arXiv:2511.22755.
+             OPERATION (Z11e): RESTRICTIVE.  Cited only to mark the boundary
+             of $T_w$ from the outside -- the on-line property holds at every
+             cutoff and so carries no information about zeta, and convergence
+             to the ordinates as $c\to\infty$ is reported OPEN.  Nothing is
+             imported.  This does NOT reopen the RH/zeros/Connes branch,
+             archived 2026-06-29
+             (04.Notes_Archive/Archive_Speculative_RH_Connes_HilbertPolya_
+             Attempts.txt; PROVENIENCIA_REV2_PARA_CONTROLLER.md sec.0).
+             The reported precision figures are properties of that
+             construction and are NOT transferable to the Dirichlet
+             truncation $T_w$ of this paper -- do not import them},
+  url     = {https://arxiv.org/abs/2605.20224}
+}
+
+@article{Inoue2026,
+  author  = {Inoue, Sh{\=o}ta},
+  title   = {Small gaps between consecutive zeros of the {R}iemann
+             zeta-function},
+  journal = {arXiv preprint},
+  volume  = {arXiv:2604.05733 [math.NT]},
+  year    = {2026},
+  annote  = {Resonance--correlation method (Montgomery pair correlation
+             synthesised with Montgomery--Odlyzko).  Resonator
+             $R(s)=\sum r(n)n^{-s}$ with Bui--Milinovich--Ng coefficients;
+             approximator from $\log\zeta(s+ih/2)-\log\zeta(s-ih/2)$.
+             Under RH, $\mu<0.50895$, past the barrier near $0.515$.
+             OPERATION (Z11e): TERMINOLOGICAL SEPARATION ONLY.  Cited to
+             disarm two homonyms -- `gap' (theirs = between ZEROS, ours =
+             between PRIMES) and `resonator' (theirs = coefficients
+             OPTIMISED, ours = a fixed Dirichlet sum EVALUATED, now written
+             R_pr).  It is NOT a formula for $k$ and supplies no weight law.
+             DELIBERATELY NOT USED as a precedent licensing a probe framing
+             of $T_w$: that recast was considered on 2026-08-28 and left
+             OUT.  sec:def-T-v1 is unchanged.  Parked as a testable item,
+             not as text -- see CHECKLIST_PENDENTES},
+  url     = {https://arxiv.org/abs/2604.05733}
+}
+
+@article{ConnesVanSuijlekom2021,
+  author  = {Connes, Alain and van Suijlekom, Walter D.},
+  title   = {Spectral truncations in noncommutative geometry and operator
+             systems},
+  journal = {Communications in Mathematical Physics},
+  volume  = {383},
+  number  = {3},
+  pages   = {2021--2067},
+  year    = {2021},
+  note    = {arXiv:2004.14115},
+  annote  = {arXiv:2004.14115.  This is the SPECTRAL TRUNCATION FRAMEWORK
+             (operator systems; worked examples are truncations of the
+             circle and Toeplitz matrices).  It is NOT the paper that
+             applies the framework to the WEIL QUADRATIC FORM at a prime
+             cutoff.  Cited here only for the framework.  Per
+             arXiv:2607.02828 the Weil-form truncation has TWO lineages --
+             Connes--van Suijlekom and Connes--Consani--Moscovici -- inside a
+             longer line that the same source dates as Yoshida (1992),
+             Bombieri (2001, 2003), Connes--Consani (2023) and
+             Connes--Consani--Moscovici (2025+).  Adjacent and distinct: the
+             PROLATE operator line, Connes (1998) and Connes--Moscovici
+             (2021), arXiv:2310.18423 `Zeta zeros and prolate wave
+             operators' -- a DIFFERENT construction, not the Galerkin
+             truncation at p<=c. At the August review those primaries had not been read;
+             the lineage above records that earlier secondary-source account. The December
+             supplement identifies the proposition and theorem from the primary papers},
+  url     = {https://arxiv.org/abs/2004.14115}
+}
+
+% [2026-09-09, C185] Vizinhos de literatura (merge das duas avaliacoes do autor): Beurling (classe de alfabetos do S3-01),
+% Torquato (primos como padrao pontual, eixo linear) e as tres referencias nomeadas em par:related-constructions sem \cite.
+% DOIs omitidos de proposito (verificar na submissao).
+
+@article{Beurling1937,
+  author  = {Beurling, Arne},
+  title   = {Analyse de la loi asymptotique de la distribution des nombres premiers g\'en\'eralis\'es. {I}},
+  journal = {Acta Mathematica},
+  volume  = {68},
+  pages   = {255--291},
+  year    = {1937}
+}
+
+@article{DiamondMontgomeryVorhauer2006,
+  author  = {Diamond, Harold G. and Montgomery, Hugh L. and Vorhauer, Ulrike M. A.},
+  title   = {Beurling primes with large oscillation},
+  journal = {Mathematische Annalen},
+  volume  = {334},
+  number  = {1},
+  pages   = {1--36},
+  year    = {2006}
+}
+
+@article{Zhang2007,
+  author  = {Zhang, Wen-Bin},
+  title   = {Beurling primes with {RH} and {B}eurling primes with large oscillation},
+  journal = {Mathematische Annalen},
+  volume  = {337},
+  number  = {3},
+  pages   = {671--704},
+  year    = {2007}
+}
+
+@article{TorquatoZhangDeCourcyIreland2018,
+  author  = {Torquato, Salvatore and Zhang, Ge and de Courcy-Ireland, Matthew},
+  title   = {Uncovering multiscale order in the prime numbers via scattering},
+  journal = {Journal of Statistical Mechanics: Theory and Experiment},
+  volume  = {2018},
+  pages   = {093401},
+  year    = {2018}
+}
+
+@article{ZhangMartelliTorquato2018,
+  author  = {Zhang, Ge and Martelli, Fausto and Torquato, Salvatore},
+  title   = {The structure factor of primes},
+  journal = {Journal of Physics A: Mathematical and Theoretical},
+  volume  = {51},
+  number  = {11},
+  pages   = {115001},
+  year    = {2018}
+}
+
+@article{MauduitSarkozy1997,
+  author  = {Mauduit, Christian and S\'ark\"ozy, Andr\'as},
+  title   = {On finite pseudorandom binary sequences {I}: Measure of pseudorandomness, the {L}egendre symbol},
+  journal = {Acta Arithmetica},
+  volume  = {82},
+  number  = {4},
+  pages   = {365--377},
+  year    = {1997}
+}
+
+@article{Vaidyanathan2014,
+  author  = {Vaidyanathan, P. P.},
+  title   = {Ramanujan sums in the context of signal processing---{P}art {I}: Fundamentals},
+  journal = {IEEE Transactions on Signal Processing},
+  volume  = {62},
+  number  = {16},
+  pages   = {4145--4157},
+  year    = {2014}
+}
+
+@article{Babcock1953,
+  author  = {Babcock, Wallace C.},
+  title   = {Intermodulation interference in radio systems: Frequency of occurrence and control by channel selection},
+  journal = {Bell System Technical Journal},
+  volume  = {32},
+  number  = {1},
+  pages   = {63--73},
+  year    = {1953}
+}

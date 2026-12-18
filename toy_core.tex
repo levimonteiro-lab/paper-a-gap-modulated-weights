@@ -1,0 +1,73 @@
+\section{Measurements transferred from the main text}
+\label{toy-core-summary}
+The equal-budget toy results refer to the observables in
+Table~\ref{tab:s1-decoupling-dyn}. The six exploratory branches are the
+quadratic Julia escape map, the many-body kinetic response, semiclassical
+emission, the Thomson-type trap, the coupled discrete map, and the
+continuous spatial-field smoke test. Their inputs, controls and supported
+readouts are in this companion (Section~\ref{sec:dyn-protocols}). In the band-matched
+trap grid, over the 36 cells after taking six-seed medians, zeros were
+coldest in 31 and the Dirichlet drive hottest in 31, jointly in 29;
+zeros were below random in 32. The burst rule admits one-mode draws when the reservoir reaches its prescribed threshold. These are separate from continuum field comparisons.
+ZENV-01's spectrum-matched comparison met its tie criterion; CASC-01
+recorded an adverse \(5.85\)-time-unit delay. ZENV-03 failed its
+all-arm Courant gate and CASC-02 failed its comparison gates. The latter
+two provide no adjudicated direction. The \href{Historical_companion.pdf}
+{historical companion} retains the superseded slope diagnostic and the
+controls needed to interpret it.
+
+\subsection{Phase alignment on a plate and the grain calibration}
+\label{toy-core-plate}
+In a documentary bench on a free plate forced by several tones at once
+(Chladni controller, 2026-10-05: eight tones, the same weight vector by index in
+every arm, \(\sum a^2=1\) before gain adjustment), consider first zero
+forcing phases. Across \(k=0,-0.5,-1\), the spatially averaged crest
+relative to its majorant ranged from \(0.955\) to \(0.970\) for the mapped
+log-prime grid. The ten-grid Cram\'er mean ranged from \(0.932\) to \(0.953\)
+(individual values \(0.875\)--\(0.973\)). The corresponding ranges were
+\(0.786\)--\(0.839\) for equal spacing and \(0.844\)--\(0.892\) for the
+Golomb ruler. At each tilt both commensurate grids gave larger rest
+areas than the prime grid and the Cram\'er mean. The plate used its own
+modal coefficients. For the Dirichlet
+polynomial in the main text, the corresponding triangle bound is
+\(S_1=\sum_p|w_p|/\sqrt p\).
+A later calibration added simulated grains at \(3g\). Across four calibrations,
+observed occupancy correlated with the proposed rest map at \(-0.37\) to
+\(-0.42\); the calibration failed and the 60 comparative cells were left
+unrun. A separate commensurate eight-tone control reproduced the direction
+of the number-of-tones effect. The original acceleration map remains a
+prediction of the linear plate model. For the preliminary plate test the
+15 Jaccard comparisons covered the zero-phase arms on all 13 alphabets
+(including ten independently drawn Cram\'er alphabets) and Schroeder phases
+on the two commensurate grids. One value reached \(0.901\) against the
+prespecified ceiling \(0.9\).
+See the \href{evidence/history/plate/fase0_controlador.py}{plate solver and phase arms}, the
+\href{Historical_companion.pdf}{historical companion} and the
+\href{evidence/core/chladni_grains.md}{grain calibration}.
+The unrestricted-time phase argument applies to the original prime
+logarithms. The plate maps both endpoints to 15 and 75, so its
+frequencies satisfy \(5\omega_{\min}=\omega_{\max}\).
+In the finite plate measurement the Cram\'er 10th--90th percentile crest band
+included the prime value at two of three tested tilts. Address collisions
+and the crest attained within a fixed time window are distinct measurements.
+
+\subsection{Escape times and the comparison of index scales}
+\label{toy-core-escape}
+The left panel pools pixel escape times over eight seeds (137--144),
+using a \(56\times56\) grid, a 40-iteration limit and four weighting schemes.
+The right panel uses 40 shuffles. These settings belong to the archived
+\href{evidence/figures/historical/make_supplement_escape_Rdelta.py}{figure generator}.
+The five-seed escape-fraction comparison is reported separately in
+Table~\ref{tab:s1-decoupling-dyn}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/supplement_escape_box_Rdelta_hist.png}
+\caption{Supplemental \emph{toy}-protocol diagnostics under strict $S1$
+at $k=-0.5$ (zeros ON).
+\textbf{(a)} Julia escape-time boxplots: trajectory-level near-degeneracy.
+\textbf{(b)} Histogram of a \emph{non-canonical} toy-scale $R_\delta$
+proxy ($N_p=40$, $N_z=20$)---absolute values $\sim 1$--$2$ must
+\emph{not} be identified with the canonical design table in the main text
+($0.225/0.391$).  Canonical absolutes: skeleton log triad only.}
+\label{fig:supplement-escape-Rdelta}
+\end{figure}

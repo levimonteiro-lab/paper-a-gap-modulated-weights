@@ -1,0 +1,82 @@
+{
+  "id": "SMOKE-REV2-BRIDGE-01",
+  "k": -0.5,
+  "amps": [
+    0.2593923079567201,
+    0.5072188171030522,
+    0.35249212719671835,
+    0.45250281309330864,
+    0.1544659463173854,
+    0.5679572853522664
+  ],
+  "phases": [
+    5.727453978043228,
+    1.971467533609002,
+    4.086838597691738,
+    5.106693552789794,
+    0.6563676572266453,
+    3.2033997907943625
+  ],
+  "triad_ref_source": "triad03_csv_median",
+  "T_trans": 500.0,
+  "T_anal": 3000.0,
+  "field": {
+    "D": 0.01,
+    "r": 0.2,
+    "B2": 0.5,
+    "B3": 0.2,
+    "F": 0.15,
+    "Nx": 64,
+    "N2d": 64
+  },
+  "gates": {
+    "GO_CORR": 0.7,
+    "GO_CLEAR": 10,
+    "NOGO_CORR": 0.3,
+    "NOGO_CLEAR": 6
+  },
+  "rows": [
+    {
+      "arm": "TRIAD_live",
+      "n_clear": 20,
+      "corr_pred": 0.873451759797198,
+      "corr_triad_live": 1.0,
+      "corr_triad_ref": 0.9855006859026413
+    },
+    {
+      "arm": "TRIAD_ref",
+      "n_clear": -1,
+      "corr_pred": 0.8782945488628471,
+      "corr_triad_live": 0.9855006859026412,
+      "corr_triad_ref": 1.0
+    },
+    {
+      "arm": "FIELD_1D",
+      "n_clear": 21,
+      "corr_pred": 0.5180381769761451,
+      "corr_triad_live": 0.38109271955988827,
+      "corr_triad_ref": 0.36700622693834284
+    },
+    {
+      "arm": "FIELD_2D",
+      "n_clear": 21,
+      "corr_pred": 0.5180381769761451,
+      "corr_triad_live": 0.38109271955988827,
+      "corr_triad_ref": 0.36700622693834284
+    }
+  ],
+  "verdict_1d": "AMBIGUOUS",
+  "verdict_2d": "AMBIGUOUS",
+  "overall": "AMBIGUOUS",
+  "elapsed_s": 295.08456802368164,
+  "note": "Exploratory smoke. CORRECTED: no spatial field in analysis window. Does not alter TRIAD/CHAIN locks or Paper C.",
+  "correction_2026-08-20": {
+    "spatial_field_in_analysis_window": false,
+    "what_ran": "0D scalar with L0=r-D=0.19 after spatial modes died in T_trans",
+    "L0": 0.19,
+    "least_damped_nontrivial_L": -16.185,
+    "1d_2d_bit_identical": true,
+    "supported_claim": "Z11 of plants (linear operator swap 0D); addresses hold, k-contrast drops",
+    "unsupported_claim": "0D to spatial field bridge / addresses survive spatial extension"
+  }
+}

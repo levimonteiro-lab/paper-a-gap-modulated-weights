@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in]{geometry}
+\usepackage{xr-hyper}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,float}
+\newtheorem{remark}{Remark}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[][nocite]{PaperA_core}[PaperA_core.pdf]
+\externaldocument[][nocite]{PaperA_supp}[PaperA_supp.pdf]
+\hypersetup{pdftitle={From prime-gap weights to driven dynamics},pdfauthor={Levi Monteiro de Carvalho}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\Sone}{S_1}
+\newcommand{\KE}{\mathrm{KE}}
+\newcommand{\record}[2]{\href{#1}{#2}}
+\title{From prime-gap weights to driven dynamics\\[3pt]
+ \large A companion to the finite spectral audit}
+\author{Levi Monteiro de Carvalho}
+\date{17 December 2026 \(\cdot\) Revision 2}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+A finite sum can have less near-resonant triadic content after its coefficients
+are reweighted. What changes when those coefficients actually drive a system?
+In five matched runs, the gap and flat profiles gave almost the same escape
+fraction in a quadratic map and the same mean late kinetic energy to two
+decimal places in a softened particle model. In a separate confined-charge
+simulation, changing the frequency grid at a matched squared-amplitude drive budget produced
+large changes in kinetic energy. A gated emission model, two discrete maps
+and field calculations show how the choice of output, its sampling rule
+and the resolved degrees of freedom affect these comparisons.
+\end{abstract}
+
+\section{Holding the amplitude budget fixed}
+For the prime modes used in the first comparison, write $g_p$ for the
+preceding gap, with $g_2=1$. The reference profile at $k=-0.5$ is
+$w_p=\max(0.05,1+k\,g_p/\log p)$. The flat profile assigns equal weights.
+For the shuffled-gap controls, the gaps are reassigned to the fixed prime
+positions before forming the weights. A common rescaling within each arm
+matches
+\[
+ \Sone(w)=\sum_p |w_p|/\sqrt p .
+\]
+This fixes a sum of amplitude magnitudes. Mean-square drive, energy delivered
+to the system and output energy each require a separate calculation. The
+confined-charge comparison on page~\pageref{sec:thomson} instead matches
+the sum of squared input amplitudes.
+
+The \href{PaperA_supp.pdf}{mathematical supplement} defines the
+finite triad index $R_\delta$. In its 100-prime calculation, the gap and flat
+profiles give $0.22461$ and $0.39082$, respectively. Those values describe
+frequency mismatches and assigned spectral amplitudes. A map adds a
+recurrence and an escape boundary. A particle system adds an interaction,
+a drive coupling and a time window. Each supplies an independent observable.
+
+In the comparisons below, \emph{escape} counts threshold crossings on a
+finite grid before an iteration cap, \emph{late} refers to the terminal time
+window of a given run, and a \emph{mode} can be an input frequency, an
+emission bin or a spatial Fourier component. The corresponding grids and
+units are specified for each measurement. The
+\record{repro/companion/SOURCES.tsv}{source index} identifies the underlying
+records by file and checksum.
+
+\newpage
+\section{Quadratic maps and softened particles}
+\label{sec:julia}
+For the Julia map, $z_{n+1}=z_n^2+c+d_n(z_n)$, where
+$c=-0.8+0.156i$ and $z_0$ ranges over a $64\times64$ grid. The finite kick
+combines prime tones with temporal phases $n\log p$, coordinate-dependent
+sines and cosines, and a second channel using 20 zero ordinates. Escape
+requires $|z|>4$ before the 40-iteration cap. For the softened particle
+model, each of 30 particles feels an attractive softened pair force and
+coordinate-dependent periodic forcing. There are 40 prime modes and the
+same 20 zero ordinates in both experiments. The particle run uses
+$\Delta t=0.01$, $T=40$ and the final quarter for kinetic energy. The
+adaptive variable $\psi$ is disabled.
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+Output at the unit amplitude setting & Gap & Flat & Shuffled gaps\\
+\midrule
+Julia escape fraction & 0.88110 & 0.88232 & $0.88423\pm0.00282$\\
+Late kinetic energy (model units) & $46.17\pm7.57$ & $46.17\pm7.71$ & $45.55\pm7.90$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values average five seeds per arm. Dispersion is the sample standard
+deviation. The Julia kick for the fixed gap and flat profiles gives the
+same field on each seed. The five particle initial conditions vary across
+seeds. All three particle arms matched $\Sone=2.9959964$.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{companion_figures/julia_particles.pdf}
+\end{center}
+\refstepcounter{figure}{\small\textbf{Figure \thefigure.} Each light line connects the outputs under a common seed.
+Coincident points on the first two Julia profiles represent five identical
+values. In the particle model, differences between initial conditions are
+larger than shifts in the means across profiles. Source records
+\record{repro/companion/data/julia/raw_full_s1_zeros.csv}{Julia} and
+\record{repro/companion/data/nbody/raw_full_s1_zeros.csv}{particles}.}
+
+\paragraph{Mandelbrot parameter plane.}
+A separate calculation fixes $z_0=0$ and varies $c$ on a $160\times120$ grid.
+Here the additive kick uses 24 prime modes, the coordinates of $c$, and
+amplitude $0.015\,w_p/\sqrt p$. With the 80-iteration cap and matched
+$\Sone$, the escape fractions are $0.79000$, $0.78969$ and $0.78962$
+(gap, flat, shuffled). The corresponding mean escape iterations among
+escaping pixels are 6.177, 6.161 and 6.252. The raw flat fraction was
+0.79333. These grid counts measure finite-time escape. The ordering of the
+100-prime spectral index supplies no comparable ordering of escape or
+confinement in these runs.
+
+\newpage
+\section{Confined charges and gated emission}
+\label{sec:thomson}
+\paragraph{Frequency controls.}
+The Thomson-type model has repelling charges, drag, a transverse magnetic
+term and a circular wall. Four input families share
+the same nominal band and squared-amplitude drive budget. The 10-mode
+Dirichlet drive uses prime logarithms with gap weights. Its von Mangoldt
+completion has 16 modes. The other drives use either the first eight zero
+ordinates affinely mapped to the band or eight random frequencies drawn
+from the band. The zero and random arms also match in mode count. Six amplitudes,
+three particle counts ($8,16,30$), two horizons ($40,160$) and six phase
+seeds per arm give 864 integrations; in the random arm the seed also selects the grid.
+
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+Drive scale $F$ & Dirichlet & von Mangoldt & Mapped zeros & Random band\\
+\midrule
+0.10 & 1.65 & 1.27 & 1.09 & 1.34\\
+0.80 & 27.50 & 15.73 & 7.08 & 14.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are medians of late kinetic energy divided by the drive-free
+reference, pooled over particle count, horizon and seed at each dose.
+The zero-grid drive yields less late kinetic energy than the random drive
+in both rows. A separate ensemble at $F=0.80$ compared the fixed zero grid
+with 100 grids per family, each evaluated at ten phase seeds. In that
+experiment, 23 random grids, 18 synthetic Gaussian-unitary-ensemble
+grids and one minimum-spacing (blue-noise) grid had a lower energy ratio
+than the fixed zero grid. A low energy relative to the random median is
+thus compatible with several frequency arrangements.
+
+The runaway energy threshold was crossed in 0/864 integrations. The
+corrected wall-packing rule counts a run when the mean late fraction of
+particles within the outer $2\%$ of the radius reaches $0.25$. Applied to
+the archived fractions it gives 158/864, comprising 0/288, 10/288 and
+148/288 at $N=8,16,30$. The archived status labels used 0.95 for this
+second criterion. Recounts should use the \texttt{pinned\_late} column.
+
+\paragraph{Sampling a mode from an energy reservoir.}
+A separate 24-particle emission model accumulates a classical
+acceleration-squared proxy in a reservoir. Over $T=40$ at $\Delta t=0.025$
+the coupling is $0.003$, $k=-0.15$, and eight levels are assigned
+$E_m=\gamma_m/(2\pi)$ in model units. Once the reservoir reaches $E_4$,
+levels from $m=3$ become eligible subject to available energy. The draw is
+weighted by $|\sum_p w_p p^{-1/2-i\gamma_m}|^2$ and a Gaussian energy
+window of width 6. Thus a correspondence between counts and filter weights
+is built into the sampling law. In the five-seed record, the Pearson
+correlation on the eligible band averaged $0.60\pm0.09$ for gap weights,
+$0.08\pm0.25$ after reassigning raw gaps at fixed $\sum_p|w_p|$, and
+$0.49\pm0.10$ for flat weights (population SD across seeds in each arm).
+Removing the Gaussian window gave $0.57\pm0.09$ for gap weights. The gap
+and flat arms used the same five seeds. Their mean difference is $+0.11$.
+Reconstructing its paired standard error from these marginal summaries
+would also require the covariance across seeds.
+Sections~\ref{sec:emission-motor}--\ref{sec:emission-controls} give the
+implemented force, draw probabilities, correlations and low-threshold trapping at the first level.
+
+\newpage
+\section{Two discrete forcing experiments}
+The \record{evidence/history/receivers/tests_revalidation/05_continuum/test_logistic_forcing_min.py}{first model} is a scalar recurrence in discrete time. At step $n$ the
+logistic map receives a drive with fixed frequencies and seeded phases,
+\[
+ x_{n+1}=3.7x_n(1-x_n)+0.02\sum_{p}w_p\sin(n\log p+\phi_p).
+\]
+The executor maps any out-of-range update $x$ back to
+$0.5+0.1\tanh(x-0.5)$. It uses 30 primes, discards 1,500 steps and
+retains 3,000. For the mean-subtracted trajectory let $q_j$ be the
+fraction of non-DC Fourier power in bin $j$. The output is
+$H=-\sum_j q_j\log q_j$ in nats. The shuffle column averages five
+reassignments. The equalisation sets $\Sone=2.62624$, although the
+recurrence itself multiplies each sine directly by $w_p$.
+The \record{evidence/history/fields/REV2_June_draft.pdf}{June REV2 draft}
+posed the original question for a scalar field. The second experiment uses a later two-mode map.
+
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+System and observable & Input budget & Gap & Flat & Shuffled gaps\\
+\midrule
+Logistic, $H$ (nats) & Raw & 6.45746 & 6.71300 & 6.55604\\
+ & Matched $\Sone$ & 6.45746 & 6.45045 & 6.61445\\
+\addlinespace
+Later two-mode map, $H_{\rm eff}$ & Raw & 0.09305 & 0.47310 & 0.08250\\
+ & Matched $\Sone$ & 0.09305 & 0.09056 & 0.12758\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the logistic model the ordered--flat entropy difference changes from
+$-0.25554$ to $+0.00701$ nat. The Fourier triad counter on the solution
+returned zero for all entries. This output counter and the input
+log-frequency triad index use different frequencies and normalisations.
+
+\paragraph{Later two-mode map inspired by the REV2 draft.}
+Two complex numbers $u_n,v_n$ undergo damped, weakly coupled nonlinear
+updates. A clock cycles over 40 zero ordinates. At $t_n=\gamma_{1+(n\bmod
+40)}$ the inputs are $F_n=0.015\sum_{p}w_p e^{-it_n\log p}$ for $u$ and
+$\Re F_n$ for $v$. For $D(a,b)=0.85a+0.006b-0.02a|a|^2$, the simultaneous updates are
+$u'=D(u,uv)+F_n$ and $v'=D(v,\bar u v)+\Re F_n$. Each variable with
+magnitude above 5 is rescaled to magnitude 5. The
+\record{evidence/history/receivers/tests_revalidation/05_continuum/test_rev2_discrete_min.py}{discrete executor}
+uses 24 primes, 800 transient steps and 1,200
+retained steps. It measures
+$H_{\rm eff}=\langle|u_n|^2+|v_n|^2\rangle$. Matching $\Sone=2.29490$
+changes the gap--flat difference from $-0.38005$ to $+0.00248$.
+The shuffled mean after matching is appreciably higher than both. The
+conclusion about convergence of the gap and flat responses applies to
+those two profiles.
+
+At the reference $k=-0.5$, central finite differences in six mean-zero
+directions of weight space gave positive values from 0.00109 to 0.00209.
+This samples directional curvature of the simulated late energy around
+one weight vector. A general positivity statement would require control
+of all directions and the approximations in the response.
+The \record{repro/companion/data/maps/continuum_logistic_forcing_min.csv}{logistic}
+and \record{repro/companion/data/maps/rev2_discrete_design.csv}{two-mode map}
+tables preserve the raw and matched observations.
+
+\newpage
+\section{What the field calculations resolve}\label{sec:dyn-fields}
+\paragraph{Archived two-field demonstration in the REV2 project.}
+The \record{evidence/history/fields/rev2_2field_etdrk4.py}{archived solver}
+advances two real fields on a periodic $128^2$ grid with a different linear
+operator from the scalar equation in the June draft. The forcing is a
+normalised outer product of a static hybrid input array with itself. The
+array combines transforms of prime and zero data. A cubic self-interaction
+and a cross-term $-uv^2/2$ enter the $u$ update, with the analogous terms
+for $v$. The code applies exponential linear evolution and an explicit
+nonlinear increment at $\Delta t=0.01$ up to $T=5$. This is a different
+equation, spatial representation and input from the later two-mode map.
+The field demonstration contains neither its cyclic zero clock nor its
+gap-weight rescaling.
+
+For a related archived linearisation, the 50 extracted eigenvalues agreed
+with the implemented Fourier-grid dispersion to a maximum relative
+difference of $5.4\times10^{-9}$. The wavenumber grid included an extra
+factor of $2\pi$. These eigenvalues diagnose a discretised linear
+operator. They supply no empirical identification of zeta ordinates.
+
+\paragraph{Later test with a spatially uniform drive.}
+A later test drove one- and two-dimensional field solvers with six temporal
+tones. At the end of the transient both solvers measured only the spatially
+uniform mode. Their reported outputs agreed exactly. An extra factor of
+$2\pi$ in this test's wavenumber grid changed the linear rate of the first
+nonuniform mode from the intended $+0.160$ to $-16.185$. Uniform data and a
+uniform source preserve the uniform subspace under the local nonlinearity.
+Within this scalar response the rank correlation across 21 second-order
+lines was 0.3299 using amplitude products alone. Rescoring the same
+scalar output with the transfer function calculated from the scalar operator at $\omega_i$, $\omega_j$
+and $\omega_i+\omega_j$ raised the rank correlation to 0.9442.
+
+\paragraph{Two completed comparisons.}
+ZENV-01 recorded 640 runs on a $64^2$ grid. Against controls matched in
+radial spectral support and forcing power, its triadic output statistic
+differed by $-0.05$ estimated standard errors. The temporal-envelope
+contrast in energy variance was within about $0.001$ standard errors.
+Both comparisons met the protocol's tie rule. At the tested amplitude,
+mean field energy was 0.0915 with the drive off and 0.0924 with it on.
+The decaying initial condition accounts for most of the late signal in
+this short run. In 60 runs of a separate Allen--Cahn test, CASC-01, the
+interface-gradient statistic peaked 5.85 time units after a pulse under
+adaptive forcing and at the pulse under fixed forcing. The delay counted
+as an adverse outcome. The fixed runs had a negligible response to the
+pulse, which limits the interpretation of the peak as a cascade.
+
+\paragraph{Two blocked comparisons.}
+In the scalar Allen--Cahn test, CASC-02, 60 runs compared adaptive, fixed
+and mean-matched forcing. The adaptive runs reached the chosen relaxation
+threshold. Both fixed groups stayed above it because forcing maintained
+a residual texture. A second diagnostic had relative dispersion
+$2\times10^{-5}$ against a required $10^{-4}$. The protocol therefore
+returned no adjudicated comparison. In ZENV-03, a periodic
+two-dimensional Navier--Stokes vorticity solver received spatial Fourier
+forcing with prescribed temporal envelopes. After 320 runs the harmonic
+arm reached Courant number 1.013, above the required all-arm bound of
+0.6. The contrast remained blocked even though the other arms met that
+bound. A blocked test leaves the direction and magnitude of the proposed
+effect open.
+
+\paragraph{Reading the records.}
+The \record{repro/companion/SOURCES.tsv}{source index} ties each series to its
+original path. Sections~\ref{sec:semiclassical-emission} and~\ref{sec:thomson-regimes} give
+the detailed emission protocol and extended trap controls. The
+\href{PaperA_supp.pdf}{mathematical supplement} preserves the geometric
+catalogues, von Mangoldt comparisons and probe-energy maps. The
+\href{PaperA_supp.pdf}{finite-prefix proofs} give the
+algebraic claims. The response comparisons here apply to their stated
+models, time windows and numerical gates.
+\clearpage
+\input{toy_supp_scope}
+\input{toy_supp_emission}
+\input{toy_supp_thomson}
+\input{toy_supp_slope}
+\input{toy_supp_models}
+\input{toy_supp_equal_budget}
+\input{toy_core}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

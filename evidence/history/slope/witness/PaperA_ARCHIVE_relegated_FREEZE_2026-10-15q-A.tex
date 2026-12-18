@@ -1,0 +1,277 @@
+%% ============================================================
+%% PAPER A — SUPLEMENTO (companions: Thomson, emissao, slope, toys, Fibonacci, RMT/geometria, von Mangoldt)
+%% gerado 2026-09-05 por copia de A_Unified_Arithmetic-Spectral_Framework.txt (MAPA_CORTE_PAPER_A, C94/C95).
+%% Banners % 🔴 AUDIT ficam visiveis para o autor redigir por cima. O .txt-corpus esta intacto.
+%% ============================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% PAPER A -- manuscrito principal.  Cabecalho de conjunto instalado 2026-08-09.
+%%
+%% Ate hoje este ficheiro nao declarava o conjunto: a lista de documentos so
+%% existia nos cabecalhos dos satelites, e foi por isso que o esquema derivou
+%% (dois "Paper B" a coexistir, "Layer 2" a designar duas coisas).
+%% A ancora passa a declarar o conjunto.
+%%
+%% CONJUNTO DE DOCUMENTOS
+%%   Paper A   A Unified Arithmetic-Spectral Framework      <- ESTE FICHEIRO
+%%             nucleo aritmetico: w_n(k), S1, T, R_E, R_delta, C1-C4
+%%   Paper B   Estagio residual / ANC, filtro band-matched   (planeado)
+%%   Paper C   Arithmetic Placement and Programmable          <- EXISTE
+%%             Intermodulation                                 draft 14 pp, compila
+%%             ficheiro: Drafting/Paper_C_Nonlinear_Cascade/
+%%                       C_Arithmetic_Placement_and_Programmable_Intermodulation.txt
+%%   Paper D   Arithmetic Graphs: espectro do grafo div-GCD  (venue proprio)
+%%             ficheiro: Drafting/Paper_D_Arithmetic_Graph_Spectra.txt
+%%   [CABECALHO CORRIGIDO 2026-08-29] apontava para
+%%   Paper_B_Layer1_Arithmetic_Graphs.txt, renomeado a 2026-08-21 -- PONTEIRO
+%%   MORTO durante 8 dias.  E listava o Paper C como "planeado" desde 08-16.
+%%   Apendice A2  Contexto analitico (von Mangoldt, Weil, GUE, Hilbert-Polya)
+%%             ficheiro: Drafting/Apendice_A2_Analytic_Notes.txt
+%%             D6 2026-08-24: 2-3 pp absorvidas em sec:analytic-context; resto no A2
+%%             NAO e um paper. Absorver 2-3 paginas aqui.
+%%
+%% VOCABULARIO DE CAMADAS -- nao confundir com as letras
+%%   Layer 1 = geometria da rede aritmetica (grafos)      -> Paper D
+%%   Layer 2 = o controlador espectral (gaps, S1, R_E, R_delta) -> ESTE PAPER
+%%   O "Apendice A2" e contexto analitico PARA a Layer 2; nao E a Layer 2.
+%%
+%% Plano de montagem: PLANO_DE_MONTAGEM_2026-08-09.md
+%% Contrato de claims: CANONICAL_CLAIMS_FROZEN.md  (C1-C4, T1-T5, Z1-Z12)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[11pt,a4paper]{article}
+%% [2026-09-05, C135] referencias cruzadas core<->supp: compilar 2x cada (pdflatex core; pdflatex supp; core; supp)
+\usepackage{xr}
+\externaldocument{PaperA_core}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\newtheorem{remark}{Remark}
+
+%% [TITULO CORRIGIDO 2026-08-09] Anterior:
+%%   "A Unified Arithmetic-Spectral Framework: Prime-Gap Modulation,
+%%    Geometry-Spectrum Correspondence, and Emergent Order from Arithmetic Chaos"
+%%
+%% Testado elemento a elemento contra o corpo. Tres dos quatro nao sobrevivem:
+%%
+%%  "Arithmetic Chaos"  -- a palavra "chaos" aparece UMA vez no paper inteiro:
+%%      no proprio titulo. Zero ocorrencias no corpo. Termo sem referente.
+%%
+%%  "Emergent Order"    -- a expressao so existe no titulo, e o corpo NEGA-A
+%%      duas vezes: "it is not an emergent property of a finite..." e "This is
+%%      a structural law for the reflected object, not an emergent property".
+%%      A terceira ocorrencia de "emergent" e "the emergence of negative
+%%      weights" -- um defeito, nao ordem. O titulo contradizia o corpo.
+%%
+%%  "Geometry-Spectrum Correspondence" -- ha seccao, mas o corpo chama-lhe
+%%      "an organisational ANALOGY with geometry-spectrum ideas" e "the ANALOGY
+%%      with fractal-string geometry-spectrum correspondences". Analogia, nao
+%%      correspondencia. A seccao mantem-se, com o estatuto que ja declara.
+%%
+%%  "Unified"           -- 11 ocorrencias, todas a significar sec:unified-T /
+%%      eq:T-unified / "Unified definition of T(s)": UMA definicao de T que
+%%      reconcilia duas versoes anteriores. Nao e unificacao de teorias.
+%%
+%% Sobrevive "Prime-Gap Modulation", que e de facto o assunto. O subtitulo novo
+%% nomeia o que o paper contribui: o orcamento equalizado e os dois
+%% diagnosticos, com os controlos que os tornam interpretaveis.
+%% Os companion graphs (Paper D) NAO melhoraram R_E/R_delta -- resultado
+%% negativo reportado la, e mais uma razao para o titulo nao prometer unificacao.
+% 🔴 AUDIT S3-01 2026-09-04 (sitio 1 — RESOLVIDO 2026-09-05, texto instalado, C86; S3-01):
+%   SUBSTITUIR o fim do titulo por: «...with Uniform, Order, and Alphabet Controls».
+\title{Paper A --- archive of relegated material (13h-A): spectral slope under arithmetic forcing}
+\author{Levi Monteiro de Carvalho}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+\paragraph{Status.} This file collects material relegated from the Paper~A supplement at the 13h-A freeze (2026-10-05; C1080, audit item B5). It is \emph{documental} and is not part of the manuscript's claims. The section below is reproduced verbatim from the 13g-A supplement (lines 1696--1873); it is kept because it records a run that was made, and relegated because (i) its attractor language and its statement about energy concentration near \(\operatorname{Re}(s)=1/2\) contradict the \(\sigma=1/2\)-as-gauge position of the core, (ii) its own closing relation \(a_\infty=a_\infty(\Phi)\), \(\Phi=\operatorname{Var}(w)\), says that the controlling quantity is the dispersion of the amplitudes, and the null that would test this (random weights with the same \(\Phi\)) has not been run, and (iii) it uses its own gap normalisation \((g-\langle g\rangle)/\sigma_g\). Cross-references to the supplement (\texttt{eq:T-unified}, \texttt{eq:E-interference}) are left as in the original and will print as \texttt{??} here.
+
+\section{Spectral Slope as a Macroscopic Attractor under Arithmetic Forcing}
+\label{sec:spectral-attractor}
+
+The pure number-theoretic core of this paper is the prime-modulated Dirichlet spectral transform~\eqref{eq:T-unified} and its interference energy~\eqref{eq:E-interference}. The present section records an exploratory dynamical transfer in which the same one-parameter family of prime-gap correlations is used as a selection parameter for a macroscopic spectral slope in a scale-selective nonlinear PDE. Toys are exploratory transfers; spectral claims rest on Dirichlet diagnostics and S1 triad audits. The objects considered here are distinct from \(T(s)\) and \(E(s)\): the observable is a Fourier spectral slope \(a(t)\), not the Dirichlet energy landscape.
+
+\begin{remark}[Notation]
+The gap-correlation parameter \(k_{\mathrm{corr}}\) used throughout
+this section is identical to the modulation parameter \(k\)
+appearing in the definition of the prime-modulated Dirichlet
+transform~\eqref{eq:T-unified}. The subscript is retained only
+to highlight its function as a selection parameter for the
+late-time spectral slope \(a_\infty\).
+\end{remark}
+
+\subsection{Scale selection, triadic mixing, and arithmetic modulation}
+We consider a two-field nonlinear system whose linear part is of Swift--Hohenberg type. In Fourier space the modal growth rate is given by the dispersion relation
+\begin{equation}
+  \sigma(k) \;=\; r - (1-k^2)^2 \,.
+  \label{eq:SH-dispersion}
+\end{equation}
+For moderate positive \(r\), the rate~\eqref{eq:SH-dispersion} attains a maximum near \(k\sim 1\). The linear operator therefore acts as a scale selector: modes near the preferred wavenumber are amplified while both long and short waves are damped.
+
+Cubic nonlinearities generate three-wave (triadic) couplings. Resonant and near-resonant triads of the form \(k_1+k_2\approx k_3\) redistribute energy across scales. The resulting dynamics is a continuous competition between triadic mixing and linear scale selection.
+
+The external forcing is multiplicative and structured. Its spectral amplitudes are taken from a finite set of prime frequencies and modulated by the same one-parameter family of gap correlations used in the Dirichlet construction. Let \(\{p_i\}\) be the primes employed and
+\begin{equation}
+  g_i = p_i-p_{i-1}\,,\qquad
+  \tilde g_i = \frac{g_i-\langle g\rangle}{\sigma_g}\,.
+\end{equation}
+The modulated amplitudes are given by
+\begin{equation}
+  w_i(k_{\mathrm{corr}}) \;=\; 1 + k_{\mathrm{corr}}\,\tilde g_i\,,
+  \label{eq:gap-modulation}
+\end{equation}
+subject to a positivity floor and to a fixed-energy renormalisation that keeps the total forcing power constant. The purely arithmetic quantity
+\begin{equation}
+  \Phi(k_{\mathrm{corr}}) \;=\; \mathrm{Var}\bigl(w_i(k_{\mathrm{corr}})\bigr)
+  \label{eq:Phi}
+\end{equation}
+measures the effective irregularity induced by the gap correlation~\eqref{eq:gap-modulation}; \(\Phi\) in~\eqref{eq:Phi} depends only on the prime-gap statistics and on the selection parameter \(k_{\mathrm{corr}}\).
+
+\subsection{Definition of the spectral slope}
+At each instant the power spectrum of a field \(\phi\) is \(E(k)=|\hat\phi(k)|^2\). In a prescribed intermediate band \([k_{\min},k_{\max}]\) the instantaneous spectral slope \(a(t)\) is obtained by a linear fit in logarithmic coordinates,
+\begin{equation}
+  \log E(k) \;=\; a(t)\,\log k + b(t) + \varepsilon(k)\,,
+  \qquad k\in[k_{\min},k_{\max}]\,,
+  \label{eq:slope-def}
+\end{equation}
+or, operationally,
+\begin{equation}
+  a(t) \;=\; \frac{\mathrm{Cov}(\log k,\log E)}{\mathrm{Var}(\log k)}\,,
+  \label{eq:slope-ops}
+\end{equation}
+evaluated on the positive-wavenumber modes inside the band that carry non-vanishing energy. Definition~\eqref{eq:slope-def}--\eqref{eq:slope-ops} is used throughout this section; in the experiments reported below we take \(k_{\min}=4\) and \(k_{\max}=35\).
+
+\subsection{Spectral slope as a macroscopic attractor}
+The central numerical observation is that the instantaneous spectral slope~\eqref{eq:slope-ops} does not wander indefinitely. Under the combined action of the scale-selective linear operator, the triadic nonlinearities and the arithmetically modulated forcing, it converges to a late-time value
+\begin{equation}
+  a(t) \;\xrightarrow{t\to\infty}\; a_\infty(k_{\mathrm{corr}})\,,
+  \label{eq:attractor}
+\end{equation}
+Numerical evidence indicates that the limiting value in~\eqref{eq:attractor} functions as a macroscopic attractor variable of the system, while the prime-gap correlation parameter \(k_{\mathrm{corr}}\) in~\eqref{eq:gap-modulation} acts as a selection parameter for that attractor: different values of \(k_{\mathrm{corr}}\) drive the late-time spectrum toward systematically different values of \(a_\infty\).
+
+The arithmetic modulation does not create the attractor by itself; it selects which member of the family of admissible spectral profiles---the family permitted by the linear scale selector and the nonlinear couplings---is realised. The mechanism may be summarised as
+\begin{equation}
+  \underbrace{\text{arithmetic structure}}_{k_{\mathrm{corr}},\,\Phi}
+  \;+\;
+  \underbrace{\text{triadic nonlinearity}}_{\text{mixing}}
+  \;+\;
+  \underbrace{\text{modal selector}}_{\sigma(k)}
+  \;\longrightarrow\;
+  a_\infty\,.
+\end{equation}
+
+\subsection{Numerical protocol}
+Simulations are performed with a Fourier pseudospectral method, exact integration of the linear part, and \(2/3\)-rule dealiasing of all quadratic products. The multiplicative forcing amplitude is fixed by a single parameter \(\varepsilon\); the gap correlation \(k_{\mathrm{corr}}\) is varied while the total forcing energy is held constant.
+
+To test robustness, seven qualitatively different initial-condition families are employed for every value of \(k_{\mathrm{corr}}\):
+\begin{itemize}
+  \item weak Gaussian noise,
+  \item strong Gaussian noise,
+  \item localised Gaussian pulse,
+  \item few Fourier modes near the preferred scale \(k\sim 1\),
+  \item broadband random field,
+  \item single mode at \(k=1\),
+  \item near-zero field (forcing builds the state).
+\end{itemize}
+For each pair \((k_{\mathrm{corr}},\mathrm{IC})\) an ensemble of \(N_{\mathrm{ens}}=10\) independent realisations is evolved up to \(T=100\) (time step \(\mathrm{d}t=0.005\), resolution \(N_x=192\)). The late-time slope \(a_\infty\) is defined as the average of \(a(t)\) over the final \(30\,\%\) of each trajectory. In total, \(11\times 7\times 10 = 770\) individual trajectories underlie the statistics.
+
+\subsection{Results}
+The ensemble statistics of the late-time slope \(a_\infty\) defined in~\eqref{eq:attractor} are collected in Table~\ref{tab:a-infinity}. Each row corresponds to a fixed gap-correlation parameter \(k_{\mathrm{corr}}\) and reports the mean of \(a_\infty\) over the seven initial-condition families, together with the standard deviation across those families and the observed min--max range.
+
+\begin{table}[ht]
+\centering
+\caption{Late-time spectral slope \(a_\infty\) as a function of the gap-correlation parameter \(k_{\mathrm{corr}}\) (cf.~\eqref{eq:gap-modulation}--\eqref{eq:attractor}). Mean, standard deviation across IC types, and min--max range. The entries \(k=\pm 1/\varphi\) use the exact values \(\mp 1/\varphi\approx\mp 0.618034\).}
+\label{tab:a-infinity}
+\begin{tabular}{c|cccc}
+\(k_{\mathrm{corr}}\) & mean \(a_\infty\) & std across IC & min & max \\
+\hline
+\(-1.50\) & \(-5.386\) & \(0.171\) & \(-5.753\) & \(-5.200\) \\
+\(-1.00\) & \(-5.429\) & \(0.182\) & \(-5.835\) & \(-5.255\) \\
+\(-1/\varphi\) & \(-5.292\) & \(0.115\) & \(-5.484\) & \(-5.089\) \\
+\(-0.50\) & \(-5.199\) & \(0.101\) & \(-5.335\) & \(-5.021\) \\
+\(-0.25\) & \(-5.097\) & \(0.076\) & \(-5.195\) & \(-4.944\) \\
+\(0.00\) & \(-4.968\) & \(0.086\) & \(-5.131\) & \(-4.833\) \\
+\(+0.25\) & \(-4.822\) & \(0.066\) & \(-4.941\) & \(-4.740\) \\
+\(+0.50\) & \(-4.690\) & \(0.099\) & \(-4.829\) & \(-4.515\) \\
+\(+1/\varphi\) & \(-4.640\) & \(0.056\) & \(-4.721\) & \(-4.530\) \\
+\(+1.00\) & \(-4.389\) & \(0.059\) & \(-4.474\) & \(-4.267\) \\
+\(+1.50\) & \(-4.397\) & \(0.047\) & \(-4.457\) & \(-4.323\) \\
+\end{tabular}
+\end{table}
+
+Two facts stand out from Table~\ref{tab:a-infinity}.
+
+\begin{enumerate}
+  \item \textbf{Selection by \(k_{\mathrm{corr}}\).}
+  As shown in Table~\ref{tab:a-infinity}, the mean late-time slope varies monotonically with the gap-correlation parameter: more negative \(k_{\mathrm{corr}}\) produces a systematically steeper spectrum. The change from \(k=-1.5\) (\(a_\infty\approx -5.39\)) to \(k=+1.5\) (\(a_\infty\approx -4.40\)) is smooth and reproducible. Sample points near \(\pm 0.618\) (ordinary \(k\)-grid probes, not a privileged ratio) lie on the same continuous curve and do not form outliers. The design modulation \(k\approx-0.5\) of Section~\ref{sec:def-T-v1} yields \(a_\infty\approx-5.20\), consistent with the overall trend. Golden-ratio numerology is not used as a claim of the spectral core.
+
+  This preference for steeper spectra under negative \(k_{\mathrm{corr}}\) is consistent with the variational structure of the prime-modulated Dirichlet transform. There the same sign of the modulation parameter concentrates the interference energy \(E(s)=|T(s)|^2\) near \(\operatorname{Re}(s)=1/2\), suppressing high-frequency resonant leakage; the dynamical system realises an analogous condensation by driving the power spectrum toward a more rapid decay at large wavenumbers.
+
+  \item \textbf{Robustness to initial conditions.}
+  For fixed \(k_{\mathrm{corr}}\), the standard deviation column of Table~\ref{tab:a-infinity} remains modest (between \(0.05\) and \(0.18\)). The spread is larger for strongly negative \(k_{\mathrm{corr}}\) and smaller for positive \(k_{\mathrm{corr}}\). Thus, within the basins explored, trajectories that share the same arithmetic parameter relax toward closely related late-time slopes, irrespective of the detailed form of the initial data.
+\end{enumerate}
+
+Taken together, these observations support the following statement:
+
+\begin{quote}
+\textit{The spectral slope \(a_\infty\) behaves as a macroscopic attractor variable: for fixed \(k_{\mathrm{corr}}\), qualitatively different initial conditions relax to nearby values of \(a_\infty\). The prime-gap correlation \(k_{\mathrm{corr}}\) acts as a selection parameter for that attractor: more negative values drive the system systematically toward a steeper late-time spectrum.}
+\end{quote}
+
+The claim is restricted to the class of initial conditions and the range of parameters tested; it does not assert a unique global attractor for every conceivable initial datum. Within those limits the numerical evidence is consistent and reproducible.
+
+\subsection{Empirical relation and outlook}
+The data are consistent with a well-defined map
+\begin{equation}
+  a_\infty \;=\; a_\infty\bigl(k_{\mathrm{corr}}\bigr)
+  \;=\; a_\infty\bigl(\Phi(k_{\mathrm{corr}})\bigr)\,,
+\end{equation}
+where \(\Phi\) is the gap-variance defined in~\eqref{eq:Phi}. A quantitative fit and a systematic check of robustness under changes of resolution, domain size and linear growth rate remain natural next steps.
+
+If the relation continues to hold, the result may be stated cleanly:
+
+\begin{quote}
+\textit{The spectral slope behaves as a macroscopic attractor; prime-gap correlation selects which attractor is realised.}
+\end{quote}
+
+The novelty does not reside in the mere appearance of primes inside a partial differential equation. It resides in the observation that a specific arithmetic structure predicts, and continuously controls, a measurable macroscopic attractor of a scale-selective nonlinear system.
+
+In the dynamical realisation the design modulation
+Section~\ref{sec:def-T-v1} emerges as a point that balances
+three competing effects:
+(i) partial compensation of the positive skewness of prime gaps,
+(ii) preservation of total forcing energy after renormalisation,
+and (iii) maximisation of organised transient growth without
+excessive high-wavenumber leakage. These observations reinforce
+that design choice while remaining numerical rather than analytic.
+
+A complementary diagnostic is the measured triad leakage.
+Negative gap correlations (\(k_{\mathrm{corr}}<0\)) systematically
+increase the efficiency of nonlinear mode transfers, producing
+higher leakage and stronger transient amplification, while the
+final spectrum remains steeper. Positive correlations yield
+flatter spectra with lower leakage.
+
+This apparent tension is resolved by the scale-selective linear
+operator: energy redistributed by triads is continually
+re-focused toward the preferred band \(k\sim 1\). Consequently
+the late-time slope \(a_\infty\) reflects the outcome of the
+competition
+\[
+\text{triadic mixing}\;\longleftrightarrow\;\text{linear scale selection},
+\]
+while the leakage quantifies only the first stage of that process.
+Negative prime-gap correlations appear to favour a dynamics
+dominated by modal transfer; positive correlations favour
+direct spectral forcing with weaker inter-mode communication.
+
+
+\end{document}

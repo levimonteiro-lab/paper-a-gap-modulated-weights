@@ -1,0 +1,68 @@
+{
+  "data": {
+    "validation_anchor.csv": {
+      "origin": "Drafting/Paper_A_Arithmetic_Spectral/scripts/validation_out/validation_A_design_anchor.csv",
+      "sha256": "8801b8a43667560578ee9beeedef1656e4a2e12c5e85ac18ae4efa278ac85fc4",
+      "bytes": 1647
+    },
+    "shuffle50.csv": {
+      "origin": "Drafting/Paper_A_Arithmetic_Spectral/scripts/validation_out/validation_A_shuffle_ensemble.csv",
+      "sha256": "ec9b29ef5d2ab5ec4fdf06e2c41504fb284206ff89e5df21581f95a3b71b6fdb",
+      "bytes": 4004
+    },
+    "p2.json": {
+      "origin": "p/rdelta_p2_01/teste_p2_rdelta_out.json",
+      "sha256": "7403fb499cb1d4fa128de8e664f7aa544f7fab276aa4895922b15545e3441bd8",
+      "bytes": 5023
+    },
+    "s3_trials.csv": {
+      "origin": "p/s3_01/s3_01_out/s3_01_trials.csv",
+      "sha256": "27cbeea7e2e0105cfbfd231867ce9138a52d043204df34a7f1af97554df55f08",
+      "bytes": 26364
+    },
+    "s3_result.json": {
+      "origin": "p/s3_01/s3_01_out/adjudicacao.json",
+      "sha256": "ad5e7195d401217d2ab19347c530b2238e08768b4f73e09933be41f042cbf09e",
+      "bytes": 1827
+    },
+    "s3_meta.json": {
+      "origin": "p/s3_01/s3_01_out/meta.json",
+      "sha256": "cf3eabf990d79bcfc6288722f5985534997e947ed8d12bb46663ce64802d30fe",
+      "bytes": 419
+    },
+    "zeros_500.txt": {
+      "origin": "Drafting/Paper_A_Arithmetic_Spectral/data/zeta_zeros_500.txt",
+      "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+      "bytes": 9572
+    },
+    "floor_large.json": {
+      "origin": "LEITURAS_OPENAI_MATH_2026-10/bancada/floor_vs_N_out.json",
+      "sha256": "bbcf097cbaf133dba585bcde828180c96e2df12871c1f1091cc48b2262777add",
+      "bytes": 697
+    },
+    "floor_small.json": {
+      "origin": "02.Engineering_Applications/ponte_anc/k_janela_c1165/verificacao_independente/v2_contas_out.json",
+      "sha256": "59df0418bb4f23d7b94911c21e73f25130f241f8eed39b92f0615827454fccae",
+      "bytes": 24481
+    },
+    "c1411.json": {
+      "origin": "p/bancada_campo_medio_rdelta_c1411/decomposicao_out.json",
+      "sha256": "7005a3e370e44f20455972271c62fc9fba4ac18b69f8ce5161c39f5e900c7f91",
+      "bytes": 265003
+    },
+    "pcg64_initial.json": {
+      "origin": "Derived locally from the documented seeds; construction and NumPy stream checks are described in README.md.",
+      "sha256": "8e0e00e94eb5a77f7e4a7bc8905dae0f6023df4dc23b26c23415651ae431871e",
+      "bytes": 14375
+    }
+  },
+  "upstream_source_hashes": {
+    "p/rdelta_p2_01/teste_p2_rdelta.py": "7d8b4e459dfa354ba454140c0240176ff765cffeb82ff330807a761c53fc403d",
+    "p/s3_01/run_s3_01.py": "4a7476bfedbdadf8f114ec41b1449033d7a3c93da8cc6e69d8932c0885b8e3dc",
+    "p/s3_01/analyse_s3_01.py": "08138da4baa37437780c74c14bb1dc8027d6a5be767e901e9f08f6181a958e1f",
+    "p/bancada_campo_medio_rdelta_c1411/decomposicao_rdelta.py": "4128d29d4f82622d86e443575312453c83863a3fe9721ebd6c8083a10cbe107b",
+    "Drafting/Paper_A_Arithmetic_Spectral/scripts/spectral_audit_skeleton.py": "302180f4e5a4bd6c4bb2436ca882debf57b4942749a0f64aa89e35f7b4419f66",
+    "Drafting/Paper_A_Arithmetic_Spectral/scripts/run_canonical_validation.py": "eaffcb7a0fcf3e81f43a912ac2e03aa69b10fc1f3304318e7b399d60996d57ff",
+    "LEITURAS_OPENAI_MATH_2026-10/bancada/floor_vs_N.py": "34b730f4d66fca0b78199872c077cb4ade8e695f5df8649bbf5be15a0168add2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "freeze",
+ "utc": "2026-10-22T16:28:14Z",
+ "files": {
+  "PREREGISTRATION_CHL01.md": "60dfc376012b18b31aa4bb80dec40effce0c687b142aefe1c6a8c5eeac9489f9",
+  "run_chl01.py": "dd23680e23bb70d65def25c5ef3292dc814f2b5470c8726649b641404248c4cc",
+  "analyse_chl01.py": "83fe795278b7377841ca313f24d89e2f8528951192b09fe8e178e2a2a8a9b9b3",
+  "chladni_core.py": "122e553659c9991ca6adba88efed1cc2cbbe394587442693c3454f1ac9ce16b0",
+  "fase0_controlador.py": "431e90aeb140403cae21932afc6cedc9568cc838b605a17f3fc09764913ea317",
+  "../fase0_R.npz": "5d61f515e8754220d81418fd976be3ba58d6c8afbab61a344745093c97072be6",
+  "../RODAR_CHL01.py": "bd5cf30e0d2509c235d7c9929a50a5f590ca6737a82889cf053bd102551a178e",
+  "hashlock.py": "2e326bba8c5739c8200433c255c27f6637f40186cdd472890b74f3db5ddd4487"
+ }
+}

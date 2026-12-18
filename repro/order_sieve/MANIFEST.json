@@ -1,0 +1,58 @@
+{
+  "order/certificar.py": {
+    "source": "OPENAI/2026-12-03_parcela_ordem_primos_astra/certificar.py",
+    "sha256": "0a72bb408b442fcb2f359683fefd49cfdc347552da4bcabc02879d18002d949c"
+  },
+  "order/CERTIFICADO.json": {
+    "source": "OPENAI/2026-12-03_parcela_ordem_primos_astra/CERTIFICADO.json",
+    "sha256": "bf43c02754990c483a604dee525de0fde551f6a07d0432936fd971a1500fb173"
+  },
+  "order/RESULTADO.json": {
+    "source": "OPENAI/2026-12-03_parcela_ordem_primos_astra/RESULTADO.json",
+    "sha256": "319500f3ad980f84c5047b01f1559b23d502457083f463bfc190d284accbedf0"
+  },
+  "order/PLANO.md": {
+    "source": "OPENAI/2026-12-03_parcela_ordem_primos_astra/PLANO.md",
+    "sha256": "2d7a472d934eb98faf832a31cc8fc98b7c0d703c2113d0c0f5a07af06b99fa2e"
+  },
+  "order/recontar.py": {
+    "source": "OPENAI/2026-12-03_parcela_ordem_primos_astra/recontar.py",
+    "sha256": "dfb91e50c9615537d98bc2ffdaf0dfec09eae0808fee891108cf409f1681f137"
+  },
+  "sieve/PAINEL_100.npz": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/PAINEL_100.npz",
+    "sha256": "56b28fd1e59b7327f849b664715e15fde3ebc562f22085f486409db35adde239"
+  },
+  "sieve/RESULTADO.json": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/RESULTADO.json",
+    "sha256": "91d1d10073bde7bb0e58d16f29bd5469e80837455a7f5c7f0b5ab0a5b010ad10"
+  },
+  "sieve/SELO.json": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/SELO.json",
+    "sha256": "2c605374cf16c984c9d36db006519d2cabdbcddfd05790c5fc1ed698cf36052c"
+  },
+  "sieve/PLANO.md": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/PLANO.md",
+    "sha256": "308d888068133b05b74c97468210cafc02f618110b5afb3e0ae1ae8b413582de"
+  },
+  "sieve/CONFERENCIA.json": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/CONFERENCIA.json",
+    "sha256": "610e5d7c2a837e303cb6995f81783dcda0bd89c9dd1b72ad45ca9d9ee8f91495"
+  },
+  "sieve/conferir.py": {
+    "source": "OPENAI/2026-12-03_pareamento_primos_crivo_astra/conferir.py",
+    "sha256": "98ea06677ff4a156f3144291d922d260baa10786beac6068100c46b6d9e43132"
+  },
+  "p2/verify.py": {
+    "source": "OPENAI/2026-12-03_revisao_papers_A_C/reproducao/paper_a/verify.py",
+    "sha256": "e1ed2b4f53f4444cd00a69acd2818f3e81e72480a15ec52b73cf25e2830b64d3"
+  },
+  "p2/data/pcg64_initial.json": {
+    "source": "OPENAI/2026-12-03_revisao_papers_A_C/reproducao/paper_a/data/pcg64_initial.json",
+    "sha256": "8e0e00e94eb5a77f7e4a7bc8905dae0f6023df4dc23b26c23415651ae431871e"
+  },
+  "p2/data/p2.json": {
+    "source": "OPENAI/2026-12-03_revisao_papers_A_C/reproducao/paper_a/data/p2.json",
+    "sha256": "7403fb499cb1d4fa128de8e664f7aa544f7fab276aa4895922b15545e3441bd8"
+  }
+}

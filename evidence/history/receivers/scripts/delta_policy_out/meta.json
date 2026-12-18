@@ -1,0 +1,20 @@
+{
+  "N": 8,
+  "GATE": 2,
+  "BURST": 2,
+  "P_SOFT": 0.0,
+  "SEEDS": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "MODES": [
+    "struct",
+    "uniform",
+    "shuffle"
+  ],
+  "TV_definition": "0.5 * || p(m|m>=g)_a - p(m|m>=g)_b ||_1",
+  "note": "burst=0 \u2192 trapping \u2192 TV\u22480; burst=2 \u2192 policy contrast visible"
+}

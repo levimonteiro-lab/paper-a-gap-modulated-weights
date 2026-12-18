@@ -1,0 +1,87 @@
+{
+  "step": "A",
+  "purpose": "A/B R_delta definition: log abs-\u03b4 vs linear rel-\u03b4",
+  "N_P": 100,
+  "S1_REF": 4.654459552017185,
+  "DELTA": 0.1,
+  "K_LIST": [
+    -0.5,
+    -0.25,
+    0.0
+  ],
+  "N_SHUFFLE": 10,
+  "decisions": [
+    {
+      "mode": "log",
+      "k": -0.5,
+      "Rd_gap": 0.2246109210296277,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf_mean": 0.11561870196370468,
+      "Rd_shuf_std": 0.025010525151063303,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": false,
+      "floor_pct": 10.0,
+      "design_valid": true
+    },
+    {
+      "mode": "log",
+      "k": -0.25,
+      "Rd_gap": 0.34411473320404273,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf_mean": 0.21183913554742215,
+      "Rd_shuf_std": 0.03200141138996143,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true
+    },
+    {
+      "mode": "log",
+      "k": 0.0,
+      "Rd_gap": 0.39082282113678823,
+      "Rd_uni": 0.39082282113678823,
+      "Rd_shuf_mean": 0.39082282113678823,
+      "Rd_shuf_std": 0.0,
+      "gap_lt_uni": false,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true
+    },
+    {
+      "mode": "linear",
+      "k": -0.5,
+      "Rd_gap": 1.5256206157574548,
+      "Rd_uni": 1.7876353089537855,
+      "Rd_shuf_mean": 1.908719774161478,
+      "Rd_shuf_std": 0.13116135177826405,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": true,
+      "floor_pct": 10.0,
+      "design_valid": true
+    },
+    {
+      "mode": "linear",
+      "k": -0.25,
+      "Rd_gap": 1.7582672576193814,
+      "Rd_uni": 1.7876353089537855,
+      "Rd_shuf_mean": 2.2627430128363946,
+      "Rd_shuf_std": 0.08036085399196267,
+      "gap_lt_uni": true,
+      "gap_lt_shuf": true,
+      "floor_pct": 0.0,
+      "design_valid": true
+    },
+    {
+      "mode": "linear",
+      "k": 0.0,
+      "Rd_gap": 1.7876353089537855,
+      "Rd_uni": 1.7876353089537855,
+      "Rd_shuf_mean": 1.7876353089537855,
+      "Rd_shuf_std": 0.0,
+      "gap_lt_uni": false,
+      "gap_lt_shuf": false,
+      "floor_pct": 0.0,
+      "design_valid": true
+    }
+  ]
+}

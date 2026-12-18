@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\src}[2]{\href{run:evidence/history/#1}{#2}}
+\newcommand{\dyn}{\href{run:Dynamical_companion.pdf}{\emph{Dynamical companion}}}
+\title{Historical experiments behind the dynamical comparisons\\[4pt]\large A companion to the Paper A research master}
+\author{Levi Monteiro de Carvalho}
+\date{17 December 2026 \(\cdot\) Revision 2}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+A finite spectral index describes its input modes and weights. A trajectory
+comparison also depends on the coupling, the observable and the sampling
+rule. We recover a two-field slope experiment from 77 archived cells and
+identify the implemented linear operator. We trace a withdrawn
+two-dimensional pairing result to a forcing rule unchanged by its control
+and give the results of the replacement trial in two plants. Gate, grain
+and finite Dirichlet-sum examples show where the reader of a system, or an
+algebraic identity in its inputs, determines the interpretation. The
+\src{SOURCES.tsv}{source index} and \src{verify_history.py}{table reader}
+accompany the record.
+\end{abstract}
+
+\section{What the spatial slope experiment measured}
+In the October 13q-A freeze a third document retained an experiment removed
+from the research claims. Its question was whether a change in spatial
+forcing changes the late slope of a two-field power spectrum across
+different initial conditions. The \src{slope/witness/PaperA_ARCHIVE_relegated_FREEZE_2026-10-15q-A.pdf}{historical witness}
+preserves the original interpretation. The \src{slope/attractor_test_full.py}{executor}
+and \src{slope/attractor_test_results.csv}{cell summaries} specify the
+operator and outcomes used here.
+
+\paragraph{Input and propagation.}
+Take the first 30 primes and associate each of their 29 successive gaps
+with its upper endpoint \(p_j\), \(j=2,\ldots,30\). The input uses
+\[
+ z_j=\frac{g_j-\bar g}{\operatorname{sd}_0(g)+10^{-8}},\qquad
+ b_j=\max(0.12,1+kz_j),\qquad
+ c_j=\frac{b_j}{(\sum_\ell b_\ell^2+10^{-12})^{1/2}} .
+\]
+Here \(\operatorname{sd}_0\) uses the population divisor.
+For each trajectory a fresh set of uniform phases produces the static
+profile \(f(x)=\sum_j c_j\sin(p_jx+\theta_j)\) on a periodic interval
+of length \(2\pi\). These are integer spatial wavenumbers, with
+\(k\) multiplying a centered and standardized gap. Three pairs of input wavenumbers, \((79,113)\),
+\((83,109)\) and \((89,103)\), sum to 192. Each pair shares one
+absolute frequency on the sampled grid. Normalizing \(\sum_j c_j^2\)
+therefore fixes a nominal coefficient budget. The spatial mean of the
+sampled \(f^2\) can also depend on the phases of these folded pairs.
+In the main triad
+statistic \(k\) multiplies \(g_p/\log p\), the floor is 0.05, and
+the modes are indexed by \(\log p\).
+
+For field \(i\) the code first masks the Fourier transform and multiplies
+it by \(\exp[\Delta t(r_i-D_iq^2)]\), with \((r_1,r_2)=(0.60,0.50)\)
+and \((D_1,D_2)=(0.05,0.18)\). Each diagonal rate has its maximum at
+\(q=0\). The \(r-(1-q^2)^2\) dispersion quoted in the historical
+document would have its maximum at \(|q|=1\). The two propagators
+implement different scale selection.
+
+Write \(u_*,v_*\) for the linearly advanced fields and \(\Pi\) for the
+mask \(|q|<(2/3)\max|q|\). In one step the explicit corrections are
+\begin{align*}
+u^+&=u_*+\Delta t[-\Pi(u_*\Pi(u_*^2))-0.65\Pi(u_*v)
+                      +0.85v+0.50fu_*],\\
+v^+&=v_*+\Delta t[-\Pi(v_*\Pi(v_*^2))-0.65\Pi(u^+v_*)
+                      +0.35u^++0.50fv_*].
+\end{align*}
+The second correction uses the updated first field. Products in the
+nested cubic and quadratic cross-terms have the indicated filters. The
+multiplicative forcing term is applied in physical space. A quadratic
+product convolves two Fourier inputs and a cubic product convolves three.
+Determining energy transfer between modes would require a corresponding
+transfer observable.
+
+\paragraph{Sampling and dispersion.}
+The run used 192 spatial samples, \(\Delta t=0.005\), terminal time
+100, and the initial random seed 2026 for the sweep. Initial fields came
+from weak and strong Gaussian noise, a localized pulse, a few sinusoids,
+broadband noise, one sinusoid and nearly zero noise. Each of the
+\(11\times7\) cells contains ten realizations. At every fifteenth step
+the code fits \(\log(|\widehat\phi_i(q)|^2+10^{-15})\) against
+\(\log(q+10^{-15})\) at positive integer \(4\le q\le35\) with nonzero
+power and at least six retained bins. It averages the two slopes. Each
+realization contributes its mean over the final 30\% of sampled times.
+The CSV also gives the initial 20\% average and the population SD across
+ten realizations in each cell.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\(k\)&Mean late slope&SD of IC means&Minimum IC mean&Maximum IC mean\\
+\midrule
+-1.50&-5.386&0.171&-5.753&-5.200\\
+-1.00&-5.429&0.182&-5.835&-5.255\\
+\(-1/\varphi\)&-5.292&0.115&-5.484&-5.089\\
+-0.50&-5.199&0.101&-5.335&-5.021\\
+-0.25&-5.097&0.076&-5.195&-4.944\\
+0.00&-4.968&0.086&-5.131&-4.833\\
+0.25&-4.822&0.066&-4.941&-4.740\\
+0.50&-4.690&0.099&-4.829&-4.515\\
+\(1/\varphi\)&-4.640&0.056&-4.721&-4.530\\
+1.00&-4.389&0.059&-4.474&-4.267\\
+1.50&-4.397&0.047&-4.457&-4.323\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Table 1.} Each row describes seven initial-condition
+(IC) means, each from ten runs. The dispersion uses divisor seven. The
+extrema are taken across the same seven values. The two interior settings
+\(1/\varphi\) and \(-1/\varphi\) are ordinary additional sample points.
+The source includes a \src{slope/attractor_plots/fig_a_infinity_by_IC.png}{family-by-family
+plot} and an \src{slope/attractor_plots/fig_early_vs_late.png}{early/late plot}.
+
+Across the endpoints the mean rises by about 0.99. It falls locally
+from \(-5.386\) to \(-5.429\) and again from \(-4.389\) to \(-4.397\).
+This establishes a finite-window trend with two reversals. An attractor
+claim would require convergence over time and evidence across additional
+initial conditions. Testing the proposed explanation in terms of
+\(\operatorname{Var}(c)\) would require an independent control with the
+same dispersion. The CSV contains slopes. The transfer efficiency,
+transient amplification and concentration near \(\Re s=1/2\) formerly
+invoked to explain the trend have no measurements in this sweep.
+
+\section{Replacing an invariant two-dimensional control}
+The August comparison claimed that permuting gaps changed a two-dimensional
+late field, quoting means of 0.01515 and 0.01937. In the recovered
+\src{campaign/withdrawn/NovaPrimeSpectral_v7.py}{ancestral code} the radial
+forcing center, width \(0.08p^{-\gamma}\) and amplitude \(p^{-\beta}\)
+depend on \(p\). Relabelling gaps therefore leaves the forcing array
+identical. A mismatch between the radial grid and its intended band also
+affected the old forcing construction. The \src{campaign/withdrawn/withdrawal.md}{withdrawal}
+preserves the eight sections and the comparison that lost its interpretation.
+The proposed repair of moving centers and amplitudes together would have
+confounded mode placement with weight assignment.
+
+The \src{campaign/PREREGISTRATION_2D_GAP_FORCING.md}{replacement protocol}
+held the gap law, floor, band convention and \(S_1\) fixed within each
+plant. It specified 50 particles and a horizon of 25 for P1. P2 used a
+\(128^2\) spatial grid, 4,000 steps and \(\Delta t=0.04\). P1 applies temporal tones at \(p\log p\) in a particle acceleration.
+P2 maps \(\log p\) affinely onto resolved spatial Fourier bins of a
+two-field solver and averages the spatial mean of \(|\phi|\) over the final 20\% of the run. The \src{campaign/out/EXP_2D_0_RESULT.md}{preflight}
+checked support and showed that reassigning gaps now changed the forcing.
+The four arms used the ordered gaps, flat weights, reassigned gaps, and
+random band placement. In each plant the rule required the ordered median
+to fall below the fifth percentile of the shuffle arm and the empirical
+lower-tail fraction to be below 0.01.
+
+\begin{center}\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Late readout & Ordered & Flat & Reassigned & Random band & Shuffle 5th & Tail fraction\\
+\midrule
+P1 kinetic energy &9.115&9.793&8.573&8.468&8.093&0.850\\
+P2 mean field magnitude &0.025597&0.026207&0.023846&0.029164&0.022755&0.975\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Table 2.} The first four entries in each row are
+arm medians for 40 runs apiece. The last column is the fraction of
+reassigned observations at or below the ordered median. The different
+plant readouts have their own units. Both ordered medians exceed the
+respective fifth percentile. All 320 runs passed the stability and support
+checks. The random-band arm gave the smallest median in P1 and the largest
+in P2. The
+\src{campaign/out/campaign2d_joint_meta.json}{joint decision} records the
+failed prediction. The \src{campaign/out/campaign2d_P1_full.csv}{P1} and
+\src{campaign/out/campaign2d_P2_full.csv}{P2} tables retain the per-run values.
+
+\section{Confined particles, emission and threshold selection}
+The band-matched, equal-squared-amplitude test used four grids in 864
+integrations, with eight frequencies in both the mapped-zero and random
+arms. The revised wall rule, mean late fraction in the outer 2\% of radius
+at least 0.25, flags 158 runs. None crossed the kinetic runaway threshold. Taking one median of late kinetic
+energy divided by its drive-free reference over the six seeds in each of
+the 36 dose--size--horizon cells, the zero-grid drive ranked lowest in
+31, the Dirichlet drive highest in 31, and both rankings held in 29.
+The zero-grid median was below its random-band counterpart in 32 cells.
+A separate long-stability history counted 205 wall failures and 110 stable
+configurations in 315 configurations under its own criteria. A rate guarantee would require a sampling
+model for the intended population of integrations. The earlier
+\src{receivers/scripts/thomson_stability_long/_RETIRADO_2026-08-08.md}{withdrawn drive comparison}
+used raw zero ordinates and a clipped amplitude convention. Its source
+reports a roughly seven-millionfold power mismatch between compared drives.
+Frequency placement also affects the response near a mechanical resonance. The \dyn{} (confined
+charges) gives the corrected design, its dose-response table and grid controls.
+
+\paragraph{Filter alignment over five seeds.}
+In the 24-particle reservoir model the squared magnitude of a fixed
+Dirichlet sum at each ordinate enters the emission probabilities. Eligible
+levels also depend on reservoir energy and a Gaussian window. Under the
+high gate the reported across-seed mean correlations were
+\(0.60\pm0.09\) (ordered), \(0.08\pm0.25\) (raw gaps reassigned at
+fixed \(\sum|w_p|\)), \(0.49\pm0.10\) (flat), and \(0.57\pm0.09\)
+(ordered with the energy window removed). These are marginal population
+SDs from five shared seeds. The ordered--flat mean difference \(+0.11\)
+has no recoverable paired standard error from those SDs alone.
+The \src{receivers/scripts/thomson_trace_formula_photons.py}{generator}
+specifies the seeds, level set, coupling and draw rule. Its output summary
+stores marginal correlations and mean counts. A claim about a
+specifically arithmetic advantage would also require a smooth
+non-arithmetic profile control with comparable shape. Mode counts here
+are events in a classical simulation.
+
+\paragraph{A separate gate experiment.}
+For gate index \(g\), let \(T=P(m=g)\), \(L=P(m<g)\), and
+\(U=P(m>g)\), conditional on an emission. For each policy let
+\(\pi\) be the distribution of \(m\) conditional on \(m\ge g\).
+The code normalizes the eligible spectrum within each seed, then averages these conditional spectra over the five seeds for each policy and normalizes each resulting mean to unit mass for the distance. Writing these normalized means as \(\bar\pi_a,\bar\pi_b\), the reported distance is \(\tfrac12\sum_{m\ge g}|\bar\pi_a(m)-\bar\pi_b(m)|\).
+In the \src{receivers/scripts/delta_policy_out/meta.json}{eight-particle
+design} the gate index was 2, with seeds 11, 22, 33, 44 and 55. In
+the hard greedy condition \(T=1\), \(U=L=0\), leaving zero conditional
+distance among all three policies. With burst setting 2 and zero
+softness, the structured policy gave \(T=0.106\), \(U=0.894\) and \(L=0\).
+Burst setting 2 admits a draw when the reservoir holds at least
+\(E_g+E_{g+1}\). Each admitted attempt selects and debits a single mode.
+The structured policy's distances to the flat and shuffled policies rose to 0.708 and
+0.453. At zero burst and softness 0.5, the separate structured-policy
+sweep gave \(T=0.602\), \(L=0.398\), \(U=0\). Softening the gate
+admits lower rungs. The burst requirement opens upper rungs. These are
+responses to specified sampling rules. They do not give an independent
+measurement of the five-seed filter alignment. The
+\src{receivers/fig_O1_gate_TL_TV.png}{original two-panel figure},
+\src{receivers/scripts/softness_sweep_out/softness_sweep_summary.csv}{softness
+table} and
+\src{receivers/scripts/delta_policy_out/delta_policy_summary.csv}{policy
+table} identify the protocols.
+
+\section{A plate map and a grain readout}
+A preliminary study of a simulated Chladni plate used zero forcing phases on 13 frequency grids, including ten randomly sampled alphabets. Two additional configurations used Schroeder phases on the equally spaced and Golomb grids. The \src{plate/fase0_controlador.py}{generator} specifies the design. The study asked whether changing
+weights moves a predicted region of rest \(R\) and whether the response
+crest distinguishes frequency grids. It compared eight-tone alphabets
+with the same mapped endpoints. The test required a change in the rest map,
+so it set an upper limit on overlap. For \(R_0\) and \(R_{-1}\) at the two
+values of \(k\), the requirement was
+\(J=|R_0\cap R_{-1}|/|R_0\cup R_{-1}|\leq 0.90\)
+in every configuration. Fourteen of the fifteen met it. Random grid C3
+at zero phase gave \(J=498/553\approx0.90054\), so the joint criterion
+failed. The fraction follows from the archived areas and overlap
+(\href{checks/budget/check.py}{count reconstruction}). The saved masks
+cover six configurations and omit C3.
+At \(k=0\) the logarithmic prime grid gave a crest of 0.955,
+above the random-alphabet 10th--90th percentile band [0.911, 0.949].
+At \(k=-0.5\) and \(-1\) it lay inside. Schroeder phases shifted
+the crest upward on the Golomb grid and downward on the equally spaced
+grid. At \(k=-1\) the Golomb crest was 0.891 at zero phase and 0.908
+with Schroeder phases. Individual random-grid crests were 0.875--0.973. These results concern
+the calculated response and its thresholded map.
+\src{plate/fase0_controlador_out.json}{Phase-zero results}.
+
+The \src{plate/chl01/chl01_out/calibracao.json}{four-cell calibration}
+then followed 1,000 simulated grains per cell at eight tones and gain
+\(3g\). At time 1,200 the rank correlations of grain density with \(R\)
+ranged from \(-0.4215\) to \(-0.3691\). The preset validation rule failed, so the subsequent 60 experimental cells were never run. A
+\src{plate/areia_multitom_c1463/areia_out/leitura_out.json}{five-arm
+follow-up} at a single new seed and time 600 obtained correlations
+with \(R\) of \(+0.755\) for one tone, \(+0.405\) and \(+0.723\)
+for two commensurate and two incommensurate tones, and \(-0.317\)
+and \(-0.396\) for eight logarithmic and eight commensurate tones.
+The eight-tone comparison used equal amplitudes in both arms. The
+negative signs in both eight-tone cases limit the attribution to the
+choice of logarithmic frequencies. The physical quantity observed here
+is grain density in the simulator. Crest and predicted rest area are
+separate computations.
+
+\section{Prime terms in the finite M\"obius experiment}
+For a common integer cutoff \(X\), unit weights on all primes, and unit
+mixing coefficient, the cancellation in the finite sum is exact for every
+complex argument \(s\):
+\[
+ \sum_{p\le X}p^{-s}+\sum_{n=1}^{X}\mu(n)n^{-s}
+ =1+\sum_{\substack{2\le n\le X\\n\ {\rm composite}\\\mu(n)\ne0}}
+       \mu(n)n^{-s}.
+\]
+The term 1 comes from \(\mu(1)=1\). The prime terms cancel individually.
+The \src{mobius/check_mobius_identity.py}{original identity check}
+selects all nonprime indices, including 1. Association of small residuals
+with particular heights consequently requires a comparison against
+a height control.
+
+PM-01 scored the relative contrast
+\(1-\operatorname{med}C_{\rm zeros}/\operatorname{med}C_{\rm null}\), where
+\(C\) is the magnitude of the combined field divided by the quadratic
+magnitude of its two components. At the design size (100 primes, 30
+ordinates) it found 0.052 against the density-matched control (\(p=0.27\)).
+At 500 primes and 100 ordinates it found 0.036 (\(p=0.21\)).
+The prescribed effect and significance thresholds failed jointly.
+At the design size, the median absolute residual at the ordinates was
+3.41. Zero of 30 fell below 0.1. The \(k\)-scan also failed its
+preregistered joint rule. \src{mobius/RESULT_PM01.md}{PM-01, results
+and control definitions}.
+
+A separate experiment varied the coefficient \(\alpha\) of the M\"obius
+field. It scored
+\(C=|T_p+\alpha T_\mu|/(|T_p|^2+\alpha^2|T_\mu|^2)^{1/2}\).
+The preregistered grid gave a height contrast at \(\alpha=0.25\) at
+both tested sizes. The companion prediction for an advantage of
+\(k=-0.5\) failed: the minimizing \(k\)'s were 0 and \(+0.05\),
+and \(C(-0.5)>C(0)\) in both cases. Variation of \(\alpha\) changes
+the magnitude balance of complex fields already in near opposition.
+\src{mobius/RESULT_PM03.md}{PM-03, design and adjudication}.
+
+\section{Crosswalk for the six receiver families}
+The \dyn{} supplies the measured outputs, budgets and independent
+variables for these six transfer studies. The companion tables can be
+read from their stored CSVs without integrating trajectories. For
+continuation the \src{SOURCES.tsv}{source index} lists the additional
+executors and local input tables by checksum.
+\begin{description}
+\item[Julia and Mandelbrot maps.]
+The Julia comparison fixes \(c\) and varies the initial condition,
+whereas the Mandelbrot panel fixes the initial state and scans \(c\).
+Recover the resolution, kick and iteration cap from
+\src{receivers/tests_gap_toys/A_julia/run_julia_gap.py}{Julia} and
+\src{receivers/tests_revalidation/04_mandelbrot/test_mandelbrot_dual_panel.py}{Mandelbrot}.
+The matched Julia escape fractions 0.88110 and 0.88232 refer to the
+ordered and flat arms. They count finite-time escapes.
+\item[Softened particles.]
+The 30-body test compares five shared initial-condition seeds with the
+adaptive variable off. At matched \(S_1\) both ordered and flat profiles
+give late mean kinetic energy 46.17 to two decimals.
+\src{receivers/tests_gap_toys/B_nbody/run_nbody_gap.py}{Particle runner}.
+\item[Confined charges.]
+The 864 integrations, the long stability scan, the emission filter and
+the gate perturbation are separate protocols. The band-matched ensemble
+compares input grids. Section~3 identifies how changing the discharge policy
+alters the measured spectrum.
+\src{receivers/scripts/run_thomson_FNT_sweep_bandmatched.py}{Band-matched
+sweep}.
+\item[Logistic map.]
+The spectral entropy omits the DC bin. Ordered minus flat changes from
+\(-0.25554\) nats at native scale to \(+0.00701\) after matching \(S_1\).
+The trajectory triad counter returned zero throughout.
+\src{receivers/tests_revalidation/05_continuum/test_logistic_forcing_min.py}{Logistic
+runner}.
+\item[Later two-mode map inspired by the REV2 draft.]
+The two complex states use a cyclic zero-ordinate clock. Matching \(S_1\)
+reduces the ordered--flat difference in late quadratic energy from
+\(-0.38005\) to \(+0.00248\). The six positive directional differences
+at one weight vector address local curvature only.
+\src{receivers/tests_revalidation/05_continuum/test_rev2_discrete_min.py}{Discrete
+runner}.
+\item[Spatial fields.]
+The archived two-field REV2 demonstration, a related linearisation, the later spatially uniform
+six-tone test and the 13q slope sweep have distinct operators or inputs.
+The uniform-drive output occupied the uniform spatial mode. Its rank
+correlation changed from 0.3299 to 0.9442 when rescored with the transfer
+function \src{fields/descritores_S1/run_z11_plantas.py}{calculated from the scalar operator}
+using the archived simulation parameters. In ZENV-01 the matched comparisons
+met their tie rule. CASC-01 reported a delay of 5.85 time units under
+adaptive forcing. The later CASC-02 threshold and dispersion checks and
+ZENV-03 all-arm Courant bound blocked adjudication. Section 2 gives the
+separate two-plant pairing trial. Each conclusion is conditional on the
+actual forcing, output window and numerical admissibility.
+\end{description}
+\end{document}
+

@@ -1,0 +1,71 @@
+CANONICAL VALIDATION SUMMARY (recompute to match Paper A)
+=========================================================
+Runner: run_canonical_validation.py
+R_δ: spectral_audit_skeleton.R_delta_triad mode=log  (LOCKED family)
+Date run: validation_meta.json
+
+A) Design anchor N_p=100, N_z=30, N_SHUF=50, N_BOOT=1000
+---------------------------------------------------------
+S1_REF floored   = 4.654460  (canonical; matches 4.6545)
+S1_REF unfloored = 4.629894  (Δ ≈ 0.025; floor effect small)
+floor%           = 10.0
+
+RE_raw gap/uni/shuf = 4.358 / 1.000 / 11.62±2.76
+RE_S1  gap/uni/shuf = 0.914 / 1.000 / 1.68±0.26
+H_S1   gap/uni/shuf = 3.231 / 3.279 / 3.200±0.045
+Rd_S1  gap/uni/shuf = 0.225 / 0.391 / 0.121±0.034
+  shuf bootstrap CI  [0.112, 0.132]
+
+MATCH locked targets: ALL OK
+
+Claims:
+  STRONG: gap < uni on Rd_S1  (0.225 < 0.391)
+  NOT:    gap < shuf          (shuf mean 0.121 < gap; order control only)
+  p_emp(Rd_shuf >= Rd_gap) = 0  (all 50 shuffles below gap)
+  Wilcoxon shuf vs gap two-sided p ≪ 1e-10
+
+B) Fine k (step 0.025), floor gate 20%
+--------------------------------------
+N_p=100: valid k ∈ [-0.63, 0]; min Rd_gap at k≈-0.63 (Rd≈0.143)
+         anchor k=-0.5: Rd=0.225, RE_raw=4.358, floor=10%
+N_p=500: valid k ∈ [-0.63, 0]; min Rd_gap at k≈-0.63 (Rd≈0.178)
+         anchor: Rd_gap=0.274 < Rd_uni=0.485 (ordering stable)
+Note: no unique deep minimum at -0.5 for Rd; -0.5 remains narrative
+      anchor (RE_raw + floor + mean-weight). Rd decreases toward
+      the validity boundary ~-0.63.
+
+C) Log vs linear triad (same S1, design)
+----------------------------------------
+log (canonical): gap 0.225 < uni 0.391; shuf 0.121 < gap
+linear (legacy): gap 1.526 < uni 1.788 < shuf 1.873
+  → ordering gap vs shuf REVERSES; do not mix absolute scales
+
+Files
+-----
+validation_A_design_anchor.csv
+validation_A_shuffle_ensemble.csv
+validation_B_k_sweep.csv
+validation_C_triad_log_vs_linear.csv
+figures/validation_Rd_vs_k.png
+validation_meta.json
+
+--full N_p=1000 (done)
+----------------------
+valid k ∈ [-0.63, 0]; min Rd_gap at k≈-0.63 (Rd≈0.189)
+anchor k=-0.5: RE_raw=3.456  Rd_gap=0.289 < Rd_uni=0.517  floor=11.3%
+
+N_p=10^4 R_E only (done; no R_δ)
+--------------------------------
+floor=12.0%  S1_REF=37.46
+RE_raw gap/uni/shuf = 3.097 / 1.000 / 10.91±1.65
+RE_S1  gap/uni/shuf = 0.854 / 1.000 / 2.45±0.35
+CSV: validation_RE_Np10000.csv
+
+Mandelbrot dual panel (done)
+----------------------------
+Weight layer: RE_raw=4.358  Rd 0.225/0.391/shuf  gap<uni YES
+Toy escape under S1: near-degenerate (~6.16–6.25 mean escape)
+→ gap R_δ advantage does NOT translate to dynamical confinement
+FIG: tests_revalidation/reports/figures/mandelbrot_dual_panel.png
+
+NO redefinition of R_δ.

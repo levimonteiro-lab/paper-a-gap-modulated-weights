@@ -1,0 +1,14 @@
+{
+  "resultado_sha256": "91d1d10073bde7bb0e58d16f29bd5469e80837455a7f5c7f0b5ab0a5b010ad10",
+  "leitor_sha256": "98ea06677ff4a156f3144291d922d260baa10786beac6068100c46b6d9e43132",
+  "decisao_conferida": "dispensada conforme o plano",
+  "comparacoes": {
+    "100": {
+      "alfabetos": 101,
+      "permutacoes_por_alfabeto": 1000,
+      "posto": 82,
+      "controles_maiores_ou_iguais": 19,
+      "erro_absoluto_maximo_K_ou_parcela_por_permutacao": 5.967448757360216e-16
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "numpy": "2.5.1",
+  "programa_sha256": "b86b8c24ced5fca500b36c6ba95a4a7d8452f58adfcea93e68928e708bc5c4dc",
+  "entradas_sha256": {
+    "OPENAI/2026-12-03_pareamento_primos_crivo_astra/PLANO.md": "308d888068133b05b74c97468210cafc02f618110b5afb3e0ae1ae8b413582de",
+    "p/bancada_campo_medio_rdelta_c1411/teste_crivo11.py": "51c53a157c7b63974b53bf73bc3ea1d6321279707461d126cf690526a958cb98",
+    "p/bancada_campo_medio_rdelta_c1411/teste_crivo11_out.json": "d80506c13bd6f9dc92b799f5bbd41f4128aea69f8b1fdf90cd5080c23053ab6f",
+    "OPENAI/2026-12-03_revisao_papers_A_C/reproducao/paper_a/data/pcg64_initial.json": "8e0e00e94eb5a77f7e4a7bc8905dae0f6023df4dc23b26c23415651ae431871e",
+    "OPENAI/2026-12-03_parcela_ordem_primos_astra/RESULTADO.json": "319500f3ad980f84c5047b01f1559b23d502457083f463bfc190d284accbedf0"
+  }
+}

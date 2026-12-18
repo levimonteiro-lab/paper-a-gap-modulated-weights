@@ -1,0 +1,42 @@
+{
+  "seconds": 217.6849501132965,
+  "N_SHUFFLE": 50,
+  "N_BOOT": 1000,
+  "N_p_list": [100, 500, 1000],
+  "N_z": 30,
+  "mode": "log",
+  "weight_convention": "density_g_over_logp",
+  "floor": 0.05,
+  "floor_gate_pct": 20.0,
+  "k_design": -0.5,
+  "delta": 0.1,
+  "Rdelta_impl": "spectral_audit_skeleton.R_delta_triad mode=log",
+  "seeds": {
+    "N_SHUF": 50,
+    "N_BOOT": 1000,
+    "thomson_stability_SEED": 42,
+    "gate_policy_SEEDS": [11, 22, 33, 44, 55]
+  },
+  "TARGET": {
+    "RE_raw_gap": 4.358,
+    "RE_S1_gap": 0.914,
+    "Rd_S1_gap": 0.225,
+    "Rd_S1_uni": 0.391,
+    "Rd_S1_shuf": 0.116,
+    "H_S1_gap": 3.231,
+    "floor_pct": 10.0,
+    "S1_REF": 4.6545
+  },
+  "design_match_all": true,
+  "claims": {
+    "gap_lt_uni_Rd_S1": true,
+    "gap_lt_shuf_Rd_S1": false,
+    "note": "C1-C4 in CANONICAL_CLAIMS_FROZEN.md; shuffle is control not superiority"
+  },
+  "S1_REF_floored": 4.654459552017185,
+  "S1_REF_unfloored": 4.6298939586409205,
+  "supplement": {
+    "zeros_F_x_N_T160": "supplement/table_zeros_F_x_N_T160.csv",
+    "meta": "supplement/meta_zeros_FN_T160.json"
+  }
+}

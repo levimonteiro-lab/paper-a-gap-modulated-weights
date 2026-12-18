@@ -1,0 +1,747 @@
+% Analytical appendix, historical source extract. Original SHA-256 2cd6baa3bc542bab7905e21b93be774f7590099a1ddaca2135c821db203bef88
+
+
+\section{Analytic Duality for the Spectral Controller}
+\label{sec:layer2-analytic}
+
+This section collects the classical analytic background that frames the
+gap-weighted Dirichlet operator of the main framework.
+The material is standard in analytic number theory; its role is to fix
+notation, state the explicit formulae that justify probing at Riemann zeros,
+and delimit what is \emph{not} claimed about the arithmetic-network layer
+(Paper~D, \emph{Spectral Structure of the Divisibility--GCD Graph};
+the Layer-1 network layer).
+
+Throughout, the operational object of Layer~2 remains the weighted sum
+\begin{equation}
+  T(s)
+  =
+  \sum_{p\le P} w_p\,p^{-s}
+  \qquad\text{or}\qquad
+  T_\Lambda(s)
+  =
+  \sum_{n\le N} w(n)\,\frac{\Lambda(n)}{n^{s}},
+\end{equation}
+with gap weights \(w_p=1+k\,g_p/\log p\) (floor-regularized), equalized under
+the strict budget \(S1\) when schemes are compared, and diagnosed by
+\(R_E\), \(H_{\mathrm{spec}}\), and triad leakage \(R_\delta\).
+
+\paragraph{How to read these notes.}
+\label{par:L2-reading-guide}
+These notes are a dictionary for Paper~A probes, not a second
+theorem. Weight:
+\begin{itemize}
+  \item \textbf{Needed for the controller.}
+  von~Mangoldt, truncated explicit formula / Weil for
+  \(w\equiv 1\), zero density as a scale for \(N_z\).
+  They license ordinates and the undeformed channel
+  (\S\ref{par:L2-bridge}--\S\ref{par:L2-deformation-survival}).
+  \item \textbf{Useful as a statistical backdrop.}
+  GUE / Montgomery pair correlation describe spacing of
+  \(\{\gamma_n\}\). They do not predict \(w(g)\) or S1
+  orderings.
+  \item \textbf{Historical only.}
+  Hilbert--P\'olya and Berry--Keating. Named so that the
+  identification \(T_w\leftrightarrow\) a Hamiltonian is
+  \emph{refused}, not developed.
+  \item \textbf{Out of the A core.}
+  M\"obius (PM-02): even moments blind to \(\operatorname{sign}\mu\).
+  Short negative note only; no weight / drive / \(R_E\) claim
+  (Section~\ref{sec:mobius}).
+\end{itemize}
+
+Paper~A claims stay in \(R_E\), \(R_\delta\), S1, and the
+declared controls. Nothing in the last two bullets upgrades
+those claims.
+
+\paragraph{Operational versus not.}
+\label{par:L2-ops-not}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Used in Paper~A & Not used operationally \\
+\midrule
+\(\omega=\log p\) & RH / zero-free regions as claims \\
+\(T_w(s)=\sum_p w_p\,p^{-s}\) & Hilbert--P\'olya / Berry--Keating \\
+gap weights \(w_p(k)\), floor audit & GUE as a predictor of \(w\) or S1 \\
+equalised budget \(S1\) & M\"obius as drive or weight \\
+\(R_E\), \(R_\delta\) (log-frequency) & inversion of the explicit formula \\
+uniform / shuffle controls & Weil residues for \(w\not\equiv 1\) \\
+\(t=\gamma_n\) as \emph{probe heights} (weak) & \(\gamma_n\) as unmatched drive frequencies \\
+ & attractor / well language as mechanism \\
+ & tracking zeros \(s_j(k)\) of \(T_w\) as if they were \(\{\rho\}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Probe ordinates are the weak reading of
+\S\ref{par:L2-zeros-weak}: licensed, not an S1 optimum.
+GUE may appear below only as a spacing statistic of
+\(\{\gamma_n\}\); it is not used to choose \(w\) or to sell the
+controller.
+Polynomial zeros \(s_j(k)\) of \(T_w\) are named and refused as an
+operational object in \S\ref{par:L2-zeros-after-w}.
+
+\subsection{The von Mangoldt function}
+\label{sec:von-mangoldt}
+
+\begin{equation}
+  \Lambda(n)
+  =
+  \begin{cases}
+    \log p & \text{if }n=p^k\text{ for a prime }p\text{ and }k\ge 1,\\
+    0 & \text{otherwise}.
+  \end{cases}
+\end{equation}
+Fundamental identities:
+\begin{equation}
+  \log n
+  =
+  \sum_{d\mid n}\Lambda(d),
+  \qquad
+  \Lambda
+  =
+  \mu*\log,
+  \qquad
+  \sum_{n\ge 1}\frac{\Lambda(n)}{n^{s}}
+  =
+  -\frac{\zeta'(s)}{\zeta(s)}
+  \quad(\operatorname{Re}s>1).
+\end{equation}
+The Chebyshev function \(\psi(x)=\sum_{n\le x}\Lambda(n)\) satisfies
+\(\psi(x)\sim x\) (prime number theorem).
+The Riemann hypothesis is equivalent to
+\(\psi(x)=x+O(x^{1/2+\varepsilon})\).
+
+\paragraph{Role in the controller.}
+Replacing the prime-only sum by \(T_\Lambda\) inserts the operator into the
+standard Dirichlet series of \(-\zeta'/\zeta\).
+Higher prime powers \(p^k\) (\(k\ge 2\)) contribute a lower-order correction on
+the critical line.
+Numerically, the energy ratio under \(\Lambda\) tracks the prime-only ratio up
+to a stable factor of order \(0.65\)--\(0.75\) in the audits already performed;
+the qualitative stabilization of \(R_E^{\mathrm{raw}}\) persists.
+Gap weights may be extended to prime powers by Paper~A's Option~A:
+\(w(p^k)=1\) for \(k\ge 2\) (the prime weight \(w(p)\) is not copied to
+higher powers).
+
+\subsection{M\"obius (not operational)}
+\label{sec:mobius}
+
+\paragraph{M\"obius (not operational).}
+The signed channel \(\mu(n)n^{-s}\) was tested as a drive
+spectrum (PM-02; follow-up Mertens / \(I_3\) in
+\texttt{tests\_prime\_mobius/PM02b\_CAMPAIGN\_SUMMARY.md}).
+Even moments are blind to \(\operatorname{sign}\mu\) by
+multiplicativity. The odd moment
+\(I_3=\langle(\operatorname{Re}T)^3\rangle\) is odd for generic
+amplitudes but \emph{even} on the M\"obius lattice
+(\(\mu(a)\mu(b)\mu(ab)=1=\lvert\mu\rvert^3\) for coprime square-free
+pairs), so Z7 fails for this \(a_n\). Mertens shows
+\(M\ll M_{\mathrm{abs}}\) but not extremity vs i.i.d.\ signs on the
+same support at \(X\le 10^4\).
+Paper~A therefore does not use \(\mu\) as a weight, a drive, or a
+predictor of \(R_E\) or \(R_\delta\).
+M\"obius remains an arithmetic function of independent interest; it is
+not part of the operational controller. No correlator arm, no
+\(M_w\) with gaps, and no further odd/even moment without a Z7 proof
+\emph{on} \(\mu\) (not on generic \(a\)) is developed in these notes.
+
+\subsection{Riemann--von Mangoldt explicit formula}
+\label{sec:explicit-RM}
+
+For \(x>1\) non-integral,
+\begin{equation}
+  \psi(x)
+  =
+  x
+  -
+  \sum_{\rho}\frac{x^{\rho}}{\rho}
+  -
+  \log(2\pi)
+  -
+  \frac12\log\bigl(1-x^{-2}\bigr),
+  \label{eq:explicit-psi}
+\end{equation}
+where the sum runs over nontrivial zeros \(\rho\) of \(\zeta\).
+Derivation sketch: start from \(-\zeta'/\zeta=\sum\Lambda(n)n^{-s}\), apply
+Perron's formula, shift the contour, and collect residues at \(s=1\) (main
+term \(x\)), at the zeros \(\rho\) (oscillatory sum), and at the trivial zeros
+and \(s=0\) (archimedean contribution).
+
+\paragraph{Truncation error.}
+\begin{equation}
+  \psi(x)
+  =
+  x
+  -
+  \sum_{|\gamma|\le T}\frac{x^{\rho}}{\rho}
+  +
+  R(x,T),
+  \qquad
+  R(x,T)
+  \;\ll\;
+  \frac{x}{T}(\log xT)^{2}.
+\end{equation}
+Under RH one has \(\psi(x)-x=O\bigl(x^{1/2}(\log x)^{2}\bigr)\).
+Omega results forbid \(o(x^{1/2})\) error in the mean-square sense: oscillations
+at the critical scale are forced by zeros on the critical line.
+
+\paragraph{Operational reading.}
+Each zero \(\rho=\beta+i\gamma\) contributes a Fourier mode
+\(x^{\beta+i\gamma}/\rho\) on the logarithmic scale of the integers.
+Together with Sections~\ref{par:L2-zeros-weak} and~\ref{par:L2-bridge},
+this licenses \(\{\gamma_n\}\) as probe heights for an \emph{undeformed}
+Dirichlet polynomial built from \(\Lambda\) or from primes --- not a
+prediction about gap weights, and not an optimality claim.
+
+\paragraph{Weak reading of zero probes (normative).}
+\label{par:L2-zeros-weak}
+``Natural probe frequencies'' means only the \emph{weak} reading:
+the explicit formula places oscillatory modes at heights \(\gamma_n\)
+on the log-integer scale, so evaluating a Dirichlet polynomial at
+\(t=\gamma_n\) is classically motivated
+(Section~\ref{par:L2-bridge}).
+It does \emph{not} mean that \(\{\gamma_n\}\) maximises \(R_E\) or
+\(R_\delta\), nor that it beats equispaced, random, or other Sidon
+grids under \(S1\).
+Those comparisons are empirical and are not corollaries of Weil.
+A finite catalogue \(\{\gamma_n\}_{n\le N_z}\) is a convenient dual
+cutoff paired with truncation \(P\), not an optimality theorem for
+the controller.
+Zeros are licensed probes, not certified optima.
+
+\subsection{Euler product, functional equation, and why primes alone do not select
+\(\operatorname{Re}(s)=\tfrac12\)}
+\label{sec:euler-vs-functional}
+The Euler product organises the arithmetic side of \(T(s)\); the functional
+equation of \(\zeta\) (and of \(\xi\)) is an archimedean involution
+\(s\mapsto 1-s\). The symmetry about \(\operatorname{Re}(s)=\tfrac12\) is therefore
+\emph{not} selected by the prime set: it is the fixed locus of that involution.
+A truncated Dirichlet polynomial with positive weights has no functional equation;
+imposing antisymmetry about \(\tfrac12\) forces a critical-line zero for any
+\(w>0\) --- analytic support for Section~\ref{par:half-as-gauge}, not a dynamical
+minimum.
+What the construction uses is a weight law on a log-density alphabet under an
+equalised budget, with uniform, order, and alphabet controls; the gap-to-prime
+pairing is a typical member of its permutation ensemble (Paper~A,
+Section~\ref{par:alphabet-control}; S3-01).
+\(\sigma=\tfrac12\) is both the involution's fixed point and the seat
+of the hermitian Weil identity (Section~\ref{par:band-truncation-hermitian}); neither is a landscape
+minimum.
+
+\subsection{Riemann--Weil explicit formula}
+\label{sec:explicit-Weil}
+
+For a sufficiently regular test function \(\phi\) with Mellin/Fourier transform
+\(\Phi\),
+\begin{equation}
+  \sum_{n\ge 1}\frac{\Lambda(n)}{n^{1/2}}\,\phi(\log n)
+  +
+  \phi_\infty[\phi]
+  =
+  \phi(0)+\phi(1)
+  -
+  \sum_{\rho}\Phi(\rho).
+  \label{eq:weil}
+\end{equation}
+The left arithmetic side sums over prime powers; the right spectral side sums
+over zeros; \(\phi_\infty\) is the archimedean term from
+\(\pi^{-s/2}\Gamma(s/2)\).
+Equation~\eqref{eq:weil} is the smooth, trace-formula form of the same duality:
+von~Mangoldt's formula for \(\psi\) corresponds to a limiting discontinuous
+choice of \(\phi\).
+
+\paragraph{Deformation outside Weil.}
+If \(\Lambda(n)\) is replaced by \(w(n)\Lambda(n)\), the classical identity no
+longer holds exactly.
+The weighted operator \(T_\Lambda\) is then an arithmetic side
+\emph{outside} Weil; zeros of \(\zeta\) remain licensed probes
+(Section~\ref{par:L2-zeros-weak}) but are not zeros of that object.
+Finite \((P,N_z)\) is a dual pair of cutoffs, not an identity.
+\paragraph{Band versus truncation; hermitian form.}
+\label{par:band-truncation-hermitian}
+In Weil's identity the Fourier band and the arithmetic truncation are one
+parameter, \(X=e^{L}\) (Prop.~2.1 of Alp\"oge--Furman~\cite{AlpogeFurman2026}).
+The framework's pair \((P,N_z)\) are two free cutoffs; that is a further reason
+why comparisons are stated under the budget \(S1\) and explicit controls rather
+than as identities.
+The deformation \(w_p(k)\) sits \emph{outside} the linear identity above, but
+\emph{inside} the hermitian one:
+\[
+  W(f,f)=\sum_{\rho}m_{\rho}\lvert\hat f(\gamma_{\rho})\rvert^{2}
+  =\int\lvert\hat f\rvert^{2}\,\nu_{X}\,d\tau,
+\]
+valid for admissible \(f\) with the weights inside \(f\). With \(f\) the smoothed
+weighted comb, the ordinate probe \(\sum_{n}\lvert T_{w}(\tfrac12+i\gamma_{n})\rvert^{2}\)
+is therefore an exact prime-side quantity; \(\sigma=\tfrac12\) is where the identity
+lives (cf.~Section~\ref{par:half-as-gauge}). No optimality follows.
+
+All comparative claims in the manuscript are therefore stated for fixed budget
+\(S1\) and explicit controls (uniform, shuffle), not as identities of Weil type.
+
+\paragraph{What explicit formulae predict about the controller.}
+\label{par:L2-bridge}
+Weil duality for an admissible test function relates
+\(\Lambda\) on the log-scale to the ordinates \(\{\rho\}\).
+That licenses two operational choices and nothing else:
+probe heights \(t=\gamma_n\), and the undeformed channel
+\(w\equiv 1\) (or \(T_\Lambda\) at the same finite dual pair
+\((P,N_z)\)).
+Gap weights \(w_p(k)=1+k\,g_p/\ln p\) are a deformation
+\emph{outside} Weil: in general
+\[
+  \sum_n w(n)\frac{\Lambda(n)}{\sqrt n}\,\varphi(\log n)
+  \;\neq\;
+  \sum_\rho \Phi(\rho)+\cdots.
+\]
+Hence \(R_E\) and \(R_\delta\) under S1 are not corollaries
+of the explicit formula. They are equalised-budget
+measurements of that deformation. Explicit formulae do not
+predict the gap/uniform/shuffle ordering, and they do not
+identify zeros of \(\zeta\) with zeros or eigenvalues of
+\(T_w\).
+Explicit formulae justify the probe ordinates and the undeformed
+\(\Lambda\)-channel. Gap weights are a controlled deformation outside
+Weil; their merit is equalised-budget evidence, not an explicit-formula
+corollary.
+
+\paragraph{Perron for the weighted Chebyshev sum.}
+\label{par:L2-perron-Tw}
+Let \(a_n=w(n)\Lambda(n)\) with Paper~A Option~A on prime powers
+(\(w(p^k)=1\) for \(k\ge 2\)), and write
+\[
+  \psi_w(x)
+  =
+  \sum_{n\le x} w(n)\Lambda(n),
+  \qquad
+  T_{\Lambda,w}(s)
+  =
+  \sum_{n\ge 1} w(n)\Lambda(n)\,n^{-s}
+  \qquad(\operatorname{Re}s\text{ large}).
+\]
+Perron's formula with a truncated ordinate \(T\ge 1\) and
+\(c>1\) gives the identity
+\begin{equation}
+  \psi_w(x)
+  =
+  \frac{1}{2\pi i}
+  \int_{c-iT}^{c+iT}
+  T_{\Lambda,w}(s)\,\frac{x^s}{s}\,\mathrm{d}s
+  +
+  R_w(x,T),
+  \label{eq:perron-Tw}
+\end{equation}
+where the remainder \(R_w\) is the standard truncated-Perron
+error (boundary terms at \(\operatorname{Re}s=c\), contribution
+of the line \(n\approx x\), and the usual
+\(O\bigl(x^c\sum |a_n|n^{-c}\min\bigl(1,T^{-1}\lvert\log(x/n)\rvert^{-1}\bigr)\bigr)\)
+estimate). This identity does \emph{not} require zeros of
+\(\zeta\). It only requires the Dirichlet series of
+\((a_n)\) on a right half-plane.
+
+If \(T_{\Lambda,w}\) admits a meromorphic continuation past
+\(\operatorname{Re}s=1\), a contour shift produces
+\begin{equation}
+  \psi_w(x)
+  =
+  \sum_{\substack{s_0\\ \text{poles of }T_{\Lambda,w}(s)x^s/s}}
+  \operatorname{Res}_{s=s_0}
+  \Bigl(T_{\Lambda,w}(s)\frac{x^s}{s}\Bigr)
+  +
+  R_w^{\mathrm{shift}}(x,T).
+  \label{eq:perron-Tw-shift}
+\end{equation}
+Those \(s_0\) are poles of the \emph{weighted} series
+\(T_{\Lambda,w}\), together with \(s=0\) from the factor
+\(1/s\). They are not, for a general gap weight \(w\), the
+nontrivial zeros \(\rho\) of \(\zeta\).
+
+When \(w\equiv 1\), \(T_{\Lambda,1}=-\zeta'/\zeta\) and the
+residues at \(\rho\) recover the classical explicit formula
+for \(\psi(x)\). That specialisation is the next paragraph.
+It is not inherited by \(w_p=1+k\,g_p/\ln p\).
+
+\paragraph{Zero expansion only on the undeformed channel.}
+\label{par:L2-zeros-undeformed}
+For \(w\equiv 1\) the series is \(-\zeta'/\zeta\), and the
+classical truncated explicit formula applies:
+\begin{equation}
+  \psi(x)
+  =
+  x
+  -
+  \sum_{\lvert\operatorname{Im}\rho\rvert\le T}
+  \frac{x^\rho}{\rho}
+  -
+  \log 2\pi
+  -
+  \tfrac12\log\bigl(1-x^{-2}\bigr)
+  +
+  R(x,T).
+\end{equation}
+The same statement holds for a cutoff pair \((X,T)\) with
+\(T_{\Lambda}\) replaced by its partial sum up to
+\(n\le X\): one obtains a dual truncation error, not a new
+identity. This is the undeformed \(\Lambda\)-channel already
+licensed by Weil. It is \emph{not} an expansion of
+\(T_w(\tfrac12+it)\) for \(w\not\equiv 1\), and it does not
+predict \(R_E\) or \(R_\delta\) under S1.
+
+\paragraph{What an ``explicit formula for \(T_w\)'' can be.}
+\label{par:L2-Tw-explicit-scope}
+The only identity available for general gap weights is
+Perron~\eqref{eq:perron-Tw}. Calling the residue sum an explicit
+formula is legitimate if and only if one treats the poles as unknown
+data of \(T_{\Lambda,w}\). Substituting \(\{\rho\}\) into that
+sum is a theorem only for \(w\equiv 1\) (or for weights whose
+Dirichlet series is a quotient of \(L\)-functions with known
+zeros). Gap modulation is not such a weight. Hence there is
+no derived Weil formula for \(T_w\) that could upgrade the
+S1 audits of Paper~A.
+In one line: Perron holds for \(\psi_w\); Weil holds for \(w\equiv 1\);
+between them there is no map \(\rho\mapsto\) the S1 audits.
+
+\paragraph{What survives the gap deformation.}
+\label{par:L2-deformation-survival}
+Write \(a_n=w(n)\Lambda(n)\) under Paper~A Option~A
+(\(w(p^k)=1\) for \(k\ge 2\)). Three layers separate cleanly.
+
+\emph{Survives as analysis.}
+The Dirichlet series \(T_{\Lambda,w}(s)=\sum a_n n^{-s}\) converges for
+\(\operatorname{Re}s\) large, and Perron of
+Section~\ref{par:L2-perron-Tw} recovers
+\(\psi_w(x)=\sum_{n\le x}a_n\) with a standard truncated remainder.
+The operational prime-only controller of Paper~A is
+\[
+  T_w(s)
+  =
+  \sum_p w(p)\,p^{-s}
+\]
+(no \(\Lambda\)). Its von~Mangoldt completion under Option~A is, for
+\(\operatorname{Re}s>1\),
+\begin{equation}
+  T_{\Lambda,w}(s)
+  =
+  \sum_p\log p\cdot\frac{p^{-s}}{1-p^{-s}}
+  +
+  \sum_p\bigl(w(p)-1\bigr)\log p\cdot p^{-s},
+\end{equation}
+i.e.\ \(-\zeta'/\zeta\) plus an explicit prime correction when
+\(w\not\equiv 1\). (If one had copied \(w(p)\) to all powers, the shape
+would be \(\sum_p w(p)\log p\cdot p^{-s}/(1-p^{-s})\); that is
+\emph{not} Paper~A's Option~A.) No zero of \(\zeta\) is used here.
+
+\emph{Dies as duality.}
+A contour shift expresses \(\psi_w\) through poles of
+\(T_{\Lambda,w}(s)x^s/s\), not through \(\{\rho\}\), unless \(w\equiv 1\)
+(Section~\ref{par:L2-zeros-undeformed}).
+There is therefore no deformed Weil formula that could predict
+gap/uniform/shuffle orderings or upgrade \(R_E\) and \(R_\delta\).
+Poles of \(T_{\Lambda,w}\) are not explored here.
+
+\emph{Remains as probe convention, not as spectrum.}
+The ordinates \(\gamma_n\) remain licensed evaluation heights for the
+finite controller \(T_w(\tfrac12+it)\) (Section~\ref{par:L2-bridge}).
+That does not make \(\{\gamma_n\}\) the spectrum of an operator attached
+to \(w(g)\), nor the pole set of \(T_{\Lambda,w}\).
+The operational spectral content of the deformation is the
+equalised-budget comparison of Dirichlet polynomials under \(S1\),
+not a residue calculus at the zeros of \(\zeta\).
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Layer & Survives under \(w(g)\)? & Object \\
+\midrule
+Dirichlet series + Perron & yes & \(\psi_w\), \(T_{\Lambda,w}\) / \(T_w\) \\
+Residues at \(\rho\) of \(\zeta\) & no & classical \(\psi\) only if \(w\equiv 1\) \\
+Probes \(t=\gamma_n\) & as convention & not spectrum of \(T_w\) \\
+\(R_E\), \(R_\delta\) under S1 & empirical & not Weil corollaries \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In short: Dirichlet analysis and Perron survive; the map
+\(\rho\mapsto\psi\) dies; \(S1\) audits measure what the classical
+duality no longer supplies.
+Perron and the weighted Euler shape survive. The map
+\(\rho\mapsto\psi\) does not. S1 measures the rest.
+
+\paragraph{Zeros after the gap deformation.}
+\label{par:L2-zeros-after-w}
+The nontrivial zeros \(\{\rho\}\) of \(\zeta\) are invariant under
+\(w(g)\). What can move are the zeros \(s_j(k)\) of the
+\emph{finite} Dirichlet polynomial \(T_w(s)\). Those are a
+different set: about \(N_p\) roots, typically off the critical
+line already at \(k=0\), and not identified with \(\{\rho\}\).
+Paper~A never tracks \(s_j(k)\). It evaluates \(T_w\) at the
+fixed licensed heights \(t=\gamma_n\)
+(\S\ref{par:L2-zeros-weak}).
+\(\zeta\) zeros do not move. Polynomial zeros of \(T_w\) might; we
+do not use them.
+Any claim of a regular law for \(s_j(k)\) in \(\sigma\) sits outside
+the operational core (see \S\ref{par:L2-open}).
+
+\paragraph{Open (and closed) analytic questions.}
+\label{par:L2-open}
+\emph{Closed.}
+A truncated Perron formula for
+\(\psi_w(x)=\sum_{n\le x}w(n)\Lambda(n)\)
+exists and does not involve \(\{\rho\}\)
+(\S\ref{par:L2-perron-Tw}).
+A Weil-type residue calculus at the zeros of \(\zeta\)
+does not hold for general gap weights \(w(g)\)
+(\S\ref{par:L2-Tw-explicit-scope}).
+The classical case \(w\equiv 1\) remains the undeformed
+explicit formula; it is not an open search for a deformed Weil
+identity.
+\emph{Closed for the finite controller.}
+\(T_w(s)=\sum_{p\le P}w_p\,p^{-s}\) is a Dirichlet polynomial:
+for each fixed \(P\) it is entire in \(s\), with the elementary bound
+\(\lvert T_w(\sigma+it)\rvert\le\sum_p\lvert w_p\rvert p^{-\sigma}\).
+No further analytic theory is required to define \(R_E\) and
+\(R_\delta\) at audited truncations.
+\emph{Open, outside the operational core.}
+Whether \(T_{\Lambda,w}\) admits a useful meromorphic continuation
+whose poles (distinct from \(\{\rho\}\)) organise \(\psi_w\);
+and whether the polynomial zeros \(s_j(k)\) of \(T_w\) obey any
+regular law in \(\sigma\).
+Asymptotic laws for \(R_E(P)\) or \(R_\delta^{S1}\) as \(P\to\infty\)
+under gap weights, and limiting distributions of
+\(T_w(\tfrac12+it)\) for large \(t\), are not theorems of these notes
+and are not used to freeze Paper~A claims.
+\emph{Closed for the weight law.}
+Gap weights \(w_p(k)=1+k\,g_p/\ln p\) have an operational reading:
+they reallocate amplitude among log-frequencies \(\ln p\) under
+the \(S1\) budget, and are scored by \(R_E\) and \(R_\delta\)
+against uniform and shuffle controls.
+They do not have an operational spectral origin:
+they are not eigenvalues of an operator, not Fiedler or degree
+loads from Layer~1, not GUE or Berry--Keating data, and not
+Weil residues at \(\{\rho\}\).
+A strong ``spectral interpretation of the weights'' is refused,
+not pending
+(\S\ref{par:L2-ops-not},~\S\ref{par:L2-L1-bridge-null}).
+\emph{Closed for weighted zeros.}
+The nontrivial zeros \(\{\rho\}\) of \(\zeta\) are independent of
+\(w(g)\) and do not move.
+The zeros \(s_j(k)\) of the finite packet \(T_w\) are a different
+set and are not identified with \(\{\rho\}\)
+(\S\ref{par:L2-zeros-after-w}).
+Paper~A does not track \(s_j(k)\); it evaluates \(T_w\) at fixed
+licensed heights \(\gamma_n\).
+\emph{Open, outside the operational core.}
+Whether \(\{s_j(k)\}\) obey any regular law in \(\sigma\) under
+gap weights would require a separate pre-registration and is not
+used to score \(R_E\) or \(R_\delta\).
+\emph{Closed for an associated operator.}
+The operational object is the Dirichlet packet \(T_w(s)\), not a
+self-adjoint Hamiltonian.
+Berry--Keating and Hilbert--P\'olya are named so that
+identification with \(T_w\), or with \(w(g)\), \(S1\), \(R_E\),
+or \(R_\delta\), is refused, not pending
+(\S\ref{sec:berry-keating},~\S\ref{sec:HP},~\S\ref{par:L2-ops-not}).
+There is no map from the equalised-budget controller to
+eigenvalues of \(xp\).
+\emph{Open, outside the operational core.}
+A separately pre-registered discrete operator whose spectrum is
+compared to \(\{\gamma_n\}\) by spacing statistics would be a
+Hilbert--P\'olya-style project, not an extension of these notes,
+and would not import gap weights or \(S1\).
+\emph{Open, outside the operational core (optional).}
+Other maps of the gap channel besides the linear law above are
+discussed in Paper~A as not improving equalised triad leakage at the
+design anchor; they are not reopened here as a spectral programme.
+These open items would require separate pre-registrations where noted.
+None of them is used to score \(R_E\) or \(R_\delta\) under \(S1\)
+in the operational core.
+Weights reallocate log-frequency amplitude under \(S1\). They are not
+a spectrum.
+\(\zeta\) zeros do not move. Polynomial zeros of \(T_w\) might; we do
+not use them.
+\(T_w\) is a filter, not a Hamiltonian. BK/HP stay named and refused.
+
+\paragraph{Moments of the finite packet.}
+\label{par:L2-Tw-moments}
+For fixed \(P\), write
+\(T_w(\tfrac12+it)=\sum_{p\le P}a_p e^{-it\ln p}\)
+with \(a_p=w_p p^{-1/2}\).
+The infinite-horizon moments are elementary:
+\(m_2=\sum a_p^2\) and
+\(m_4=2m_2^2-\sum a_p^4\)
+(as follows from \(pq=rs\) on distinct primes under the
+usual \(\mathbb{Q}\)-independence of \(\{\ln p\}\) for the
+off-diagonal averages).
+They do not use \(\{\rho\}\) and do not require a meromorphic
+continuation of \(T_{\Lambda,w}\).
+Under \(S1\), \(\sum_p \lvert w_p\rvert p^{-1/2}\) is fixed;
+\(m_2=\sum_p w_p^2 p^{-1}\) is \emph{not} that budget --- do not
+identify them.
+Mean-square integrals over a finite window must cover the
+slowest beat \(\lvert\ln(p/q)\rvert^{-1}\) or be replaced by
+the exact sum (lock Z9).
+The elementary bound
+\(\lvert T_w(\sigma+it)\rvert\le\sum_p\lvert w_p\rvert p^{-\sigma}\)
+holds for any \(\sigma\); no RH and no Montgomery--Selberg theory
+for gap weights is invoked.
+Asymptotic laws for these moments as \(P\to\infty\), or for
+the sampled values \(T_w(\tfrac12+i\gamma_n)\), lie outside
+the operational core.
+Moments of finite \(T_w\) are Parseval on primes. They are not a
+deformed explicit formula.
+
+\subsection{Density of zeros}
+\label{sec:zero-density}
+
+The zero-counting function admits the Riemann--von~Mangoldt asymptotics
+\begin{equation}
+  N(T)
+  =
+  \frac{T}{2\pi}\log\frac{T}{2\pi}
+  -
+  \frac{T}{2\pi}
+  +
+  O(\log T).
+\end{equation}
+Mean spacing and density at height \(T\):
+\begin{equation}
+  \delta_{\mathrm{mean}}(T)
+  =
+  \frac{2\pi}{\log(T/2\pi)},
+  \qquad
+  n(T)
+  =
+  \frac{1}{2\pi}\log\frac{T}{2\pi}.
+\end{equation}
+Horizontal density estimates \(N(\sigma,T)\) (zeros with \(\mathrm{Re}\,\rho\ge\sigma\))
+underpin zero-free regions and classical error terms in the prime number
+theorem.
+RH is the extreme statement \(N(\sigma,T)=0\) for all \(\sigma>1/2\).
+
+\paragraph{Implication for probes.}
+A finite catalogue of the first \(N_z\) zeros samples only the low spectrum;
+spacings there are still \(O(1)\) and not yet in the deep GUE regime.
+Truncating Dirichlet polynomials at \(P\) and probing at \(\{\gamma_n\}_{n\le N_z}\)
+must be read as a finite dual pair, not as a complete Weil identity.
+
+\subsection{GUE statistics of the zeros}
+\label{sec:GUE}
+
+Statistical \emph{backdrop}, not a predictor of \(w(g)\).
+After unfolding by \(\delta_{\mathrm{mean}}\), local spacings of high-lying
+zeros agree with GUE (Montgomery pair correlation; Odlyzko):
+\(R_2(u)=1-(\sin(\pi u)/(\pi u))^2\), with \(P(s)\propto s^2\) repulsion at
+small \(s\). That describes \(\{\gamma_n\}\) as a point process. It does not
+predict gap/uniform/shuffle orderings under \(S1\), nor the spectrum of
+Paper~D's divisibility--GCD graph (not GUE).
+
+\subsection{Berry--Keating (historical; refused as identification)}
+\label{sec:berry-keating}
+
+Named so that the identification is refused, not developed
+(reading guide: historical only).
+Berry--Keating's \(H_{\mathrm{cl}}=xp\) is a formal Hamiltonian heuristic
+whose spectrum is hoped to resemble \(\{\gamma_n\}\).
+It shares the scale \(\log p\) with any Euler-product construction ---
+same origin, not the same evidence.
+There is no map from \(w(g)\), \(S1\), \(R_E\), or \(R_\delta\) to
+eigenvalues of \(xp\).
+Evaluating \(T_w\) at licensed heights \(\gamma_n\) is the weak probe
+protocol, not an implementation of Berry--Keating; relabelling that
+protocol ``BK'' is the strong reading these notes refuse.
+(Diagnostics of polynomial zeros of \(T_w\) likewise do not implement
+BK: those roots are not \(\{\rho\}\) and are not used operationally.)
+
+\subsection{Hilbert--P\'olya (historical; refused as identification)}
+\label{sec:HP}
+
+Named so that the identification is refused, not developed.
+The conjecture posits a self-adjoint \(H\) with
+\(\rho_n=\tfrac12+i E_n\). No complete \(H\) is known.
+It is not identified with \(T_w\), nor with the Layer~1 graph Laplacian.
+No Paper~A claim depends on resolving it.
+
+\subsection{Synthesis for Layer~2}
+\label{sec:layer2-synth}
+
+\begin{enumerate}
+  \item \(\Lambda\) and Weil/\(w\equiv 1\) license probes and the undeformed
+        channel; \(\mu\) is a negative note only (\texttt{PM-02b}).
+  \item Truncation \((P,N_z)\) and Perron for \(\psi_w\) are the analytic
+        bookkeeping; \(R_E\) and \(R_\delta\) under \(S1\) are not Weil
+        corollaries (Section~\ref{par:L2-bridge}).
+  \item Zero density fixes mean spacing \(\sim 2\pi/\log T\); GUE is a
+        backdrop for \(\{\gamma_n\}\), not a predictor of \(w(g)\).
+  \item Berry--Keating and Hilbert--P\'olya are named and refused as
+        identifications with \(T_w\).
+  \item Gap weights deform the arithmetic side outside Weil
+        (Section~\ref{par:L2-deformation-survival}).
+        Comparative evidence remains empirical under \(S1\), with uniform and
+        shuffle controls, as elsewhere in the manuscript.
+\end{enumerate}
+
+\paragraph{Compact formulae.}
+\begin{align}
+  \sum_n\frac{\Lambda(n)}{n^{s}}
+  &=
+  -\frac{\zeta'(s)}{\zeta(s)},
+  \\
+  \psi(x)
+  &=
+  x-\sum_{\rho}\frac{x^{\rho}}{\rho}-\log(2\pi)-\tfrac12\log(1-x^{-2}),
+  \\
+  N(T)
+  &=
+  \frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T),
+  \\
+  \delta_{\mathrm{mean}}(T)
+  &=
+  \frac{2\pi}{\log(T/2\pi)}.
+\end{align}
+
+\paragraph{Separation of layers.}
+\label{par:L2-L1-bridge-null}
+Layer~1 (divisibility--GCD spectrum, Fiedler cut, \(L_{\mathrm{norm}}\) density)
+is a residue / density fact about multiplicative networks
+(Fiedler / mod-6).
+Layer~2 (gap-weighted \(T\) or \(T_\Lambda\), \(S1\), \(R_E\), \(R_\delta\)) is an
+operational log-additive spectral controller framed by the explicit formulae
+above.
+No Layer~1 descriptor tested under the declared bridge protocols
+(\(\tau\), path density, \(\lambda_{\max}\), Fiedler / degree-derived weights,
+local clustering) showed a consistent predictive gain for equalised-budget
+\(R_E\) or \(R_\delta\) over the gap-weight controller.
+The layers are reported separately.
+Layer~1 did not buy \(R_E\)/\(R_\delta\). Different objects, negative bridge.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Riemann1859}
+B.~Riemann,
+\textit{{\"U}ber die Anzahl der Primzahlen unter einer gegebenen Gr\"o{\ss}e},
+Monatsberichte der Berliner Akademie (1859).
+
+\bibitem{vonMangoldt1895}
+H.~von~Mangoldt,
+\textit{Zu Riemanns Abhandlung ``{\"U}ber die Anzahl der Primzahlen unter einer gegebenen Gr\"o{\ss}e''},
+J.~Reine Angew.~Math.~\textbf{114} (1895) 255--305.
+
+\bibitem{Weil1952}
+A.~Weil,
+\textit{Sur les ``formules explicites'' de la th\'eorie des nombres premiers},
+Comm.~S\'em.~Math.~Univ.~Lund~(1952) 252--253.
+
+\bibitem{Davenport2000}
+H.~Davenport,
+\textit{Multiplicative Number Theory},
+3rd~ed., Springer, 2000.
+
+\bibitem{BerryKeating1999}
+M.~V.~Berry and J.~P.~Keating,
+\textit{The Riemann zeros and eigenvalue asymptotics},
+SIAM Rev.~\textbf{41} (1999) 236--266.
+
+\end{thebibliography}

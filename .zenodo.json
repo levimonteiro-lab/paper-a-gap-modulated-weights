@@ -1,0 +1,20 @@
+{
+  "title": "Gap-Modulated Weights on a Log-Density Alphabet under an Equalised Amplitude Budget: Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls",
+  "upload_type": "software",
+  "version": "2026-12-17-r2",
+  "creators": [
+    {
+      "name": "Carvalho, Levi Monteiro de"
+    }
+  ],
+  "description": "<p>This research package includes the article, mathematical supplement, dynamical and historical companions, data, source files and offline checks. It examines how the distribution and assignment of gap-modulated weights affect interference energy and triad leakage under an equalised amplitude budget. The checks distinguish finite-probe energy from the continuous long-time mean.</p><p>The author welcomes research partnerships and joint projects. Proposals can be submitted through the <a href=\"https://github.com/levimonteiro-lab/paper-a-gap-modulated-weights/issues\">repository issue tracker</a> without confidential details.</p><p>Related U.S. Provisional Patent Application No. 64/104,352 concerns applications of arithmetic spectral control. All rights reserved in the author's original files. No express copyright or patent licence is granted.</p>",
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": [
+    "spectral analysis",
+    "Dirichlet polynomials",
+    "amplitude normalization",
+    "triad resonance",
+    "reproducible research"
+  ]
+}

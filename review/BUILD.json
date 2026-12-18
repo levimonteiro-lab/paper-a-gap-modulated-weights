@@ -1,0 +1,30 @@
+{
+  "linked_passes": 2,
+  "volumes": {
+    "PaperA_core": {
+      "pdf_sha256": "cedfb7ff2548f5c5856694ab687a5a0f07bb80834f9ee9b3c5a540e69cf15395",
+      "tex_sha256": "3879dcb5a46baea61a17bbe0e41fbbb50a78c269ee88c6aba53ef26928c3f847"
+    },
+    "PaperA_supp": {
+      "pdf_sha256": "1103b7d64c425126cc806251f42657268022bc2b2db406362a5e2f77fd6a731c",
+      "tex_sha256": "37046f227c7ae2192ace6ad51b34f1a6f08a85c13375f8662358991e9a8ad9cd"
+    },
+    "Dynamical_companion": {
+      "pdf_sha256": "b3c57bbba33a96b31e3155d505945584ca3f68b3da6e42763a99aefd66b0cb51",
+      "tex_sha256": "55161328aa7b91d4c239c0fc6369ef56d1b29755758da2c0d82cf5c792e37f96"
+    },
+    "Historical_companion": {
+      "pdf_sha256": "530a6a1306686789b0120a9e276440ddfcaf3c9f08f161385e86df1fbe5be51d",
+      "tex_sha256": "a0c0280421ac6109244da7d9f38d25fea34dcb2d2b4f13d4698f48f0b04febde"
+    }
+  },
+  "included_sources_sha256": {
+    "toy_core.tex": "c27038511682f28b648c175423a6b8aa101898084a74af17cc49294c7ab613fa",
+    "toy_supp_emission.tex": "c6b52636f5cf5ef5abe2bf7e78716710a1c24e71d308572866fd8b55787dd7ff",
+    "toy_supp_equal_budget.tex": "d0569923f90a6aabaa5d5db650bf219dfb7b7249980fd2a3549a222626ee7bf3",
+    "toy_supp_models.tex": "c26b3b9f498c75251af6a1479b4874d9c8072d1bb70455e1cca3ad2e1aa43e4b",
+    "toy_supp_scope.tex": "78045c89dad3e751f6592a685bcf32d28f826a808b4ec093304bb2180086ccf9",
+    "toy_supp_slope.tex": "2c3ffea8aaef590d5c3a3fafc0a0f6d32629234c449f03e384d8559304437705",
+    "toy_supp_thomson.tex": "c254988a0658d226ba9fda6055c1198d126dbcd66aedc57391ea28a0e4e349aa"
+  }
+}

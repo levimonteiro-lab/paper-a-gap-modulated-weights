@@ -1,0 +1,12 @@
+PROTOCOL FOR EVERY TOY (mirrors T(s) dual audit)
+================================================
+1) Always report gap / uniform / shuffle × raw / S1:
+     R_E^raw, R_E^S1, H_spec^S1, R_δ^S1 (log-frequency only).
+2) k-grid: floor ≤ 20% = design-valid; record gap vs uni vs shuf on R_δ.
+3) Scale N_p: check ordering stability (cf. tab:scale-Np-canonical).
+
+R_δ implementation: spectral_audit_skeleton.R_delta_triad mode=log.
+Never mix additive/linear triad absolutes with this family.
+Dynamical toy metrics (escape, KE, solution H_spec) are separate
+and collapse under S1 is expected — not a spectral contradiction.
+Core claims: Dirichlet audit + controls. Toys: exploratory transfer.

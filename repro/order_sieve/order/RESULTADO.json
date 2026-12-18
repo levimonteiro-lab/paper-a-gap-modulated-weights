@@ -1,0 +1,312 @@
+{
+  "fonte_verificador_sha256": "e1ed2b4f53f4444cd00a69acd2818f3e81e72480a15ec52b73cf25e2830b64d3",
+  "plano_sha256": "2d7a472d934eb98faf832a31cc8fc98b7c0d703c2113d0c0f5a07af06b99fa2e",
+  "programa_sha256": "dfb91e50c9615537d98bc2ffdaf0dfec09eae0808fee891108cf409f1681f137",
+  "p2_sha256": "7403fb499cb1d4fa128de8e664f7aa544f7fab276aa4895922b15545e3441bd8",
+  "pares_csv_sha256": "18463cac09f546f9834fc4f98d1b1e982faa485be46f4e69dc95b578df944e56",
+  "sinal": "media das permutacoes menos natural",
+  "prefixos": {
+    "100": {
+      "n": 100,
+      "pares_totais": 5050,
+      "trios": 181,
+      "permutacoes": 1000,
+      "sha256_indices_uint16le": "29226bad21f4e39e29912bde0f5114a2afd2fd5090c30706c8eaa359e58dffd6",
+      "uniforme": 0.39082282113678873,
+      "natural": 0.22461092102962804,
+      "permutado": {
+        "media": 0.274683978263478,
+        "dp_das_permutacoes": 0.03173103344424235,
+        "q05": 0.22028717445051418,
+        "q95": 0.32224051646308083
+      },
+      "abaixo_ou_iguais_ao_natural": 63,
+      "ganho_total_uniforme_menos_natural": 0.1662119001071607,
+      "parcela_multiconjunto": 0.11613884287331072,
+      "parcela_ordem": 0.05007305723384992,
+      "fracao_ordem_do_contraste": 0.30126036223379105,
+      "trocas_simetricas": {
+        "pesos_do_par": {
+          "media": 0.07685383282334271,
+          "dp_das_permutacoes": 0.07907938124452171,
+          "q05": -0.0536360986806427,
+          "q95": 0.19965248333098698
+        },
+        "peso_do_vizinho": {
+          "media": 0.0681405211306518,
+          "dp_das_permutacoes": 0.017622159911948446,
+          "q05": 0.03832715353189397,
+          "q95": 0.09657309897234177
+        },
+        "normalizacao": {
+          "media": -0.09492129672014453,
+          "dp_das_permutacoes": 0.0686607715175653,
+          "q05": -0.21065650205320513,
+          "q95": 0.010731808937694183
+        }
+      },
+      "controle_condicional": {
+        "estratos": 15,
+        "trios_em_estratos_com_suporte_duplo": 174,
+        "H_natural": 0.24005468680635877,
+        "H_permutado_medio": 0.27567550604269025,
+        "R_menos_H_natural": -0.015443765776730733,
+        "R_menos_H_permutado_medio": -0.000991527779212227,
+        "diferenca_das_marginais": {
+          "media": 0.03562081923633149,
+          "dp_das_permutacoes": 0.030902662592478997,
+          "q05": -0.017554479606449767,
+          "q95": 0.08195977680352388
+        },
+        "diferenca_de_pareamento": {
+          "media": 0.014452237997518505,
+          "dp_das_permutacoes": 0.007155785261135466,
+          "q05": 0.00201186493176638,
+          "q95": 0.025786476317212467
+        },
+        "fracao_pareamento_do_saldo": 0.28862303993191446
+      },
+      "quadrados_e_distintos": {
+        "quadrados": {
+          "n_pares": 7,
+          "massa_geometrica_relativa": 0.056292782727940624,
+          "escore_natural": 0.019019439040553983,
+          "escore_permutado_medio": 0.019753655011464987,
+          "diferenca": 0.0007342159709110038,
+          "fracao_do_saldo": 0.014662894807522676,
+          "diferenca_media_por_par": 0.00010488799584442911
+        },
+        "distintos": {
+          "n_pares": 174,
+          "massa_geometrica_relativa": 0.9437072172720594,
+          "escore_natural": 0.2055914819890741,
+          "escore_permutado_medio": 0.254930323252013,
+          "diferenca": 0.049338841262938915,
+          "fracao_do_saldo": 0.9853371051924772,
+          "diferenca_media_por_par": 0.0002835565589824076
+        }
+      },
+      "menor_primo": {
+        "2": {
+          "n_pares": 59,
+          "massa_geometrica_relativa": 0.36819380874967944,
+          "escore_natural": 0.06131301537876008,
+          "escore_permutado_medio": 0.09735553875997162,
+          "diferenca": 0.03604252338121155,
+          "fracao_do_saldo": 0.7197987375303783,
+          "diferenca_media_por_par": 0.0006108902268001957
+        },
+        "3": {
+          "n_pares": 43,
+          "massa_geometrica_relativa": 0.2403148498898353,
+          "escore_natural": 0.07892608179339582,
+          "escore_permutado_medio": 0.06398553272594074,
+          "diferenca": -0.014940549067455088,
+          "fracao_do_saldo": -0.29837501228814756,
+          "diferenca_media_por_par": -0.0003474546294756997
+        },
+        "5": {
+          "n_pares": 28,
+          "massa_geometrica_relativa": 0.17108573524581563,
+          "escore_natural": 0.029264126685053536,
+          "escore_permutado_medio": 0.04847343364602934,
+          "diferenca": 0.019209306960975798,
+          "fracao_do_saldo": 0.38362560670631674,
+          "diferenca_media_por_par": 0.0006860466771777071
+        },
+        "7": {
+          "n_pares": 20,
+          "massa_geometrica_relativa": 0.1074615529522611,
+          "escore_natural": 0.031178160194530614,
+          "escore_permutado_medio": 0.0308450512765962,
+          "diferenca": -0.00033310891793440853,
+          "fracao_do_saldo": -0.006652458154866233,
+          "diferenca_media_por_par": -1.6655445896720428e-05
+        },
+        "11_ou_mais": {
+          "n_pares": 31,
+          "massa_geometrica_relativa": 0.11294405316240848,
+          "escore_natural": 0.023929536977888022,
+          "escore_permutado_medio": 0.0340244218549401,
+          "diferenca": 0.010094884877052068,
+          "fracao_do_saldo": 0.20160312620631876,
+          "diferenca_media_por_par": 0.0003256414476468409
+        }
+      },
+      "energia_natural": 0.26753317519425884,
+      "energia_media_todas_permutacoes": 0.34520104544561264,
+      "vizinhos": {
+        "acima": {
+          "pares": 96,
+          "massa_relativa": 0.5713458444618161,
+          "gap_normalizado_medio_por_massa": 1.508865171450019,
+          "peso_medio_por_massa": 0.29342149903617815
+        },
+        "abaixo": {
+          "pares": 85,
+          "massa_relativa": 0.42865415553818387,
+          "gap_normalizado_medio_por_massa": 1.0855753317079033,
+          "peso_medio_por_massa": 0.49581855404527
+        }
+      },
+      "gap_normalizado_medio_alfabeto": 1.074270185468229,
+      "peso_medio_alfabeto": 0.48203576068090803,
+      "erros_maximos_identidades": [
+        1.0408340855860843e-17,
+        1.6653345369377348e-16,
+        0.0
+      ]
+    },
+    "1000": {
+      "n": 1000,
+      "pares_totais": 500500,
+      "trios": 2320,
+      "permutacoes": 1000,
+      "sha256_indices_uint16le": "dbc025658283e1ab2bf58ef163c9f526b3291a3c9999efcc685b5b48770e58f0",
+      "uniforme": 0.5171281639423609,
+      "natural": 0.289109920827824,
+      "permutado": {
+        "media": 0.36139546678219553,
+        "dp_das_permutacoes": 0.03257254592389134,
+        "q05": 0.3062384956246209,
+        "q95": 0.40912220065879906
+      },
+      "abaixo_ou_iguais_ao_natural": 30,
+      "ganho_total_uniforme_menos_natural": 0.22801824311453694,
+      "parcela_multiconjunto": 0.1557326971601654,
+      "parcela_ordem": 0.07228554595437159,
+      "fracao_ordem_do_contraste": 0.3170165025701978,
+      "trocas_simetricas": {
+        "pesos_do_par": {
+          "media": 0.13551768601388572,
+          "dp_das_permutacoes": 0.09176167415308206,
+          "q05": -0.02641032501906369,
+          "q95": 0.2750805913023908
+        },
+        "peso_do_vizinho": {
+          "media": 0.10386750246111294,
+          "dp_das_permutacoes": 0.016303226329476138,
+          "q05": 0.07740386708491269,
+          "q95": 0.1309238189328939
+        },
+        "normalizacao": {
+          "media": -0.1670996425206271,
+          "dp_das_permutacoes": 0.07867000823588051,
+          "q05": -0.29860723270712075,
+          "q95": -0.03871712745327907
+        }
+      },
+      "controle_condicional": {
+        "estratos": 46,
+        "trios_em_estratos_com_suporte_duplo": 2297,
+        "H_natural": 0.2993744178843208,
+        "H_permutado_medio": 0.36178376826793174,
+        "R_menos_H_natural": -0.01026449705649679,
+        "R_menos_H_permutado_medio": -0.00038830148573618003,
+        "diferenca_das_marginais": {
+          "media": 0.06240935038361093,
+          "dp_das_permutacoes": 0.03219118977473708,
+          "q05": 0.006753613113822913,
+          "q95": 0.10940856759200875
+        },
+        "diferenca_de_pareamento": {
+          "media": 0.009876195570760611,
+          "dp_das_permutacoes": 0.00508089374160901,
+          "q05": 0.0017547722911650215,
+          "q95": 0.018206377626787455
+        },
+        "fracao_pareamento_do_saldo": 0.1366275296169819
+      },
+      "quadrados_e_distintos": {
+        "quadrados": {
+          "n_pares": 22,
+          "massa_geometrica_relativa": 0.03418103492708806,
+          "escore_natural": 0.01203304509343645,
+          "escore_permutado_medio": 0.01565883234500281,
+          "diferenca": 0.003625787251566357,
+          "fracao_do_saldo": 0.050159228981338025,
+          "diferenca_media_por_par": 0.0001648085114348344
+        },
+        "distintos": {
+          "n_pares": 2298,
+          "massa_geometrica_relativa": 0.9658189650729118,
+          "escore_natural": 0.2770768757343875,
+          "escore_permutado_medio": 0.3457366344371927,
+          "diferenca": 0.06865975870280523,
+          "fracao_do_saldo": 0.9498407710186619,
+          "diferenca_media_por_par": 2.9878049914188526e-05
+        }
+      },
+      "menor_primo": {
+        "2": {
+          "n_pares": 594,
+          "massa_geometrica_relativa": 0.29974331454619246,
+          "escore_natural": 0.06259467110672803,
+          "escore_permutado_medio": 0.10397768808928197,
+          "diferenca": 0.041383016982553956,
+          "fracao_do_saldo": 0.572493662961001,
+          "diferenca_media_por_par": 6.966837875850835e-05
+        },
+        "3": {
+          "n_pares": 419,
+          "massa_geometrica_relativa": 0.20691755996988842,
+          "escore_natural": 0.08401907042439336,
+          "escore_permutado_medio": 0.07455509863593175,
+          "diferenca": -0.009463971788461601,
+          "fracao_do_saldo": -0.1309248157914653,
+          "diferenca_media_por_par": -2.258704484119714e-05
+        },
+        "5": {
+          "n_pares": 270,
+          "massa_geometrica_relativa": 0.14550027666253243,
+          "escore_natural": 0.03603467172797964,
+          "escore_permutado_medio": 0.05331485145510862,
+          "diferenca": 0.01728017972712899,
+          "fracao_do_saldo": 0.2390544264276106,
+          "diferenca_media_por_par": 6.400066565603329e-05
+        },
+        "7": {
+          "n_pares": 201,
+          "massa_geometrica_relativa": 0.10045967403816351,
+          "escore_natural": 0.035693168128085505,
+          "escore_permutado_medio": 0.037072190116474654,
+          "diferenca": 0.0013790219883891546,
+          "fracao_do_saldo": 0.01907742371150696,
+          "diferenca_media_por_par": 6.860805912383854e-06
+        },
+        "11_ou_mais": {
+          "n_pares": 836,
+          "massa_geometrica_relativa": 0.24737917478322305,
+          "escore_natural": 0.07076833944063743,
+          "escore_permutado_medio": 0.09247563848539851,
+          "diferenca": 0.02170729904476109,
+          "fracao_do_saldo": 0.30029930269134675,
+          "diferenca_media_por_par": 2.5965668713829054e-05
+        }
+      },
+      "energia_natural": 0.38336645269427594,
+      "energia_media_todas_permutacoes": 0.527667335792393,
+      "vizinhos": {
+        "acima": {
+          "pares": 1147,
+          "massa_relativa": 0.5528003232323317,
+          "gap_normalizado_medio_por_massa": 1.5934930574504311,
+          "peso_medio_por_massa": 0.2883461312188628
+        },
+        "abaixo": {
+          "pares": 1173,
+          "massa_relativa": 0.44719967676766825,
+          "gap_normalizado_medio_por_massa": 0.9906571706275891,
+          "peso_medio_por_massa": 0.5221376601174557
+        }
+      },
+      "gap_normalizado_medio_alfabeto": 1.0162170796420495,
+      "peso_medio_alfabeto": 0.5258449704366779,
+      "erros_maximos_identidades": [
+        8.673617379884035e-18,
+        1.6653345369377348e-16,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "script": "run_grid_class_vs_instance.py",
+  "run_utc": "2026-08-09T08:27:37.738899+00:00",
+  "question": "zeta e instancia especial ou membro tipico de uma classe?",
+  "n_real": 100,
+  "n_seeds": 10,
+  "n_modes": 8,
+  "F": 0.8,
+  "seed0": 4200,
+  "band": [
+    0.6931471805599453,
+    3.367295829986474
+  ],
+  "baseline": 0.0718394719208745,
+  "note": "T4 comparava grade fixa contra ensemble; este script separa as duas perguntas",
+  "zeros": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Drafting\\Paper_A_Arithmetic_Spectral\\data\\zeta_zeros_500.txt",
+    "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+    "n_available": 500,
+    "range": [
+      14.134725141734695,
+      811.1843588465063
+    ],
+    "is_proxy": false
+  },
+  "numpy": "2.5.1"
+}

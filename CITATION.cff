@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the research article and identify the edition used."
+title: "Gap-Modulated Weights on a Log-Density Alphabet under an Equalised Amplitude Budget: Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls"
+authors:
+  - family-names: "Carvalho"
+    given-names: "Levi Monteiro de"
+version: "2026-12-17-r2"

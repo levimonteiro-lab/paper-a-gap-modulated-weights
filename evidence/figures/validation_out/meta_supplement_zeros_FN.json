@@ -1,0 +1,9 @@
+{
+  "supplement_table": "supplement/table_zeros_F_x_N_T160.csv",
+  "S1_REF": 4.6545,
+  "floor": 0.05,
+  "mode": "log",
+  "k": -0.5,
+  "seeds_canonical_shuffle": "N_SHUF=50 (see validation_meta.json)",
+  "seed_thomson_stability": 42
+}

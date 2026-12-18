@@ -1,0 +1,651 @@
+
+\section{Cross-drive regimes in a confined Thomson probe}
+\label{sec:thomson-regimes}
+
+
+\begin{remark}[Status of this section]
+This section is \textbf{context}, not load-bearing evidence. The Thomson
+integration is a probe of control patterns; it does not establish C1--C4, and
+no claim of this manuscript depends on it. Three statements below repeat this
+in place, and they are binding rather than decorative:
+\S\ref{par:thomson-probe-not-plant} (probe, not plant), and the two
+declarations that the material belongs to the toy/mechanism layer~(C4) and does
+not redefine C1--C2.
+
+A separate 48-cell Thomson comparison (EXP-DESC-03) used eight modes,
+\(F=0.8\), 50 phase seeds and the same \(\sum a_j^2=0.265513\)
+in every cell. Across cells the median late kinetic energy relative
+to baseline ranged from 4.508 to 26.434, a factor of 5.86.
+The comparison varies the drive architecture in one simulated system.
+An observable depending only on its specified budget is constant
+when that budget is held fixed. The archived cell table is
+\href{review/supp/records/desc.csv}{available with this companion}.
+\end{remark}
+
+We first record the three-drive comparison that motivated the subsequent
+band-matched four-arm test. The early budget fixed a frequency-weighted
+amplitude sum. Carrier bands and squared-amplitude budgets differed
+across its original arms. The late-energy comparison under matched
+bands and matched squared amplitudes is reported in
+Section~\ref{sec:thomson-operating}.
+
+\paragraph{Drives.}
+\begin{itemize}
+  \item \textbf{Dirichlet (gap-weighted):}
+  frequencies $\omega_p=\ln p$ with
+  $w_p=\max\bigl(1+k\,g_p/\ln p,\,0.05\bigr)$ at the design value
+  $k=-0.5$ and preceding-gap convention $g_2=1$.
+  \item \textbf{von~Mangoldt:}
+  terms $\Lambda(n)$ on prime powers with the same gap weight inherited
+  from the underlying prime, frequencies $\omega=\ln n$.
+  \item \textbf{Riemann zeros:}
+  frequencies at the first nontrivial ordinates $\gamma_n$, with a smooth
+  envelope (no gap deformation).
+\end{itemize}
+All three drives are rescaled so that
+$\sum_i |a_i|\,e^{-\omega_i/2}$ matches the Dirichlet reference
+in this historical comparison. Matching this weighted sum allowed
+different \(\sum_j a_j^2\) and different drive bands in the three arms.
+
+\paragraph{Classical radiation and gated emission.}
+Accelerations feed a Larmor-type power $P=\eta|a|^2$ into a radiation
+reservoir. Semiclassical emission subtracts mode energies
+$E_m=h\,\omega_m/(2\pi)$ when the reservoir permits. An optional
+\emph{high-pressure threshold gate} opens only if
+$\mathrm{reservoir}\ge E_{\mathrm{gate}}$ and, in the hard variant,
+restricts emission to modes with index $\ge\mathrm{gate}$.
+This separates the classical motor from the emission valve.
+
+\paragraph{Observed regimes in the historical comparison.}
+The following observations concern the early, unmatched experiment:
+\begin{itemize}
+  \item \textbf{Dirichlet / von~Mangoldt:}
+  low late-time kinetic energy, no wall leaks, weak radiated power, and
+  (without a gate) emission trapped on the lowest mode.
+  \item \textbf{Zeros $\gamma$:}
+  high-frequency drive, large accelerations, strong radiation, and a
+  populated multi-mode emission spectrum---a radiatively active regime
+  rather than a failure of confinement alone.
+\end{itemize}
+Raising the radiation coupling $\eta$ on Dirichlet/von~Mangoldt increases
+photon counts but does \emph{not} by itself climb the emission ladder:
+population remains on the cheapest mode. Lowering the drive amplitude on
+the zeros channel reduces kinetic energy while preserving multi-mode
+occupancy at the tested settings. Increasing \(\eta\) scales the
+reservoir increment for a given acceleration; lowering the drive amplitude
+changes the measured kinetic response of that arm.
+
+\paragraph{Threshold gate and ladder control.}
+With a hard gate at index $g$, the mean emission mode $\langle m\rangle$
+on the Dirichlet channel tracks $g$ (e.g.\ $0\to1\to2\to3$), and the
+fraction of photons below the gate vanishes. The von~Mangoldt channel,
+which offers a denser set of modes, climbs still further under the same
+gates. Kinetic energy and leak counts remain essentially unchanged:
+the gate controls the \emph{emission ladder} without retuning classical
+confinement. This yields a clean operational separation of levers:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Lever & Controls \\
+\hline
+Gap weights / $k$ / $S1$ & spectral architecture of the force \\
+Drive amplitude $F$ & kinetic temperature / acceleration scale \\
+Larmor coupling $\eta$ & reservoir fill rate \\
+Threshold gate index & minimum rung of the emission ladder \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Emission gate as a threshold mechanism.}
+\label{par:thomson-gate-threshold}
+Under a hard threshold gate with greedy discharge, the mean emission-mode
+index tracks the gate index, with negligible below-threshold leakage across
+cold-coupling and high-threshold regimes. This tracking is not evidence of
+a richly sculpted above-threshold spectrum. It follows from population
+collapse onto the cheapest eligible rung: once the reservoir crosses
+$E_g$, emission concentrates at the minimum allowed mode $m=g$. The hard
+gate therefore functions primarily as a \emph{threshold selector}.
+
+At each draw attempt, with probability \(p_{\mathrm{soft}}\) the
+\href{evidence/history/receivers/scripts/run_thomson_delta_policy.py}{gate rule}
+adds all levels \(m<g\) with \(E_m\) within the current reservoir balance
+to the candidate set. The subsequent weighted draw selects one eligible
+level. In the recorded soft-gate sweep this produces sub-threshold
+emissions. Raising the gate index yields a rare-emission regime while
+preserving hard-gate discipline---events become less frequent, but the
+threshold structure remains intact.
+
+At burst depth two the reservoir must hold \(E_g+E_{g+1}\) before a
+draw. Each accepted event selects one mode. This raised threshold reduces
+occupation of the lowest eligible rung. The burst rule
+is therefore a diagnostic: it breaks greedy threshold trapping and asks
+whether any genuine above-threshold mode structure exists beyond collapse
+onto $m=g$. Soft-gate leakage and burst-induced upward shift together
+separate \emph{threshold selection} from \emph{spectral shaping} in the
+emission channel.
+
+\paragraph{Gate-response curve.}
+\label{par:thomson-gate-response}
+A continuous softness parameter $p_{\mathrm{soft}}$ interpolates between
+two distinct regimes. For $p_{\mathrm{soft}}=0$ (hard gate) with greedy
+discharge, the system exhibits \emph{threshold trapping}: the trapping
+fraction
+\[
+  T := P(m=g)
+\]
+is close to unity, below-threshold leakage
+\[
+  f_{\mathrm{leak}} := P(m<g)
+\]
+is negligible, and the mean emitted mode tracks the gate,
+\[
+  \Delta m := \langle m\rangle - g \approx 0.
+\]
+As $p_{\mathrm{soft}}$ increases, sub-threshold channels are progressively
+re-admitted: $T$ falls, $f_{\mathrm{leak}}$ grows, and
+$\Delta m$ becomes negative. In this \emph{soft-leakage} regime the
+emitted spectrum is no longer controlled by the threshold index.
+
+A burst requirement raises the reservoir threshold to the sum of the
+eligible level energies specified by the burst depth. The code draws
+one mode per accepted event. At depth two, the observed weight moves
+above the gate even at \(p_{\mathrm{soft}}=0\), giving \(\Delta m>0\) with
+$f_{\mathrm{leak}}\approx 0$. Increasing the burst depth from two to three
+modes yields no additional qualitative change within the explored range;
+the principal effect is the transition from threshold trapping to
+above-threshold occupation, rather than the precise burst depth.
+
+The observables $T$, $f_{\mathrm{leak}}$ and $\Delta m$ form a
+gate-response catalogue that separates three regimes:
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Regime & $T$ & $f_{\mathrm{leak}}$ & $\Delta m$ \\
+\hline
+Threshold trapping & $\approx 1$ & $\approx 0$ & $\approx 0$ \\
+Soft leakage & low & high & $\le 0$ \\
+Above-threshold occupation & low & $\approx 0$ & $>0$ \\
+\hline
+\end{tabular}
+\end{center}
+Threshold selection is identified with the first row; loss of gate
+discipline with the second; and the lifting of population above the gate
+(burst diagnostic) with the third. Genuine spectral shaping beyond this
+catalogue would further require a nonzero policy contrast
+$\Delta_{\mathrm{policy}}$ among weight schemes \emph{conditional on}
+$m\ge g$.
+
+\paragraph{Policy contrast under burst (beyond threshold trapping).}
+\label{par:thomson-policy-contrast}
+Under greedy hard-gate discharge, mode-policy information is largely
+suppressed by threshold trapping: emission collapses onto the lowest
+admissible mode $m=g$, yielding $\Delta_{\mathrm{policy}}\approx 0$.
+The policy contrast is completely suppressed under pure threshold
+trapping, for which the conditional emission spectra are
+indistinguishable ($\mathrm{TV}=0$). Introducing a two-mode burst
+condition reduced threshold trapping in the recorded design.
+Let \(\pi_{a,s}\) be the conditional distribution of emitted indices
+\(m\ge g\) for policy \(a\) and seed \(s\). The
+\href{evidence/history/receivers/scripts/run_thomson_delta_policy.py}{policy reader}
+first averages these normalised spectra across the five seeds, then
+computes \(\mathrm{TV}(a,b)=\tfrac12\sum_m|\bar\pi_a(m)-\bar\pi_b(m)|\).
+At \(N=8\), \(g=2\) (zero-based index), burst depth \(b=2\) and
+\(p_{\mathrm{soft}}=0\), the
+\href{evidence/history/receivers/scripts/delta_policy_out/delta_policy_summary.csv}{archived distances}
+are \(0.453\) for structured versus permuted preferences and \(0.708\)
+for structured versus flat. At \(b=0\) both are zero. For the structured
+policy the mean counts per seed are 6.2 and 10.8 at \(b=2\) and 0,
+respectively. The figure puts the structured--permuted example within
+the previously quoted range \(0.35\)--\(0.5\). The available policy
+comparison covers this design. The
+\href{evidence/history/receivers/scripts/softness_sweep_out/softness_sweep_summary.csv}{softness sweep}
+uses the structured policy and gives its occupancy across settings.
+
+\paragraph{Gate and $\Delta_{\mathrm{policy}}$ (aligned summary).}
+\label{par:thomson-gate-delta-policy}
+Emission under a hard greedy gate is summarised by the intensive
+observables
+\[
+  T := P(m=g),\qquad
+  U := P(m>g),\qquad
+  L := P(m<g),
+\]
+with $T+U+L=1$ (up to null emission).
+Threshold trapping ($T\to 1$, $U\approx L\approx 0$)
+\emph{hides} mode-policy information: conditional spectra on
+$m\ge g$ collapse to a single rung and
+$\Delta_{\mathrm{policy}}\equiv\mathrm{TV}\to 0$ between gap-structured,
+uniform, and shuffled preferences.
+A two-mode burst (or excess-energy) rule breaks trapping
+($T\ll 1$), populates the above-gate channel ($U>0$) while keeping
+below-gate leakage small ($L\approx 0$), and \emph{reveals} policy
+contrast on $p(m\mid m\ge g)$: $\mathrm{TV}(\mathrm{struct},\mathrm{shuffle})$
+is 0.453 and the corresponding distance to uniform is 0.708 at
+the specified design. The separate structured-policy sweep measures
+how softness changes \(L\). These are readouts of the emission rule.
+
+Figure~\ref{fig:gate-TL-TV} summarises both effects; its right panel
+reports the plotted O1b values rather than a single universal TV band.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/fig_O1_gate_TL_TV.png}
+\caption{\textbf{(O1)} Gate mechanism layer (claim C4).
+Left: trapping fraction $T=P(m=g)$ and below-gate leakage $L=P(m<g)$
+versus gate softness $p_{\mathrm{soft}}$, without burst ($b=0$) and with
+two-mode burst ($b=2$); softness alone trades trapping for leakage,
+while burst suppresses $T$ with $L\approx 0$.
+Right: policy contrast $\Delta_{\mathrm{policy}}$ on the conditional
+spectrum $p(m\mid m\ge g)$ --- total variation between gap-structured
+weights and uniform/shuffle controls vanishes under pure trapping
+($b=0$) and reaches $\mathrm{TV}\sim 0.45$--$0.7$ after burst ($b=2$).
+Intensive observables; seeds as in the gate protocol.
+Sources: \texttt{scripts/softness\_sweep\_out/},
+\texttt{scripts/delta\_policy\_out/}.}
+\label{fig:gate-TL-TV}
+\end{figure}
+
+\paragraph{Emission policy and the role of the burst rule.}
+\label{par:thomson-emission-policy}
+Mode allocation under the present gate remains partly heuristic: discharge is
+greedy in the reservoir, and eligible modes are reweighted by a Gaussian band
+of width $\sigma$ about the current energy. These choices are sufficient to
+expose mechanism---threshold trapping under a hard gate, leakage under a soft
+gate, and the recovery of policy contrast once trapping is broken---but they
+are not derived from a variational principle. The two-mode burst condition is
+a targeted diagnostic that makes upper modes affordable; it is not
+claimed to be the unique, or optimal, discharge policy. Alternative rules
+(excess-energy allocation, soft burst probabilities, or cavity-style rate
+equations) may realise the same separation between gate tracking and spectral
+shaping and are left for subsequent calibration.
+This restriction belongs to the toy/mechanism layer (C4) and does not redefine
+the Dirichlet audits C1--C2.
+
+\paragraph{Mode-catalogue size and policy contrast.}
+\label{par:thomson-mode-catalogue}
+The total-variation contrast $\mathrm{TV}$ between gap-structured and control
+policies is measured on the conditional spectrum $p(m\mid m\ge g)$. For the archived policy case the support is the specified
+catalogue. The earlier account proposed contrasting \(N_{\rm modes}=8,12,16\)
+at fixed gate and burst depth. Quantifying this dependence requires
+conditional spectra for each policy at each catalogue size. TV is
+nonnegative by definition; its magnitude measures separation of the
+conditional distributions.
+This belongs to the toy/mechanism layer (C4) and does not redefine C1--C2.
+
+\paragraph{Implications for the arithmetic--spectral framework.}
+These probes do not identify Dirichlet polynomials with physical photons,
+nor do they claim that truncated $T(s)$ locates zeta zeros. They show
+something more limited and more useful for the present programme:
+\begin{enumerate}
+  \item The same budget-equalised arithmetic architecture can be ported
+  into a nonlinear confined system as a controlled multi-frequency drive.
+  \item The early \(\ln p\) and raw \(\gamma_n\) arms occupied different
+  bands with different squared-amplitude budgets. Their measured kinetic
+  and radiative responses characterize those combined settings.
+  \item Ordered gap weighting and $S1$ equalisation remain the structural
+  core of the controller; the Thomson body supplies an independent
+  dynamical readout (energy, leaks, radiated power, gated spectra).
+  \item Nonlinear resonance control in applications is therefore naturally
+  organised as \emph{regime selection} plus \emph{ladder gating}, not as
+  a single scalar minimum on the critical line.
+\end{enumerate}
+
+\paragraph{Modal von Neumann entropy of arithmetic packets.}
+As an information-side companion to the three-drive body (not a claim about
+the interference density of $T(s)$), form an $\ell^2$-normalised modal state
+from the equalised amplitudes of each packet.  The pure arithmetic state is
+pure, so its von Neumann entropy vanishes.  The dephased (or time-averaged)
+modal density matrix yields
+\[
+  S\approx 1.8\ \text{(Dirichlet)},\quad
+  S\approx 2.2\ \text{(von Mangoldt)},\quad
+  S\approx 2.0\ \text{(zeros)},
+\]
+i.e.\ effective mode counts $M_{\mathrm{eff}}=e^{S}\approx 6$--$9$.
+The zeros channel is closest to maximal mixing in its finite subspace
+($S/S_{\max}\approx 0.96$).  The design value $k=-0.5$ is \emph{not} an
+entropy extremum of this diagnostic; strongly negative $k$ reduces $S$ via
+floor saturation of the gap weights.  These figures characterise the
+information content of the drive packets under shared budget discipline;
+they are not identified with $H_{\mathrm{spec}}$ of $|T|^2$ on the critical
+line (Section~\ref{sec:spectral-entropy}), nor with GUE eigenvalue entropy.
+
+\paragraph{Fourier spectra of drive and kinetic response.}
+\label{par:thomson-fourier}
+Fourier analysis of the same Thomson probe
+(\texttt{run\_thomson\_fourier.py}; Hann-windowed PSD on post-burn signals)
+shows that Dirichlet and von~Mangoldt drives concentrate power at low cyclic
+frequencies $f=\omega/(2\pi)=\ln p/(2\pi)\lesssim 0.5$, while the
+Riemann-zeros drive places power at
+$f=\gamma_n/(2\pi)\in[2,6]$.
+Measured drive band fractions (lo~$[0,0.5)$, mid~$[0.5,3)$, hi~$\ge 3$) are
+approximately $0.95/0.05/0.00$ (Dirichlet), $0.81/0.19/0.00$ (von~Mangoldt),
+and $0.00/0.24/0.76$ (zeros); drive peaks sit on the natural lines
+$\omega_n/(2\pi)$.
+Kinetic-energy spectra inherit this split: gap-type drives produce
+low-frequency envelopes (essentially all KE power below $f=0.5$), whereas
+the zeros drive yields a broadband mid/high-frequency response
+(KE band mix $\sim 0.08/0.47/0.45$).
+Fourier spectral entropy of KE is accordingly higher for the zeros channel
+($H_{\mathrm{KE}}\approx 4.4$ versus $\approx 1.4$--$1.8$ for
+Dirichlet/von~Mangoldt).
+After amplitude cooling ($F_{\mathrm{AMP}}:0.10\to 0.04$) the drive PSD shape
+is unchanged and $H_{\mathrm{KE}}$ remains elevated ($\approx 3.4$),
+within this arm. The cross-arm design leaves the effects of bandwidth
+and squared-amplitude budget unresolved.
+These Fourier diagnostics are classical time-series readouts of the Thomson
+body; they are not identified with $H_{\mathrm{spec}}$ of $|T|^2$ on the
+critical line.
+
+\paragraph{Trajectory phase-space entropy (coarse-grained).}
+\label{par:thomson-phase-entropy}
+To probe exploration of the classical phase space under the three
+arithmetic drives, particle states $(x,y,v_x,v_y)$ were coarse-grained
+into fixed cells and a Shannon/von~Neumann entropy
+$S=-\sum_c p_c\log p_c$ was computed from the occupation fractions
+$p_c$. Instantaneous configuration entropy $S_{\mathrm{pos}}$ and
+full phase-space entropy saturate at $\log N$ whenever the $N$
+bodies occupy distinct cells; with $N\in\{8,16,24\}$ this ceiling is
+reached for Dirichlet and von~Mangoldt drives
+($S_{\mathrm{pos}}/\log N=1$), so increasing $N$ only raises the
+ceiling and does \emph{not} unlock a drive-separating configuration
+signal. Discriminating diagnostics are instead the velocity-space
+entropy $S_{\mathrm{vel}}$ and a short time-window occupation entropy
+$S_{\mathrm{win}}$ (window $\approx 1$ time unit). At $N=8$,
+Dirichlet and von~Mangoldt yield
+$S_{\mathrm{vel}}\approx1.35$ and $S_{\mathrm{win}}\approx2.3$--$2.4$,
+while the zeros drive reaches
+$S_{\mathrm{vel}}\approx1.95$ and $S_{\mathrm{win}}\approx5.06$.
+Amplitude cooling of the zeros channel ($F:0.10\to0.04$) reduces
+late kinetic energy from $\approx127$ to $\approx40$ but leaves
+$S_{\mathrm{win}}\approx4.9$ in that arm. Frequency band and
+squared-amplitude budget varied together across the three drive families.
+The same ordering persists at $N=16$ and $N=24$
+($S_{\mathrm{win}}\approx5.7$--$6.1$ for zeros versus
+$\approx3.0$--$3.5$ for gap-type drives). Accordingly, the Thomson
+regime comparison reports $S_{\mathrm{vel}}$ and $S_{\mathrm{win}}$ as
+operational phase-space diagnostics and treats instantaneous
+$S_{\mathrm{pos}}$ as saturated for these particle numbers.
+These trajectory entropies are not identified with the Dirichlet-audit
+spectral entropy $H_{\mathrm{spec}}^{S1}$.
+
+\subsection{Thomson probe: operating point and failure modes}
+\label{sec:thomson-operating}
+\label{par:thomson-stability}
+
+As a dynamical sanity check we integrate a small Thomson-type $N$-body
+system driven by the same arithmetic channels used elsewhere (gap-weighted
+Dirichlet, von~Mangoldt completion, and a Riemann-zero frequency arm).
+The manuscript operating point is deliberately modest:
+$N=8$, integration horizon $T=40$, and drive amplitude $F$ as in
+Table~\ref{tab:thomson-design}. The \href{repro/companion/data/thomson/thomson_FNT_bandmatched.csv}{archived grid}
+  gives each \((N,F,T)\) combination and its two failure-mode readouts.
+
+\begin{table}[htbp]
+\centering
+\caption{Thomson probe under \emph{band-matched} drives: $\gamma$ affinely
+mapped into the \(\{\ln p\}\) band, with equal squared-amplitude drive
+budgets \(\sum_j a_j^2\). The random and zero arms both have eight modes.
+Entries are medians of late kinetic energy divided by the drive-free
+reference, pooling six phase seeds and the indicated particle counts and
+horizons at each \(F\). The status column uses the archived 0.95 wall threshold.
+Applying the audited 0.25 criterion to \texttt{pinned\_late} gives 158
+packed runs. The kinetic runaway count is zero in the 864 integrations.}
+\label{tab:thomson-design}
+\begin{tabular}{lccc}
+\hline
+\textbf{Drive} & $F$ & \textbf{Status} & \textbf{KE (late)} \\
+\hline
+Dirichlet (gap-weighted) & $0.10$ & STABLE & $1.65$ \\
+von Mangoldt             & $0.10$ & STABLE & $1.27$ \\
+Riemann zeros            & $0.10$ & STABLE & $1.09$ \\
+Random band-matched      & $0.10$ & STABLE & $1.34$ \\
+\hline
+Dirichlet (gap-weighted) & $0.80$ & STABLE & $27.50$ \\
+von Mangoldt             & $0.80$ & STABLE & $15.73$ \\
+Riemann zeros            & $0.80$ & STABLE & $\mathbf{7.08}$ \\
+Random band-matched      & $0.80$ & STABLE & $14.54$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{What the corrected comparison shows.}
+Three findings replace the earlier regime ordering. First, the two failure-mode
+\emph{labels} must be separated and given asymmetric empirical status
+(lock~T1).
+\emph{Kinetic runaway (\texttt{BLOW\_KE}) is not observed anywhere in the
+audited band-matched grid}: no integration blows the energy threshold,
+including at $F=0.80$, eight times the design amplitude ($0/864$ here;
+the historical pooled count was \(0/1{,}239\). A two-sided exact binomial
+interval would be \([0,0.30\%]\) under independent trials with a common
+risk. The pooled runs actually span different settings).
+An earlier attribution of kinetic runaway to a ``strong zero drive'' was a
+consequence of that drive carrying $7\times10^{6}$ times more power under the
+same nominal $F$, and is withdrawn.
+\emph{Wall packing (\texttt{BLOW\_WALL}), by contrast, is real} --- it appears
+in 158/864 runs under the corrected rule (late occupancy of the outer
+2\% of the radius at least 0.25): 0/288, 10/288 and 148/288 for
+\(N=8,16,30\). The arm counts were 45, 36, 36 and 41. Variation by
+particle number is substantial in this finite box. At \(F=0.10\) each
+arm had 6/36 packed runs; at \(F=0.80\) Dirichlet had 15/36, random
+11/36, and the remaining two arms 6/36 each. An archived
+\texttt{STABLE} label can therefore coexist with corrected wall packing.
+For each of the 36 fixed \((F,N,T)\) cells, take medians over the six
+seeds. The \href{evidence/history/receivers/scripts/run_thomson_FNT_sweep_bandmatched.py}{four-arm executor}
+varies grid and phase with the seed in the random arm; the other arms use fixed grids. Dirichlet was hottest in 31 cells and mapped zeros coolest
+in 31; both conditions held together in 29. The zero arm was cooler than
+the random control in 32 cells. For example, at \(F=0.02,N=16,T=40\),
+the zero/random ratios to drive-free late energy were 1.039955 and
+1.019688. The zero and random arms each use eight frequencies at the
+same squared-amplitude drive budget. The Dirichlet and von Mangoldt arms
+use ten and sixteen modes, respectively. The following pooled contrast
+describes the dose dependence.
+
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\hline
+$F$ & $0.02$ & $0.05$ & $0.10$ & $0.20$ & $0.40$ & $0.80$ \\
+\hline
+zeros / random ($T=160$) & $1.02$ & $0.87$ & $0.74$ & $0.50$ & $0.43$ & $0.46$ \\
+$p$ (permutation)        & $0.75$ & $0.010$ & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & $3\cdot10^{-4}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent At \(F=0.80\) the pooled zeros/random ratio was 0.409 at
+\(T=40\) and 0.459 at \(T=160\), corresponding to reciprocal ratios
+of 2.44 and 2.18. At \(T=160\) the ratio increased from 0.43
+to 0.46 at the last two doses.
+
+\paragraph{The falsification controls, and what they eliminated.}
+Two explanations were tested and both fail. Level repulsion is the first: mapped
+into the $\{\ln p\}$ band the ordinates have minimum spacing $0.221$ against
+$0.046$ for random grids, so one expects any grid with comparable repulsion to
+reproduce the suppression. It does not. A strictly equispaced grid has
+\emph{maximal} repulsion and is the hottest channel tested; a Poisson-disk (blue
+noise) ensemble, built to enforce a minimum separation, is hotter still, with a
+median of $17.6$ against $12.3$ for unconstrained random grids. Excess regularity
+hurts.
+
+The second candidate is that the ordinates themselves are special. Testing it
+requires comparing the fixed $\gamma$ grid not against the median of an ensemble
+but against its full distribution. Over $100$ realisations of each family, each
+integrated with $10$ phase seeds at $F=0.80$ under matched band and squared-amplitude budget, the
+fixed zeta grid scores $5.30$ and the distributions place it at:
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\hline
+Family & median & $[\min,\max]$ & \% colder than $\gamma$ \\
+\hline
+Random & $12.34$ & $[1.76,\,48.53]$ & $23\%$ \\
+GUE (synthetic) & $8.42$ & $[3.61,\,29.56]$ & $18\%$ \\
+Blue noise & $17.63$ & $[4.05,\,28.34]$ & $1\%$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Of the 100 grids per family, 23 random grids, 18 GUE-derived
+grids and one minimum-spacing grid had lower energy ratios than the fixed
+zero grid at \(F=0.80\). The comparisons used ten phases per grid.
+The earlier reading compared a single grid with ensemble medians and
+attributed its position to arithmetic specificity.
+
+\paragraph{What the grid ensemble shows.}
+The GUE-derived family had a median near 0.68 times the random-grid
+median under these conditions. The energy distributions overlap. These
+ranks describe the chosen model, drive and eight mapped ordinates; they
+cannot classify a grid's generating process from its late energy.
+
+We keep the triadic account only as a conjecture, and a weakened one. The
+proximity proxy $\omega_i+\omega_j\approx\omega_k$ orders grids of equal
+cardinality (Spearman $+0.80$) but does not separate the zeta grid from a blue
+noise grid at all---$0.0320$ against $0.0322$---while the two differ by a factor
+$3.3$ dynamically. No descriptor available to us distinguishes them. The
+correlation also fails across the drive channels themselves, which carry $10$,
+$16$ and $8$ modes: the Dirichlet channel has the \emph{lowest} triad proxy
+($0.183$) and is the \emph{hottest}. Cardinality, amplitude distribution and
+something further we have not identified all matter. A further structure is visible and
+untested---the mapped ordinates carry a density gradient (spacings $0.631$ down
+to $0.221$) that neither GUE nor equispaced grids possess.
+
+Two failure-mode \emph{labels} appear in the integrator and must not be
+conflated; their empirical status under band-matched drives is asymmetric
+(lock~T1).
+
+\begin{enumerate}
+  \item \textbf{Kinetic runaway (\texttt{BLOW\_KE}).}
+  Code flag for energy threshold crossing.  Under the corrected
+  band-matched protocol (matched \(\{\ln p\}\) band, equal squared-amplitude drive budget,
+  random control of equal cardinality), \texttt{BLOW\_KE} was
+  \emph{not observed} in the band-matched grid (0/864), or in the pooled
+  audited campaigns (0/1239). These pooled conditions are heterogeneous.
+  An earlier attribution of kinetic runaway to a ``strong zero drive'' was an
+  artefact of unmatched band/budget (power inflation by $\sim 7\times 10^{6}$
+  under the same nominal~$F$) and is withdrawn.  We do \emph{not} claim that
+  \texttt{BLOW\_KE} is impossible outside the audited grids---only that it is
+  absent there, and must not be blamed on the zero channel.
+
+  \item \textbf{Wall packing (\texttt{BLOW\_WALL}).}
+  In the finite reflecting box, counts under the 0.25 criterion increased
+  with particle count: 0/288 at \(N=8\), 10/288 at 16, and 148/288 at 30.
+  All four drive families produced wall-packing cases. The finite-box
+  geometry constrains the interpretation.
+\end{enumerate}
+
+\noindent
+Consequently, the spectral claims of
+Sections~\ref{sec:design-anchor-diag} and~\ref{sec:nonlin-S1-audit} are not
+identified with unrestricted dynamical stability under arbitrary $(N,F,T)$.
+The Thomson probe certifies a consistent manuscript operating point and
+separates a \emph{non-observed} kinetic flag from an \emph{observed} packing
+failure; it does not promote Thomson outcomes to C1--C4.
+These bounds are diagnostic for the toy parameter set (fixed wall,
+softened Coulomb, design $k=-0.5$); they are not industrial stability
+limits.
+
+\paragraph{Scope.}
+Runs reported here use a minimal Thomson parameter set
+($N=8$, $T=40$, fixed $B$, soft Coulomb, design $k=-0.5$;
+Table~\ref{tab:thomson-design}).
+They are diagnostic, not industrial calibration. Absolute photon counts
+and Larmor prefactors are model units. The reproducible content is the
+\emph{ordering of regimes}, the \emph{decoupling of motor and valve},
+the \emph{gate-controlled climb of $\langle m\rangle$}, and the asymmetric
+status of the two failure-mode labels under a shared spectral budget:
+\texttt{BLOW\_KE} not observed in the audited band-matched campaigns;
+\texttt{BLOW\_WALL} observed and geometric (lock~T1)---the same budget
+discipline used for $R_E$ and $R_\delta$ in the canonical Dirichlet audits
+(C1--C4).
+Under band-matched drives the operational failure mode that scales with
+$N$ and $T$ is wall packing (\texttt{BLOW\_WALL}), not kinetic runaway.
+
+\paragraph{Limitations (Thomson and equalised toys).}
+\label{par:thomson-limitations}
+The following limits are part of the freeze contract (C4), not afterthoughts.
+\begin{enumerate}
+  \item \textbf{$S1$ is not dynamical confinement.}
+  Equalising \(S_1\) fixes one weighted sum for each profile; it does \emph{not} force particles, Julia orbits,
+  or Mandelbrot escape to inherit the gap$<$uniform ordering of
+  $R_\delta^{S1}$ (Section~\ref{sec:s1-decoupling}).
+
+  \item \textbf{Toys under $S1$ may degenerate.}
+  Under a shared $S1$ budget, macroscopic dynamical observables (late KE,
+  escape fractions) can be near-degenerate across gap, uniform, and
+  shuffle while the weight-side $R_\delta^{S1}$ ordering is retained.
+  Spectral advantage and dynamical separation are therefore not
+  identified.
+
+  \item \textbf{Scaling hits the wall, not a zero-blamed KE runaway.}
+  The manuscript operating point of Table~\ref{tab:thomson-design} is
+  consistent in the audited band-matched campaigns:
+  \texttt{BLOW\_KE} was not triggered there (lock~T1).
+  What scales with $N$ and $T$ at fixed domain radius is wall packing
+  (\texttt{BLOW\_WALL}), common to all drives---not a kinetic cascade
+  blamed on the zero channel (that attribution is withdrawn).
+
+  \item \textbf{Policy TV is an order of magnitude, not a universal.}
+  At \(N=8,\ g=2,\ p_{\rm soft}=0,\ b=2\), the archived
+  conditional TV values are 0.453 (permuted preferences) and 0.708
+  (uniform preferences). Both are zero in the greedy hard-gate
+  comparison (Figure~\ref{fig:gate-TL-TV}).
+\end{enumerate}
+
+\paragraph{Model units versus physical specification.}
+\label{par:thomson-model-units}
+Drive amplitude $F$, radiation coupling $\eta$, effective Planck scale $h$,
+and magnetic field $B$ are expressed in internal model units. No calibrated
+map to SI quantities is claimed. Within a fixed nondimensionalisation these
+parameters support \emph{relative} comparisons---stable versus runaway regimes,
+hard versus soft gates, gap versus shuffle policies---but they do not constitute
+an engineering specification. Reported thresholds (for example admissible $F$
+at given $N$, or gate indices at which trapping dominates) should therefore
+be read as rankings inside the toy, not as portable dimensional set-points.
+This restriction belongs to the toy/mechanism layer (C4), consistent with
+Section~\ref{sec:emission-limits} and Table~\ref{tab:thomson-design};
+it does not redefine the Dirichlet audits C1--C2.
+
+\paragraph{Thomson as a probe, not a target plant.}
+\label{par:thomson-probe-not-plant}
+The Thomson $N$-body integration is a controlled dynamical probe, not a
+design prototype for a physical plant. Softened Coulomb forces, a reflecting
+wall, linear drag, and an effective magnetic field define a convenient
+phase-space laboratory in which arithmetic drives, gates, and emission rules
+can be stress-tested. The ``body'' of charges is therefore metaphorical: what
+is portable is the \emph{control pattern}---equalised spectral budget, hard
+versus soft admission, threshold trapping, and the recovery of policy contrast
+once trapping is broken---not a claim that the same forces or geometry should
+be built in hardware. Engineering transfer requires a separate plant model,
+dimensional calibration, and safety constraints beyond the scope of this
+manuscript.
+This statement belongs to the toy/mechanism layer (C4) and does not redefine
+C1--C2.
+
+\paragraph{Phase and synchronisation.}
+\label{par:thomson-phase-sync}
+Unless otherwise stated, modal phases in the arithmetic drive are drawn once
+per realisation and held fixed (or redrawn under a fresh seed). No closed-loop
+phase alignment, injection locking, or synchronisation controller is
+implemented. Consequently the present diagnostics emphasise amplitude weights,
+admission gates, and energy budgets; they do not characterise phase coherence,
+Kuramoto-type order parameters, or the cost of active phase steering.
+Extensions that optimise $\{\phi_p\}$ jointly with $\{w_p\}$ remain open and
+should not be inferred from the amplitude-only results.
+This restriction belongs to the toy/mechanism layer (C4) and does not redefine
+C1--C2.
+
+\paragraph{Open-loop drive and reservoir threshold.}
+\label{par:thomson-open-loop}
+Forcing amplitudes and gap weights are prescribed offline; there is no state
+feedback from particle positions or velocities into the arithmetic controller.
+Emission is triggered by a scalar reservoir threshold (hard or soft gate), not
+by a receding-horizon or linear-quadratic regulator. The architecture is
+therefore open-loop in the mechanical state, with a one-dimensional hysteretic
+valve on stored radiation energy. Comparisons to LQR, MPC, or other closed-loop
+stabilisers are out of scope: the experiments isolate spectral admission and
+discharge policy, not optimal state-feedback control.
+This restriction belongs to the toy/mechanism layer (C4) and does not redefine
+C1--C2.
+

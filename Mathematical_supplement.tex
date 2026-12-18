@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Paper A: mathematical supplement},pdfauthor={Levi Monteiro de Carvalho}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.17}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\sectionhead}[2]{\section{#1}\label{#2}}
+\title{Finite-prefix proofs and permutation controls\\[3pt]
+\large Mathematical supplement to Paper A}
+\author{Levi Monteiro de Carvalho}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\sectionhead{A finite sum with fixed addresses}{sec:index}
+Let $p_1,\ldots,p_n$ be the first $n$ primes in increasing order. Set
+$g_1=1$, $g_i=p_i-p_{i-1}$ for $i>1$, and $x_i=g_i/\ln p_i$.
+For $C=1/20$ define the raw weight, clipped weight and readout amplitude by
+\begin{equation}
+ u_i(k)=1+kx_i,\qquad w_i(k)=\max(C,u_i(k)),\qquad
+ a_i=c_iw_i,\quad c_i=\frac{1}{\sqrt{p_i}+1}.                 \label{eq:weights}
+\end{equation}
+All logarithms are natural. For each unordered pair $i\le j$ (including
+squares) choose the index $h$ whose $\ln p_h$ is closest to
+$\ln(p_i p_j)$; use the smaller index for a tie in both arms.
+Write $d_{ij}=|\ln(p_i p_j)-\ln p_h|$. Retain the pair if
+$d_{ij}\le\delta$, with $\delta=1/10$. Its geometric factor is
+$b_{ij}=\exp[-(d_{ij}/\delta)^2]\,c_i c_j c_h$. Each retained pair
+contributes once. The quantity computed in these comparisons is
+the dimensionless index
+\begin{equation}
+ U=\sum_{\mathrm{retained}\ i\le j} b_{ij}w_iw_jw_h,\qquad
+ E=\sum_i c_i^2 w_i^2,\qquad R_\delta=U/E^{3/2}.              \label{eq:index}
+\end{equation}
+Here $E$ is the quadratic normaliser of this index. Paper A's common
+amplitude budget is $S_1=\sum_i |w_i|/\sqrt{p_i}$. A positive common
+rescaling multiplies $U$ by its cube and $E$ by its square, leaving
+$R_\delta$ unchanged. The distinction between $c_i$ and the $S_1$ factor
+affects the readout: replacing $c_i$ by $1/\sqrt{p_i}$ at $n=100$
+gives $0.21977$ and $0.33752$ (natural, uniform) on the same 181 pairs.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & All pairs & Retained (squares) & $R_\delta(-1/2)$ & $R_\delta(0)$
+& Gap/uniform\\\midrule
+100 & 5,050 & 181 (7) & 0.224610921 & 0.390822821 & 0.574712911\\
+1,000 & 500,500 & 2,320 (22) & 0.289109921 & 0.517128164 & 0.559068217\\
+\bottomrule
+\end{tabular}
+\end{center}
+The geometry is fixed within each prefix. Lowering $k$ changes the
+weights assigned to the retained pairs. Section~\ref{sec:mono}
+proves the direction of the change over a continuous interval. At one
+endpoint, Section~\ref{sec:jensen} compares the natural assignment with
+the mean over every reassignment of its finished weights.
+
+\clearpage
+\sectionhead{Strict monotonicity on two prime prefixes}{sec:mono}
+\textbf{Proposition.} For $n=100$ and $n=1{,}000$, with
+\eqref{eq:weights}--\eqref{eq:index}, $R_\delta(k)$ increases strictly
+on $[-1/2,0]$. In particular $R_\delta(k)<R_\delta(0)$ for every
+$-1/2\le k<0$ on these prefixes. The result is a finite,
+computer-assisted inequality for two nested sets.
+
+\textbf{Target selection.} Integer arithmetic suffices to find the nearest
+mode. If $p_s<z=p_i p_j<p_{s+1}$, compare $z^2$ with $p_s p_{s+1}$.
+Above the largest prime the nearest mode is $p_n$; at $z\ge 2p_n$
+the distance is at least $\ln 2>\delta$. Outward-rounded interval
+arithmetic separates each remaining distance from the cutoff. The two
+prefixes have no ties or equality at that cutoff.
+
+\textbf{Derivative and dyadic proof.}
+Between floor crossings, $w_i$ has slope $s_i=0$ or $x_i$.
+Thus $R_\delta'=D/(2E^{5/2})$, where $D=2U'E-3UE'$.
+The nonnegative $w_i$ and their one-sided slopes are nondecreasing.
+The same holds for $U,E,U',E'$ on differentiable points by the product
+rule and $b_{ij}>0$. On an interval $[\ell,r]$ a sufficient bound is
+\[
+ D(k)\ \ge\ 2\,\underline{U'}(\ell)\,E(\ell)
+                   -3\,U(r)\,\overline{E'}(r).
+\]
+Use the smaller one-sided slope for a lower bound and the larger for
+an upper bound if the endpoint may be on a floor knot. Bisect whenever
+this lower bound fails to be strictly positive. The 160-bit Arb certificate
+covers the full interval in 29 and 23 leaves at maximum depths 6 and 5.
+
+\textbf{Independent polynomial proof.}
+Sort all floor knots $(C-1)/x_i$ inside the interval and certify their
+order. On each resulting cell $[a,b]$, $U$ has degree at most three
+and $E$ at most two. The degree-four terms of $2U'E-3UE'$ cancel.
+Set $h=b-a$; the cubic Bernstein coefficients of $D(a+th)$ are
+\[
+ D(a),\qquad D(a)+hD'(a)/3,\qquad
+ D(b)-hD'(b)/3,\qquad D(b),
+ \qquad D'=2U''E-U'E'-3UE'' .
+\]
+The endpoint derivatives use the affine branches from inside that cell.
+The four Bernstein basis functions are nonnegative and sum to one on
+$0\le t\le1$. The table gives lower bounds verified for every
+coefficient. Continuity joins the strictly increasing pieces across the knots.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Floor cells & Positive coefficients & $D$ exceeds & $R'_\delta$ exceeds\\
+\midrule
+100 & 11 & 44 & 0.047029370 & 0.015634\\
+1,000 & 114 & 456 & 0.141072760 & 0.025098\\\bottomrule
+\end{tabular}
+\end{center}
+For the derivative column use $E(k)\le E(0)$. These derivative bounds
+apply inside the cells and to their one-sided limits. No differentiability
+assumption at a floor knot is needed.
+
+\clearpage
+\sectionhead{The mean over every labelled permutation}{sec:jensen}
+Now fix $k=-1/2$ and uniformly permute the $n$ labelled positions of the
+finished weight vector. Equal numerical weights keep their multiplicities.
+Write $v_i=w_{\pi(i)}$ and $U_\pi,E_\pi,R_\pi$ for \eqref{eq:index}
+evaluated at $v$. The geometric factor and the selected target $h$ stay
+fixed. Since $U_\pi,E_\pi>0$ for every assignment in these prefixes,
+$\dd Q(\pi)=U_\pi\,\dd P(\pi)/\EE_P U_\pi$ defines a probability measure.
+Convexity of $t^{-3/2}$ on $t>0$ gives
+\begin{equation}
+ \EE_P R_\pi
+ =\EE_P U_\pi\,\EE_Q[E_\pi^{-3/2}]
+ \ \ge\ \EE_P U_\pi\,(\EE_Q E_\pi)^{-3/2}
+ =\frac{(\EE_P U_\pi)^{5/2}}{(\EE_P[U_\pi E_\pi])^{3/2}} . \label{eq:jensen}
+\end{equation}
+In particular, replacing the energy by its ordinary mean would compute
+a different quantity.
+
+\textbf{Computing the two moments.}
+For positive integer exponents $\alpha_1,\ldots,\alpha_q$, let
+$m_{\alpha_1\cdots\alpha_q}$ be the mean product
+$\prod_{s=1}^q w_{t_s}^{\alpha_s}$ over ordered distinct positions, with
+denominator $n(n-1)\cdots(n-q+1)$. Set $d_i=c_i^2$ and $A=\sum_i d_i$.
+Since $p_i,p_j\ge2$ and $\delta<\ln 2$, a retained neighbour differs from
+each input. For $i<j$ and $B=d_i+d_j+d_h$, the contributions to
+$\EE U_\pi$ and $\EE[U_\pi E_\pi]$ are respectively
+\[
+ b_{ij}m_{111},\qquad
+ b_{ij}\big[B\,m_{311}+(A-B)\,m_{2111}\big].
+\]
+For $i=j$, they become
+\[
+ b_{ii}m_{21},\qquad
+ b_{ii}\big[d_i m_{41}+d_h m_{32}+(A-d_i-d_h)m_{221}\big].
+\]
+These equations distinguish the possible coincidences of the energy
+index with the input or target indices. For example, in a square, an
+energy term at the repeated input produces $w_i^4 w_h$. A recursion
+in the power sums computes the distinct-position moments: multiply the
+sum for the first $q-1$ exponents by $\sum_t w_t^{\alpha_q}$, then
+subtract each sum in which the last index equals a previous one.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Natural $R_\delta$ & RHS of \eqref{eq:jensen} &
+Certified excess$^{a}$ & Sample excess$^{b}$\\\midrule
+100   & 0.224610921 & 0.260690888 & 0.03607996 & 0.05007306\\
+1,000 & 0.289109921 & 0.351113936 & 0.06200401 & 0.07228555\\\bottomrule
+\end{tabular}
+\end{center}
+{\small $^{a}$Conservative lower bound on $\EE_\pi R_\pi-R_\delta(-1/2)$,
+over all $n!$ assignments. $^{b}$Mean minus natural in 1,000 sampled assignments.}
+The two-moment calculation was enclosed at 192 bits and checked by
+enumerating all $720$ assignments of a six-position rational example.
+In the historical 1,000 draws, 63 and 30 assignments respectively
+scored at or below the natural assignment. The population-mean bound
+in \eqref{eq:jensen} accommodates these individual outcomes.
+
+\clearpage
+\sectionhead{Controls for order, pairing and alphabet}{sec:controls}
+\textbf{Reassigning a weight or a gap.}
+A permutation of the finished weights retains their multiset. In a
+raw-gap shuffle the receiving index divides the assigned gap by its
+\emph{own} $\ln p_i$ before clipping. This can change the multiset and
+floor occupancy. The means below concern their respective 1,000 draws
+at $k=-1/2$ and $\delta=0.1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Natural & Uniform & Permuted weights & Reassigned raw gaps\\\midrule
+100   & 0.22461 & 0.39082 & 0.27468 & 0.11806\\
+1,000 & 0.28911 & 0.51713 & 0.36140 & 0.14194\\\bottomrule
+\end{tabular}
+\end{center}
+The SDs over the 1,000 permuted scores (divisor 1,000) were $0.03173$ and $0.03257$.
+They describe variation among assignments of fixed weights. The
+two deterministic results in Sections~\ref{sec:mono} and \ref{sec:jensen}
+require no stochastic error bar.
+
+\textbf{Which part of the permutation difference reflects pairing?}
+Group retained pairs by their smaller input $i$ and the indicator
+$i=j$. For each group $G$, let $B_G=\sum_G b_{ij}$ and average with
+probabilities $b_{ij}/B_G$. For an assignment $v$, define
+\[
+ H(v)= E(v)^{-3/2}\sum_G B_G\langle v_i v_j\rangle_G
+                                  \langle v_h\rangle_G,\qquad
+ K(v)=R_\delta(v)-H(v).
+\]
+Thus $K$ measures the within-group covariance of the input product and
+the target weight, with the original energy denominator. The sample
+mean of $K(w_\pi)-K(w)$ was $0.014452$ and $0.009876$ for the two
+prefixes: $28.86\%$ and $13.66\%$ of the corresponding sample excesses
+in Section~\ref{sec:jensen}.
+
+\textbf{Sieve-constrained alphabets.}
+At $n=100$ each of 100 controls retains the first 21 primes. Its remaining
+79 elements are sampled without replacement from the first 96 integers
+starting at 79 coprime to $2\cdot3\cdot5\cdot7\cdot11$. The sets share
+83--90 elements with the prime set. Each uses its own gaps and the same
+stream of 1,000 index permutations. Exact product-to-mode hits are
+excluded, with no replacement neighbour (10--16 hits per control and zero
+for the primes). All controls had positive pairing contributions,
+with median $0.011863$ and 5th--95th percentiles $0.006612$--$0.017039$.
+Of the 100 controls, 81 scored below the prime value $0.014452$, 19 above
+and none tied. The upper-tail count with the one-count correction is
+$(19+1)/(100+1)$. The prespecified criterion for extending the panel to
+$n=1{,}000$ allowed at most four controls at or above the prime score.
+The panel therefore ended at 100 modes.
+
+\textbf{Different alphabet control.}
+In S3-01 the gap-to-uniform ratio is evaluated \emph{within} each alphabet.
+All 200 log-density draws at each of $n=100,500$ had ratios below one.
+The prime ratios were $0.575,0.566$; the means over controls were
+$0.533,0.532$. This ranking concerns the whole index and uses a different
+ensemble from the conditional pairing comparison above.
+
+Two exact arithmetic counts distinguish the comparisons. For a finite
+alphabet $X$, let $r(m)$ count unordered input pairs, including squares,
+with product $m$. The number of pairs hitting an alphabet member is
+$\sum_{m\in X}r(m)$; the number of collisions between two distinct
+pairs is $\sum_m\binom{r(m)}2$. For $X=\{4,6,8,12\}$ these counts
+are $0$ and $1$, since $4\cdot12=6\cdot8$. For $\{2,4\}$ they are
+$1$ and $0$. The sieve exclusion uses the member-hit count.
+
+\clearpage
+\sectionhead{Reproduction and supporting records}{sec:records}
+The numerical certificates use finite arithmetic and explicit bounds. The
+canonical statement takes $\delta=1/10$ and exactly $E$ in
+\eqref{eq:index}. The independent Bernstein check encloses a common
+width $\delta\in[1/10,1/10+2\epsilon]$ and an optional constant
+energy offset $\eta\in[0,\epsilon]$, $\epsilon=2^{-52}$, with
+denominator $(E+\eta)^{3/2}$ on the \emph{unrescaled} weights.
+These enclosures cover the indicated numerical guards. Homogeneity in
+Section~\ref{sec:index} is stated for $\eta=0$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}Y@{}}\toprule
+Directory in the package & What the reader can verify\\\midrule
+\code{repro/monotonicity/} &
+Run \code{check_monotonicity.py} and \code{check_bernstein.py} with
+Python and \code{python-flint 0.9.0}. The former prints the covered dyadic
+leaves. The latter generates the primes again and certifies the
+Bernstein coefficients. Compare with \code{CERTIFICATE.json} and
+\code{BERNSTEIN.json}.\\
+\code{repro/order_sieve/} &
+The directory's \code{verify.py} re-evaluates the interval Jensen bound,
+checks the six-position enumeration, and recomputes the 101,000 pairing
+contributions in the recorded prime/sieve panel.\\
+\code{repro/paper_a/} &
+Its \code{verify.py} reconstructs the anchor, both permutation schemes,
+the alphabet controls and the floor checks. Its README lists the
+seeds, stream order and original files.\\
+\code{repro/sensitivity/} &
+Scale and tolerance checks. In the ten-probe sweep at $n=10^5$
+the raw uniform/natural probe-energy ratio was $3.090094$ with
+unfloored signed weights and $3.080845$ with floor $0.05$. The
+canonical prefix comparisons use their stated 30 or 50 probes.\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Archived analyses.}
+The \href{archive/PaperA_supp.pdf}{archived supplement} retains the
+line-by-line log-address catalogue (\S12); analytic context and the
+distinctions between prime cutoffs (\S\S13--14); the full alphabet and
+intermodulation comparisons (\S\S15--16); and the probe-energy and
+equal-budget benchmarks (\S\S17--18). The permutation and sieve study,
+including the moment formulas, is in its \S19.
+The \href{archive/PaperA_core.pdf}{archived main text} retains the
+raw and budget-matched readouts, floor fractions, alternative weight laws
+and controls for the choice of $k$. In particular, matching the raw mean
+weight to $1/2$ gives $k^*=-1/(2\bar{x})$: $-0.4654$ at $n=100$ and
+$-0.4920$ at $n=1{,}000$. Choosing $k=-1/2$ for the comparisons also
+left a floor margin (10/100 in the canonical anchor, against the
+20\% ceiling). The lower score near $k=-0.63$ at $n=100$ on the archived
+valid grid illustrates the trade-off between the index and clipping.
+
+The \href{Paper_A.pdf}{main paper} presents the finite-prefix comparison.
+The \href{Dynamical_companion.pdf}{dynamical companion} reports observations
+from driven systems with their own amplitudes, budgets and observables.
+This supplement's inequalities concern the index in \eqref{eq:index}.
+\end{document}

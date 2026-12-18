@@ -1,0 +1,78 @@
+{
+  "desfecho": "6.5",
+  "texto": "DESVANTAGEM medida vs k0 fixo nalguma metrica. Pesa mais que o empate.",
+  "res": {
+    "FIX": {
+      "t_peak": {
+        "z": 2.8709950899642812e+16,
+        "n_eff": 20,
+        "pct": NaN,
+        "passa": false,
+        "pior": true,
+        "bloq": false
+      },
+      "t_relax": {
+        "z": NaN,
+        "n_eff": 0,
+        "pct": NaN,
+        "passa": false,
+        "pior": false,
+        "bloq": true
+      },
+      "dF": {
+        "z": 197.49108866822039,
+        "n_eff": 20,
+        "pct": 3231.8067346515872,
+        "passa": true,
+        "pior": false,
+        "bloq": false
+      },
+      "CV": {
+        "d": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n_eff": 20,
+        "passa": false,
+        "pior": false,
+        "bloq": false
+      }
+    },
+    "KMATCH": {
+      "t_peak": {
+        "z": 2.8709950899642812e+16,
+        "n_eff": 20,
+        "pct": NaN,
+        "passa": false,
+        "pior": true,
+        "bloq": false
+      },
+      "t_relax": {
+        "z": NaN,
+        "n_eff": 0,
+        "pct": NaN,
+        "passa": false,
+        "pior": false,
+        "bloq": true
+      },
+      "dF": {
+        "z": 193.857914361117,
+        "n_eff": 20,
+        "pct": 2071.6637443613727,
+        "passa": true,
+        "pior": false,
+        "bloq": false
+      },
+      "CV": {
+        "d": NaN,
+        "lo": NaN,
+        "hi": NaN,
+        "n_eff": 20,
+        "passa": false,
+        "pior": false,
+        "bloq": false
+      }
+    }
+  },
+  "K": 3.0,
+  "k_match": -0.8939
+}

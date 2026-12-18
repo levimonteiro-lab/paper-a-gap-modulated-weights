@@ -1,0 +1,26 @@
+timestamp_utc=2026-07-27T04:28:05Z
+script=test_04_sine_kernel_Rdelta.py
+structure=arithmetic
+channel=B
+seed=137
+k=-0.5
+psi=na
+item=0.6
+N=1000
+n_zeros=20
+zeros_source=../../../evidence/figures/zeta_zeros_500.txt
+R_formula=sum amp_n exp(-i Delta log n)
+amp_integers=1/n
+shape_corr=0.9748963266717233
+hwhm=0.4000000000000057
+interpretation=high shape_corr supports sinc-type diagonal interference
+quantity	value
+R_int_abs2_max	56.032274004148334
+R_int_HWHM	0.4000000000000057
+shape_corr_sinc_model	0.9748963266717233
+R_primes_abs2_max	6.038870182908146
+R_gap_abs2_max	1.0957991247866927
+dd_mean_diag	1.632511866337565
+dd_mean_off	-1.3172910809510532
+dd_abs_off_over_diag	0.8069105702161361
+dd_frac_full_lt_diag	1.0

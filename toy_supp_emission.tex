@@ -1,0 +1,342 @@
+
+\section{Semiclassical Emission Spectrometry and Cavity-Mediated
+Arithmetic Duality}
+\label{sec:semiclassical-emission}
+
+
+\begin{remark}[Status of this section]
+This section is \textbf{context}, not load-bearing evidence. The emission toy
+is a probe of control patterns; it does not establish C1--C4, and no frozen
+claim of this manuscript depends on it. The falsification controls of
+\S\ref{sec:emission-controls} are reported in full, including the one that
+limits the reading (\(w_p=1\) retains most of the alignment), and the scope
+statement of \S\ref{sec:emission-limits} is binding rather than decorative.
+\end{remark}
+
+This section documents a self-contained semiclassical toy in which a
+classical \(N\)-body radiation channel driven by gap-weighted primes is
+coupled to an emission spectrum indexed by Riemann zeros. The construction
+is deliberately dual:
+
+\begin{itemize}
+  \item \textbf{Classical motor:} primes, gap weights \(w_p(k)\), and a
+  Thomson-style power proxy \(P\propto|\mathbf{a}|^2\) feed an energy
+  reservoir.
+  \item \textbf{Quantum cavity (toy):} allowed emission levels are the
+  nontrivial zeros \(\{\gamma_m\}\), with structural weights given by a
+  \emph{static} Dirichlet filter \(R_{\mathrm{pr}}(\gamma_m)\).
+\end{itemize}
+
+Under the high-pressure gate the count distribution is sampled with
+\(R_{\mathrm{pr}}(\gamma)\) in the probability law. Reassigning the gaps
+reduced the mean association between counts and each arm's own filter in the five recorded seeds.
+The count is a simulated emission event in prescribed model units.
+
+\paragraph{Terminology.}
+\label{par:resonator-not-montgomery}
+The quantity
+\[
+  R_{\mathrm{pr}}(\gamma_m)
+  \;=\;
+  \bigl\lvert T_w\bigl(\tfrac12+i\gamma_m\bigr)\bigr\rvert^2
+\]
+is the \emph{probe response} of a gap-weighted packet already
+fixed by \(w_p(k)\).
+It is not a resonance-correlation resonator
+\(R_L(s)=\sum_{n\le L}r(n)\,n^{-s}\)
+in the sense of Montgomery--Odlyzko or Inoue \cite{Inoue2026},
+where the coefficients \(r(n)\) are chosen to extremise a
+functional of zero spacings.
+No result of that method is transferred to \(k\), to \(S1\),
+or to \(R_\delta\).
+The word ``resonator'' is avoided below except as a historical
+label for the emission toy in Section~\ref{sec:emission-probe},
+where it means \(R_{\mathrm{pr}}\) only.
+
+\subsection{Classical motor and gap-weighted arithmetic forcing}
+\label{sec:emission-motor}
+
+In the archived 24-particle executor, the contribution of particle \(j\)
+to particle \(i\)'s acceleration is
+\[
+  0.2\,\frac{\mathbf r_j-\mathbf r_i}
+  {(\|\mathbf r_j-\mathbf r_i\|^2+10^{-3})^{3/2}}\qquad (j\ne i).
+\]
+The sign gives attraction. The other terms are the transverse
+acceleration \(1.2(v_{iy},-v_{ix})\), drag \(-0.12\mathbf v_i\), and the drive below.
+The drive amplitudes are
+modulated by prime-gap weights
+\begin{equation}
+  w_p(k)
+  =
+  \max\Biggl(
+    1 + k\,\frac{g_p}{\ln p},\;
+    0.05
+  \Biggr),
+  \label{eq:gap-weights-emission}
+\end{equation}
+with the paper convention
+\[
+  g_2 = 1,
+  \qquad
+  g_{p_n} = p_n - p_{n-1}\quad (n\ge 2).
+\]
+For the first eight primes, the planar drive is
+\[
+  \mathbf f_i(t)=0.08\sum_p\frac{w_p}{\sqrt p}
+       \bigl(\sin\phi_p(t)\cos y_i,\ \cos\phi_p(t)\sin x_i\bigr),
+  \qquad \phi_p(t)=t\,p\ln(p+10^{-9})+\theta_p .
+\]
+Thus the motor and the static filter in Eq.~\eqref{eq:R-gamma} use
+different frequencies. The executor clips the native weights to
+\([0.05,3]\); the upper clip is inactive at the stated negative \(k\).
+The \href{evidence/history/receivers/scripts/thomson_trace_formula_photons.py}{five-seed executor,
+functions \texttt{forces}, \texttt{R\_pr} and \texttt{run}},
+defines both conventions. These equations describe the archived program
+associated with the reported summaries.
+
+Two reference values of \(k\) are kept distinct throughout this work.
+\begin{itemize}
+  \item The \emph{design anchor} \(k\approx -0.5\) is the mild-suppression
+  point used in equalised spectral budgets (\(S1\)) and linear diagnostics.
+  \item The five-seed emission executor fixes \(k=-0.15\) for the
+  gap-weighted profile. Its static Dirichlet packet is
+  \begin{equation}
+    \Psi_k(t)=\sum_p\frac{w_p(k)}{\sqrt{p}}e^{-it\ln p}.
+  \end{equation}
+\end{itemize}
+The emission comparison evaluates the prescribed profiles at this
+setting. The archived emission records contain no scan of the action
+density \(S_A(k)=\langle|\Psi_k|^{-2}\rangle\) that locates a minimum.
+
+Particle accelerations source a Thomson-style radiation proxy
+\begin{equation}
+  P(t)
+  =
+  \sum_{i=1}^{N}
+  \bigl|\mathbf{a}_i(t)\bigr|^2,
+\end{equation}
+which is accumulated into a scalar energy reservoir with coupling \(\eta\),
+\[
+  \frac{\mathrm{d}}{\mathrm{d}t}\,\mathcal{R}
+  =
+  \eta\,P(t).
+\]
+This reservoir is the sole energetic input to the emission layer. No
+retarded field solver and no Maxwell stress tensor are employed; \(P\) is
+an operational proxy for radiated power in the sense of the classical
+accelerating-charge picture.
+
+\subsection{Probe-response channel and static spectral response}
+\label{sec:emission-resonator}%
+\label{sec:emission-probe}%
+
+Emission modes are identified with the first nontrivial zeros of the
+Riemann zeta function, \(\{\gamma_m\}_{m=1}^{M}\). The associated toy
+level energies (model units) are
+\begin{equation}
+  E_m
+  =
+  h\,\frac{\gamma_m}{2\pi}.
+  \label{eq:Em-zeros}
+\end{equation}
+The structural coupling between the gap-deformed prime motor and these
+modes is encoded in the \emph{static} filter
+\begin{equation}
+  R_{\mathrm{pr}}(\gamma_m)
+  =
+  \left|
+    \sum_p
+    \frac{w_p(k)}{\sqrt{p}}\,
+    e^{-i\gamma_m\ln p}
+  \right|^2,
+  \label{eq:R-gamma}
+\end{equation}
+which does not depend on the particle trajectories. Equation
+\eqref{eq:R-gamma} is the same Dirichlet spectral density used on the
+critical line in the linear diagnostics of this paper; here it is
+used to weight a stochastic draw at specified level energies.
+The symbol is \(R_{\mathrm{pr}}\), not \(R\), and the reason is recorded in
+Paragraph~\ref{par:resonator-not-montgomery}: \eqref{eq:R-gamma} is not tuned
+and carries no resonance-method guarantee.
+
+This separation implements the intended duality at the level of the toy:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+\textbf{Layer} & \textbf{Role} \\
+\hline
+\(p\ln(p+10^{-9}),\, w_p(k)\) & classical drive / Thomson reservoir \\
+Zeros \(\gamma_m\) & emission levels \(E_m\) \\
+\(R_{\mathrm{pr}}(\gamma_m)\) & static structural weights for emission \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{High-pressure cavity gate and resolution of low-mode trapping}
+\label{sec:emission-gate}
+
+A greedy emission rule---discharge as soon as \(\mathcal{R}\) exceeds the
+lowest accessible level---produces severe population trapping at
+\(\gamma_1\): essentially all quanta exit in the cheapest mode, where
+the natural filter \(R_{\mathrm{pr}}\) also attains its global maximum on the truncated catalogue. The
+resulting correlation between counts and \(R\) is then spuriously high and
+does not constitute evidence of multi-mode structural tracking.
+
+To open a band in which \(R\) can be tested, we impose a high-pressure
+(high-\(Q\)) gate:
+\begin{enumerate}
+  \item Emission is forbidden until \(\mathcal{R}\ge E[\gamma_4]\).
+  \item Once the gate opens, each of at most three draws per integration
+  step uses the current affordable set \(E_3\le E_m\le\mathcal R\).
+  The loop stops if this set is empty or its total weight vanishes.
+  \item Within the open set, the selection probability is
+  \begin{equation}
+    P(\gamma_m)
+    \propto
+    R_{\mathrm{pr}}(\gamma_m)\,
+    \exp\Biggl(
+      -\frac{\bigl(E_m-\mu\bigr)^2}{2\sigma^2}
+    \Biggr),
+    \label{eq:emission-prob}
+  \end{equation}
+  where \(\mu=\mathcal{R}\) is the reservoir energy immediately before
+  that draw. Subtract the selected \(E_m\) and increment its count.
+  After each high-gate emission, for \(s=\sum_i|\mathbf v_i|^2>10^{-8}\),
+  multiply all velocities by \(1-\min(0.005,E_m/(s+10^{-8}))\).
+  The low-threshold control admits all affordable levels starting at
+  \(E_1\), with weights \(R_{\mathrm{pr}}\) and without the high-gate velocity update.
+\end{enumerate}
+Under this protocol, multi-seed integrations yield
+\[
+  \mathrm{counts}[\gamma_1]
+  =
+  \mathrm{counts}[\gamma_2]
+  =
+  0,
+\]
+a stable concentration about the secondary maximum of \(R\) near
+\(\gamma_4\), and a band correlation
+\begin{equation}
+  \mathrm{corr}\bigl(R,\,\mathrm{counts}\mid \gamma\ge\gamma_3\bigr)
+  =
+  0.60\pm 0.09
+  \qquad (N_{\mathrm{seed}}=5).
+  \label{eq:corr-baseline}
+\end{equation}
+
+\subsection{Robustness checks and falsification controls}
+\label{sec:emission-controls}
+
+To test whether \eqref{eq:corr-baseline} is carried by arithmetic gap
+structure rather than by gating artefacts, three controls are executed
+under the same high-pressure gate and the same ensemble of seeds.
+
+Each arm reports its mean and population standard deviation over the same
+five seeds (\texttt{numpy.std}, divisor 5). A paired difference has variance
+\(\mathrm{Var}(X-Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)-2\mathrm{Cov}(X,Y)\).
+The archived marginal summaries omit the covariance of the two arms.
+
+\paragraph{Gap shuffling.}
+Reassigning the raw gaps, rebuilding the weights and matching
+\(\sum_p|w_p|\) changed the mean correlation from \(0.60\pm0.09\)
+to \(0.08\pm0.25\). The difference of the displayed means is \(0.52\).
+The rebuilt profiles can differ in roughness as well as in the assignment
+of gaps to channels.
+
+\paragraph{Uniform baseline (\(w_p=1\)) --- and what it costs the reading.}
+Flat weights yield a residual correlation \(0.49\pm 0.10\). Localised peaks in
+the emission histogram are weakened but not erased.
+
+The difference of gap and flat means is \(0.60-0.49=0.11\). An earlier
+reading quoted 1.8 standard errors for this difference and 4.4 for the
+gap--shuffle difference from marginal dispersions. Recovering either
+paired standard error requires seed-level scores or the between-arm
+covariance. The flat arm retains substantial alignment. Another
+non-arithmetic profile matched in support, norm and smoothness would
+be needed to identify smoothness as its cause.
+
+\paragraph{Gaussian independence (\(\sigma\to\infty\)).}
+Removing the energy window in \eqref{eq:emission-prob} while retaining the
+high-pressure threshold leaves a correlation \(0.57\pm 0.09\). The affordable set still depends on reservoir energy; within that set the static filter \(R_{\mathrm{pr}}(\gamma)\) sets the spectral
+weights inside it.
+
+\paragraph{Greedy low-threshold reference.}
+With emission allowed at \(\mathcal{R}\ge E_1\) and all affordable modes eligible, the system traps at \(\gamma_1\). A high numerical
+correlation with the full vector \(R\) in that regime is an artefact of
+single-mode collapse at the global maximum of \(R\), not evidence of
+multi-mode structural tracking.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Protocol} & \(\langle\mathrm{corr}\rangle\) & Remark \\
+\hline
+Gap, high-pressure gate
+  & \(0.60\pm 0.09\) & baseline \\
+Gap shuffle, same gate
+  & \(0.08\pm 0.25\) & rebuilt gaps \\
+Uniform \(w_p=1\), same gate
+  & \(0.49\pm 0.10\) & residual structure \\
+Gap, \(\sigma\to\infty\), same gate
+  & \(0.57\pm 0.09\) & gate opens, \(R\) weights \\
+Greedy low-threshold
+  & (spurious) & traps at \(\gamma_1\) \\
+\hline
+\end{tabular}
+\caption{Falsification controls for the semiclassical emission toy
+(\(N_{\mathrm{seed}}=5\); \(\pm\) is one population standard deviation across
+seeds, not a standard error). Correlation is computed on the eligible band
+\(\gamma\ge\gamma_3\) except for the greedy reference. The paired
+differences of means are 0.52 and 0.11. Their standard errors cannot be
+reconstructed from the displayed marginal standard deviations.}
+\label{tab:emission-controls}
+\end{table}
+
+\subsection{Limitations and protocol summary}
+\label{sec:emission-limits}
+
+The present construction is a semiclassical toy. The parameters \(\eta\),
+\(h\), and \(\sigma\) are model units; emission events are stochastic draws
+from \(R\), not quantised Maxwell or QED modes; and the Thomson proxy
+\(P\propto|a|^2\) is not a retarded field solver. The result is an
+operational duality---classical arithmetic drive and static zero filter
+jointly shape an emission spectrum under a controlled gate---not a
+derivation of quantum electrodynamics from prime gaps.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lc}
+\hline
+\textbf{Parameter} & \textbf{Value / Rule} \\
+\hline
+Particle count \(N\) & \(24\) \\
+Horizon / step \(T_{\max}/\Delta t\) & \(40.0\,/\,0.025\) \\
+Radiation coupling \(\eta\) & \(3\times 10^{-3}\) \\
+Effective Planck scale \(h\) & \(1.0\) \\
+Fixed gap deformation \(k\) & \(-0.15\) \\
+Floor on \(w_p\) & \(0.05\) \\
+Gap convention & \(g_2=1\), preceding gaps \\
+Probe-response modes \(\{\gamma_m\}\) & first \(8\) nontrivial zeros \\
+Gate rule
+  & high-pressure burst, \(E\ge E[\gamma_4]\), modes \(\ge\gamma_3\) \\
+Energy window \(\sigma\)
+  & \(6.0\) (baseline); \(\infty\) in control \\
+Ensemble \(N_{\mathrm{seed}}\) & \(5\) \\
+\hline
+\end{tabular}
+\caption{Protocol for the semiclassical arithmetic-emission experiments.}
+\label{tab:params-emission}
+\end{table}
+
+\paragraph{Summary.}
+A gap-weighted classical motor feeds a Thomson reservoir; a static
+Dirichlet filter \(R_{\mathrm{pr}}(\gamma)\) evaluated on Riemann zeros supplies
+emission weights. The high-pressure gate excludes the two lowest bins.
+Within its eligible band the mean correlation is \(0.60\pm0.09\) for the
+natural profile, \(0.08\pm0.25\) for reassigned gaps and \(0.49\pm0.10\)
+for flat weights. These five-seed summaries describe a simulated sampling
+law with an explicit static filter. They leave open which properties of
+the profile explain the differences.
+

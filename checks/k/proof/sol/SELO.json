@@ -1,0 +1,28 @@
+{
+  "data_local": "2026-12-05",
+  "arquivos_sha256": {
+    "PROTOCOLO.md": "599d894233eb5f136e5fa0c593a3128f7fbcefb2b925409d904415495c2f9432",
+    "certificar.py": "0cd39df3c8409227ca1253fbec9d0037de37d617966e263b9a1eba9dbd443a79",
+    "metodo_papera.py": "f58282e3daba8f11860973f680702233ec110a3e492c48ee3f9cbe1e747b1a45",
+    "CERTIFICADO_ORIGINAL.json": "1b5e4e5f61155d8d659dbfeccff3a266c8749cd01d91a181795a831b7bfe33ad"
+  },
+  "prefixos": [
+    100,
+    500,
+    1000
+  ],
+  "faixas": [
+    [
+      "-11/20",
+      "-1/2"
+    ],
+    [
+      "-1/2",
+      "0"
+    ]
+  ],
+  "delta": "1/10",
+  "piso": "1/20",
+  "precisao_bits": 160,
+  "max_profundidade": 20
+}

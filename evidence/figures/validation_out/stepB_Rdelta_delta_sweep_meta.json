@@ -1,0 +1,27 @@
+{
+  "step": "B",
+  "purpose": "\u03b4-sweep mode=log absolute; gap vs uni vs shuffle under S1",
+  "N_P": 100,
+  "S1_REF": 4.654459552017185,
+  "K_LIST": [
+    -0.5,
+    -0.25,
+    0.0
+  ],
+  "DELTA_LIST": [
+    0.02,
+    0.05,
+    0.08,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "N_SHUFFLE": 10,
+  "headline_k": -0.5,
+  "any_gap_lt_shuf_at_design": false,
+  "n_gap_lt_uni_valid": 8,
+  "n_gap_lt_shuf_valid": 0,
+  "n_valid_design_rows": 8
+}

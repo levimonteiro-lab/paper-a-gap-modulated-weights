@@ -1,0 +1,27 @@
+{
+  "experiment": "CAMPAIGN-2D-full",
+  "claim_id": "CAMPAIGN-2D",
+  "verdict_cell": "nulo limpo",
+  "verdict_scope": "H1 only (gap colder than shuffle p5)",
+  "P1_H1_pass": false,
+  "P2_H1_pass": false,
+  "write_line": "Under 2D plants with C1+S1, gap pairing did not reduce late energy vs shuffle/random-band; diagnostic only.",
+  "spearman_arm_medians_P1_P2": {
+    "rho": -0.2,
+    "p_approx": 0.8,
+    "arms": ["gap", "uniform", "shuffle-gaps", "random-band"],
+    "P1_order_cold_to_hot": ["random-band", "shuffle-gaps", "gap", "uniform"],
+    "P2_order_cold_to_hot": ["shuffle-gaps", "gap", "uniform", "random-band"],
+    "note": "rank concordance of full arm order is not required for H1; reported only at close"
+  },
+  "gap_vs_uniform": {
+    "P1_rel_mid": 0.071676,
+    "P2_rel_mid": 0.023585,
+    "P2_note": "point attractors (std=0); small gap-uni gap; main contrast is shuffle vs gap/uni"
+  },
+  "blow": {"P1": 0, "P2": 0},
+  "feeds_frozen_text": false,
+  "framing": "falsification of H1; not effect-hunting; Paper A independent",
+  "protocol": "PREREGISTRATION_2D_GAP_FORCING.md",
+  "timestamp": "2026-08-13T18:00:00+00:00"
+}

@@ -1,0 +1,79 @@
+{
+  "desfecho": "6.1",
+  "texto": "S3 nao mata; primos dentro da nuvem: a separacao gap<uni e' densidade em ln n + lei de cauda. 'Primes' -> 'log-density alphabet'.",
+  "por_Np": {
+    "100": {
+      "rho_P": 0.5747129095481169,
+      "rho_S3_mean": 0.5328474577871642,
+      "rho_S3_sd": 0.09637042198285163,
+      "sep": true,
+      "z_P": 0.4344222106696007,
+      "rank": 133,
+      "dentro": true,
+      "Rd_gap_P": 0.22461092,
+      "Rd_uni_P": 0.39082282,
+      "Rd_gap_S3_mean": 0.22292700476500002,
+      "Rd_uni_S3_mean": 0.41191003950000005,
+      "Rd_shuf_S3_mean": 0.141728693535,
+      "shuf_lt_gap_frac": 0.92,
+      "colisoes_mean": 27.915
+    },
+    "500": {
+      "rho_P": 0.5656915022615058,
+      "rho_S3_mean": 0.531858348369615,
+      "rho_S3_sd": 0.06998499373559135,
+      "sep": true,
+      "z_P": 0.48343440623449974,
+      "rank": 131,
+      "dentro": true,
+      "Rd_gap_P": 0.27431277,
+      "Rd_uni_P": 0.48491584,
+      "Rd_gap_S3_mean": 0.256711496575,
+      "Rd_uni_S3_mean": 0.47730686385,
+      "Rd_shuf_S3_mean": 0.15401486855,
+      "shuf_lt_gap_frac": 0.945,
+      "colisoes_mean": 125.195
+    }
+  },
+  "gates": {
+    "V-REPRO": {
+      "medido": {
+        "Rd_gap_P100": 0.2246,
+        "Rd_uni_P100": 0.3908,
+        "Rd_shuf_mean_P100": 0.1168,
+        "floor_P100": 10.0
+      },
+      "passou": true
+    },
+    "V-CARD": {
+      "medido": 0,
+      "passou": true
+    },
+    "V-DENS": {
+      "medido": {
+        "100": 0.0075,
+        "500": 0.0035
+      },
+      "passou": true
+    },
+    "V-FLOOR": {
+      "medido": {
+        "100": 15.0,
+        "500": 14.4
+      },
+      "passou": true
+    },
+    "V-N": {
+      "medido": {
+        "100": 200,
+        "500": 200
+      },
+      "passou": true
+    },
+    "V-RES": {
+      "medido": 0,
+      "passou": true
+    }
+  },
+  "K": 3.0
+}

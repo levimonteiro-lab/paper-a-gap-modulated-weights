@@ -1,0 +1,58 @@
+{
+  "V-CTRL": {
+    "medido": "0.0e+00",
+    "criterio": "<= 1e-12 (psi == classe verbatim do autor)",
+    "passou": true
+  },
+  "V-FASE0": {
+    "medido": "eps=0.1 A_p=1.0 k=-2.2943",
+    "criterio": "eps*, A_p*, k_match definidos",
+    "passou": true
+  },
+  "V-QUIET": {
+    "medido": "nuc espontanea [0, 0, 0]",
+    "criterio": "0/3 sem pulso a eps*",
+    "passou": true
+  },
+  "V-PAIR": {
+    "medido": "seed igual nos 3 bracos",
+    "criterio": "identico por replica",
+    "passou": true
+  },
+  "V-NUC": {
+    "medido": "ADAPT:100% FIX:100% KMATCH:100%",
+    "criterio": ">= 90% em FIX e ADAPT",
+    "passou": true
+  },
+  "V-NAN": {
+    "medido": "ADAPT:100% FIX:0% KMATCH:0%",
+    "criterio": ">= 50% finito em FIX e ADAPT (VETA)",
+    "passou": false,
+    "relax_ok": false
+  },
+  "V-CLOUD": {
+    "medido": "ADAPT:sd(tp)=0.44,sd/m(dF)=2.0e-05 FIX:sd(tp)=0.28,sd/m(dF)=",
+    "criterio": "sd(t_peak)>=dt e sd/m(dF)>=1e-4 nos 3",
+    "passou": false
+  },
+  "V-STAB": {
+    "medido": "0.200",
+    "criterio": "D dt/dx^2 < 0.25",
+    "passou": true
+  },
+  "V-N": {
+    "medido": "[20, 20, 20]",
+    "criterio": "== 20 x3",
+    "passou": true
+  },
+  "V-BOUND": {
+    "medido": "0 corridas com NaN",
+    "criterio": "== 0",
+    "passou": true
+  },
+  "V-RES": {
+    "medido": 0,
+    "criterio": "== 0",
+    "passou": true
+  }
+}

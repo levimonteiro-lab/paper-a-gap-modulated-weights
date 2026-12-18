@@ -1,0 +1,3 @@
+block,mode,canonical,Rd_gap,Rd_uni,Rd_shuf_mean,Rd_shuf_std,gap_lt_uni,gap_lt_shuf,shuf_lt_gap,ordering_note,N_p,S1_REF
+C_triad,log,True,0.2246109210296277,0.39082282113678823,0.12083965290483169,0.03419153667815541,True,False,True,gap<uni; shuf may sit below gap,100,4.654459552017185
+C_triad,linear,False,1.5256206157574548,1.7876353089537855,1.8729291503022447,0.16044722204743886,True,True,False,legacy additive; often gap<uni<shuf,100,4.654459552017185

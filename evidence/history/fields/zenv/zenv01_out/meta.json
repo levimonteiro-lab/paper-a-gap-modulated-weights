@@ -1,0 +1,27 @@
+{
+  "repro": {
+    "harmonic_S": 0.9950157425589088,
+    "harmonic_W": 50.95333333333333,
+    "random_S": 1.0152591276894491,
+    "random_W": 45.333333333333336,
+    "prime_S": 1.0051252614172337,
+    "prime_W": 49.413333333333334
+  },
+  "budget_max_dev": 7.105427357601002e-15,
+  "sha_gamma": "8c56185f573fe02ee696bf99391e7c317ae655b310d26baa65aa55b748d68f2f",
+  "nrep": 20,
+  "Ds": [
+    0.01,
+    0.002
+  ],
+  "xi": 0.5,
+  "recalculos": 0,
+  "smoke": false,
+  "c": 0.16785152313533666,
+  "omega_max_frac_nyq": 0.25,
+  "var_gamma": 0.004658887743378335,
+  "min_env": 0.9123142650763502,
+  "l2_corridas": 640,
+  "l2_segundos": 1170.7,
+  "l2_s_por_corrida": 1.83
+}

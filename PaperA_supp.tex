@@ -1,0 +1,1742 @@
+
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{xr-hyper}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[][nocite]{PaperA_core}[PaperA_core.pdf]
+\externaldocument[][nocite]{Dynamical_companion}[Dynamical_companion.pdf]
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\newtheorem{remark}{Remark}
+
+\title{Gap-Modulated Weights on a Log-Density Alphabet under an Equalised Amplitude Budget:
+Interference-Energy and Triad-Leakage Diagnostics with Uniform, Order, and Alphabet Controls\\[0.4em]\large Supplementary material}
+\author{Levi Monteiro de Carvalho}
+\date{Mathematical supplement, 17 December 2026 \(\cdot\) Revision 2}
+
+\begin{document}
+
+\maketitle
+
+\paragraph{Related application.}
+U.S. provisional patent application 64/104,352 (Levi Monteiro de Carvalho)
+describes applied embodiments of arithmetic spectral control. This supplement
+reports the numerical diagnostics and their controls.
+
+\begin{abstract}
+We present a spectral diagnostic construction based on a
+prime-modulated Dirichlet spectral transform
+\( T(s)=\sum_p w_p\,p^{-s} \).
+The raw affine gap law is \(u_p=1+k\,g_p/\log p\), with
+\(g_{p_1}=g_2=1\) and \(g_{p_n}=p_n-p_{n-1}\) for \(n\ge2\).
+The floored design uses \(w_p=\max\{u_p,0.05\}\), with the operating
+point \(k=-0.5\) on the floor-valid grid.
+At \(N_p=100\) and 30 probes, the uniform-to-natural interference
+energy ratio was \(4.358\) before budget matching and \(0.914\)
+afterwards. With uniform energy in the numerator, the budget-matched ratio
+averaged \(1.679\) over 50 assignments of raw gaps before rebuilding the
+weights. These energies and the log-triad statistic
+measure different features of the weighting scheme.
+Two interval proofs extend strict increase of the triad score to
+\([-0.55,0]\) for 100, 500 and 1,000 primes separately. We compare
+the two permutation rules at three floors or sign conventions
+and test a local adjustment on separate output ranks.
+Geometry--spectrum ideas and random-matrix statistics provide context.
+The numerical energy diagnostics use finite Dirichlet polynomials.
+Pattern-forming systems are discussed as exploratory transfers.
+At each of two sizes, all 200 sampled log-density alphabets showed a
+gap-to-uniform triad-score ratio below one. The ratios for the prime
+prefixes fell within the corresponding distributions. A sieve and the
+size specify each prime alphabet. S3-01 measured scores for these
+alphabets; comparing code lengths would require a specified encoding.
+\end{abstract}
+
+\paragraph{Using the master and its companions.}
+Section~\ref{sec:supp-finite-proof} gives the two finite derivative proofs;
+Section~\ref{sec:supp-perm-mean} gives the mean-permutation bound.
+The \href{Mathematical_supplement.pdf}{standalone mathematical supplement}
+includes the full proofs, certificate tables and instructions for reproducing
+them. The \href{Dynamical_companion.pdf}{dynamical companion} identifies
+the executed map, particle and field protocols and their observables.
+The \href{Historical_companion.pdf}{historical companion} locates the records
+behind changes in the definition and interpretation of the tests.
+
+\subsection{Geometric catalogues: Fibonacci versus \(\varphi^n\)}
+\label{sec:fib-phi-matched}
+We compare Fibonacci and \(\varphi^n\) to see whether catalogues with the same
+asymptotic growth ratio yield similar spectral diagnostics when the number of
+modes, frequency band, and squared-amplitude budget are held fixed.
+The raw additive probe is
+\(\Phi_N[A](x)=\sum_{j=1}^N A_j^{-1/2}\cos(A_j x)\).
+The matched comparison uses a different signal:
+\(\sum_{j=1}^N N^{-1/2}\cos(\omega_jx)\), with each catalogue affinely
+mapped to the same band \([2,89]\), \(N=24\) and squared coefficient
+norm one. Under these conditions the Fibonacci and \(\varphi^n\)
+catalogues agree to three decimal places on the two spacing descriptors.
+After each coordinate of the \((\mathrm{env\_cv},H)\) plane is
+standardised across the five families, the Euclidean distance is
+\(0.024\) from Fibonacci to \(\varphi^n\) and \(1.941\) from Fibonacci
+to primes. A third catalogue matched in growth but constructed differently
+would be needed to test whether the growth ratio alone suffices.
+\href{review/supp/records/run_fib_phi_controls.py}{Raw and matched probes},
+\href{review/supp/records/AVALIACAO_FIBONACCI_PHI_2026-08-10.md}{record of the comparison}.
+This object is \emph{not} the Dirichlet transform \(T(s)\) of~\eqref{eq:T-unified}
+(different frequency axis; lock~Z11; Section~\ref{par:protocol-locks}),
+and no number from this subsection is to be read as a C1--C4 audit.
+
+
+\paragraph{What \(k\) is, physically.}
+The drive is a set of spectral channels indexed by primes, and the gap
+sequence describes the local spacing geometry of that index set.
+The parameter \(k\) sets how strongly the weight of a channel depends on
+its normalised preceding gap \(g_n/\ln p_n\). For \(k<0\) the raw weight
+decreases with this gap. A receiving model specifies how weights become
+drive coefficients and which amplitude budget it holds fixed.
+
+Writing \(\kappa=-k\), the same weight law is
+\[
+  w_n \;=\; \max\Bigl(1-\kappa\,\frac{g_n}{\ln p_n},\; w_{\min}\Bigr),
+\]
+with \(\kappa>0\) on the gap-damping branch:
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+ & effect on weights & reading \\
+\hline
+\(\kappa=0\) \quad(\(k=0\))     & flat, \(w_n\equiv 1\)        & regulation off \\
+\(\kappa>0\) \quad(\(k<0\))     & larger normalised gaps \(\to\) smaller \(w\) & down to the floor \\
+\(\kappa<0\) \quad(\(k>0\))     & larger normalised gaps \(\to\) larger \(w\)  & weights above unity \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+The gap law sets the relative channel weights. At \(k=-0.5\) it attenuates
+channels with larger normalised preceding gaps, down to the prescribed
+floor. For a nonzero weight vector, matching the polynomial budget
+\(S_1\) multiplies all its weights by
+\(S_{1,\mathrm{ref}}/S_1(w)\), preserving the ratios. We retain \(k\)
+in the equations below and use \(\kappa=-k\) for the attenuation branch.
+See the \href{evidence/figures/spectral_audit_skeleton.py}{weight and budget definitions}.
+
+
+
+\paragraph{Robustness under stochastic origin shifts.}
+\label{par:phase-action-robust}
+To test whether the observed arithmetic contrasts depend on a fixed evaluation
+frame, we repeated the zero-probed diagnostics under three origin
+perturbations: (i)~a global phase shift $\phi\mapsto\phi+\delta\phi$,
+(ii)~a small translation of the log-frequency centre
+$\ln p\mapsto\ln p-\mu$ with $\mu\sim\mathcal{N}(0,\sigma_\mu^2)$, and
+(iii)~a height jitter $t\mapsto t+\delta t$ with
+$\delta t\sim\mathcal{N}(0,\sigma_t^2)$ applied to the probe ordinates.
+Weights were held at the design point $k=-0.5$ with floor $0.05$ and strict
+$S1$ equalisation ($S1_{\mathrm{REF}}\approx 4.6545$ at $N_p=100$).
+At fixed mode amplitudes, a common phase shift multiplies the packet by
+\(e^{i\delta\phi}\). Replacing every \(\ln p\) by \(\ln p-\mu\)
+multiplies \(T(1/2+it)\) by \(e^{it\mu}\) at each fixed \(t\).
+Both operations therefore preserve \(\lvert T\rvert\) and
+\(\langle(\lvert T\rvert^2+\varepsilon)^{-1}\rangle\) identically.
+The ordering at the first thirty ordinates under re-centring
+(\(\sigma_\mu=0.05\)) follows directly, even as the spectral centre moves.
+For each height-jitter level, one seed gives one paired comparison:
+all three arms use the same shift for all 30 probes. The same 40 seeds
+were reused across levels. At \(\sigma_t=1.0\), mean \(S_A\) was higher
+than at \(\sigma_t=0.1\) in all three arms. Across the four levels,
+the observed fraction with lower \(S_A\) for natural than for shuffled
+gaps exceeded \(0.80\), with a minimum of \(33/40\) at \(\sigma_t=1.0\)
+(95\% CI, 67.22--92.66\%). For higher mean amplitude the fraction was
+at least \(0.90\), with a minimum of \(36/40\) at \(\sigma_t=0.5\)
+(95\% CI, 76.34--97.21\%). We report two-sided, pointwise
+Clopper--Pearson intervals for the seed-level probabilities.
+\href{review/supp/records/height_grid.csv}{Four jitter levels}.
+By contrast, gap-versus-uniform comparisons on the same zero-probed proxies
+are weak already at small jitter and are not stable.
+The origin-shift run used a separate three-mode score: for each \(i\le j\)
+it sums \emph{every} target within \(3\delta\) with the Gaussian weight,
+rather than selecting one nearest target within \(\delta\).
+Without a shift, the deterministic scores were 1.66127 for natural weights
+and 2.08783 for uniform weights. A common translation changes the
+two-input/one-output mismatch. With the modes and weights fixed, the
+natural score was lower in all 40 distinct Gaussian shifts of the
+log-frequency centre (\(40/40\), 95\% CI, 91.19--100\%).
+\href{review/supp/records/rd_rows.csv}{Origin-shift scores}.
+Height jitter tests the dependence of the measured rankings on the sampled
+ordinates. The resulting amplitudes and phase action depend on the chosen
+null. The \href{review/supp/records/run_stoch_origin_followup.py}{executor}
+specifies both the proxy and the shifted three-mode score.
+\footnote{Shifts used: $\delta\phi\sim\mathrm{Unif}[0,2\pi)$,
+$\mu\sim\mathcal{N}(0,0.05^2)$, $\delta t\sim\mathcal{N}(0,\sigma_t^2)$ with
+$\sigma_t\in\{0.1,0.25,0.5,1.0\}$; $N_{\mathrm{seed}}=40$; probes at the first
+$30$ non-trivial zeros; phase-action proxy
+$S_A=\langle1/(|\Psi|^2+\varepsilon)\rangle$; local triad amplitudes
+$a_n=w_n/(\sqrt{p_n}+1)$, $\delta=0.1$ on log frequencies. The
+canonical nearest-mode comparison has a separate geometry and scores
+$0.22461/0.39082$.}
+
+
+\paragraph{Fluctuation-phase diagnostic (non-identification with $\zeta$).}
+\label{par:fluctuation-phase-neg}
+As a negative control we formed the residual phase
+$\mathrm{Arg}(\Psi_k(t)e^{i\theta(t)})$ with $\theta$ the Riemann--Siegel
+theta function.
+If the arithmetic packet carried the archimedean phase of $\zeta(1/2+it)$
+up to a slowly varying factor, this residual would be more coherent than
+$\mathrm{Arg}\,\Psi_k$ alone.
+For the gap, uniform and shuffled arms, in that order, the raw
+resultant lengths at the first thirty zeros are \(0.948,0.931,0.893\).
+After adding \(\theta(t)\) to the phase they are \(0.033,0.019,0.095\).
+These six values use the archived per-ordinate angles and
+\( |\sum_{j=1}^{30}\exp(i\phi_j)|/30\). On the sampled time grid the
+correlations of the original packet's phase velocity with \(\theta'(t)\)
+are \(-0.089,-0.126,+0.053\), respectively. The rotation itself adds
+\(\theta'(t)\) to the local unwrapped phase derivative wherever the
+packet is nonzero. The finite phase comparison gives no evidence of
+alignment. The energy, triad and phase-action comparisons have their
+own denominators and controls.
+This negative control is consistent with
+Section~\ref{sec:not-a-zero-detector} and does not redefine C1--C2.
+
+These conclusions concern the equalised-amplitude triad
+diagnostic~\eqref{eq:R-delta-S1}
+and the dual $R_E^{\mathrm{raw}}/R_E^{S1}$ audit. They
+complement, and do not replace, the unconstrained critical-line
+diagnostics of Section~\ref{sec:critical-line-diag}.
+
+
+\paragraph{From weights to trajectories.}
+The spectral score uses amplitudes on a prescribed alphabet. To measure
+an escape fraction or kinetic energy, a receiver must specify a drive
+and integrate a trajectory. Section~\ref{sec:dyn-protocols} of the
+dynamical companion gives the transfer protocol, its comparison arms
+and the quantities reported on the weight side.
+\section{Spectral diagnostics and scope of transfer}
+\label{sec:scope-dynamical}
+
+The arithmetic operator \(T(s)\) is defined independently of any particle
+or continuum trajectory.  The same gap weights may nevertheless be
+inserted as multiplicative forcing amplitudes inside nonlinear models.
+This section delimits what such transfers can and cannot support, in
+light of the strict \(S1\) budget and the triad leakage index \(R_\delta\).
+
+\subsection{Two layers of evidence}
+
+\paragraph{Spectral interference (\(R_E^{\mathrm{raw}}\), critical-line diagnostics).}
+The primary arithmetic content of this work remains the truncated
+Dirichlet polynomial \(T(s)\) and the interference energy
+\(E(s)=|T(s)|^2\).  The energy ratio \(R_E^{\mathrm{raw}}\) and the windowed gradient
+diagnostics of Section~\ref{sec:critical-line-diag} quantify how ordered
+gap weights reorganise linear interference near \(\operatorname{Re}(s)=1/2\).
+These metrics do not require a dynamical trajectory.
+
+\paragraph{Nonlinear triad leakage (\(R_\delta\)).}
+A complementary diagnostic is the canonical triad index
+\begin{equation}
+  R_\delta=
+  \frac{\sum_{i\le j:\,|\Delta_{ij}|\le\delta}
+      e^{-(\Delta_{ij}/\delta)^2}\,|a_i a_j a_{h(i,j)}|}
+       {(\sum_i |a_i|^2)^{3/2}} .
+\end{equation}
+Here \(\omega_i=\ln p_i\), \(h(i,j)\) minimises
+\(|\omega_i+\omega_j-\omega_h|\) (smallest index in a tie), and
+\(\Delta_{ij}=\omega_i+\omega_j-\omega_{h(i,j)}\).
+The canonical amplitudes \(a_i=w_{p_i}/(\sqrt{p_i}+1)\) differ from the
+coefficients \(w_{p_i}/\sqrt{p_i}\) of the critical-line polynomial.
+The \href{evidence/figures/spectral_audit_skeleton.py}{historical numerical
+implementation} and Section~\ref{sec:supp-finite-proof} (exact definition)
+specify the original two certified prefixes. Section~\ref{sec:supp-expanded}
+adds a third prefix and extends the interval. Relating the score to physical transfer
+would require a response measurement in a specified nonlinear system.
+
+The two metrics are complementary, not interchangeable:
+\(R_E^{\mathrm{raw}}\) organises the linear interference landscape of \(T(s)\);
+\(R_\delta\) audits residual triad leakage after the same weights are
+interpreted as modal amplitudes. Section~\ref{sec:S1-budget} fixes the
+common \(S_1\) for the energy comparison. The triad score is invariant
+under every positive common rescaling within a weight profile.
+
+\paragraph{Early transfer tests.}
+The initial particle and map calculations used raw or partially matched
+amplitudes. The dynamical companion records their controls in
+Section~\ref{sec:early-dyn}. Their observables describe those
+trajectories under the specified forcing.
+\subsection{Comparison at matched \(S_1\)}
+
+When the same weight families are compared under the strict constraint
+\[
+  S_1(w)=\sum_n |w_n|\,p_n^{-1/2} \;=\; S_1(w^{\mathrm{ref}}),
+\]
+with \(w^{\mathrm{ref}}\) the gap design at \(k=-0.5\), each nonzero
+profile keeps its original triad score. The cubic numerator and the
+\(3/2\) power of the quadratic denominator rescale by the same factor.
+
+\begin{enumerate}
+  \item \textbf{Gap versus uniform.}
+        At the design anchor \(k\approx-0.5\), density gap weights yield a
+        lower triad leakage \(R_\delta^{S1}\) than the uniform baseline under
+        identical \(S1\) budget (Section~\ref{sec:nonlin-S1-audit};
+        \(\approx 0.225\) vs.\ \(\approx 0.391\) at \(N_p=100\)).
+The empirical comparison was repeated at the tolerances and sizes shown
+in the main text. Section~\ref{sec:supp-finite-proof} gives a continuous
+result in \(k\) at \(\delta=0.1\) for the two specified prefixes.
+  \item \textbf{Gap versus shuffle.}
+        Gap-multiset shuffles preserve the marginal gap histogram while
+        destroying the ordered pairing \((p_n,g_n)\).  Under the paper's
+        density weights and log-frequency \(R_\delta\), the shuffle ensemble
+        does \emph{not} provide a worse-\(R_\delta\) null (shuffle mean can
+        lie below ordered gap).  A gap$<$shuffle inequality appears under
+        additive (linear) matching or under mean-normalised weights and must
+        be stated with that protocol
+        (Tables~\ref{tab:Rdelta-AB-definition}--\ref{tab:Rdelta-AB-weights}).
+        The robust structural comparison under the canonical metric is gap
+        versus uniform.
+  \item \textbf{Floor occupancy.} In the 100-prime benchmark
+        \(89\%\) of native weights reach the floor at \(k=-2.5\);
+        \(10/100\) reach it at \(k=-0.5\). The first profile exceeds the
+specified design ceiling of \(20\%\). Occupancy is counted on the
+        native weights before any common rescaling. Clipping can still
+        affect admissible profiles (Section~\ref{sec:floor-audit}).
+  \item \textbf{Geometric structure of the filter.}
+        Under \(S1\), the density gap architecture preserves a structured
+        amplitude profile tied to ordered gaps, whereas uniform erases gap
+        dependence entirely.  The \(R_\delta\) gap$<$uniform ordering is
+        read as spectral structure under equal budget, not as a claim of
+        \(N\)-body confinement; shuffle remains a protocol-dependent control.
+\end{enumerate}
+
+The main article gives a two-mode example in Section~\ref{sec:weight-families}. Energy on finite probes changes quadratically with the profile's scale.
+Thus the matched-\(S_1\) energy ratio compares independently rescaled
+profiles, while the natural and uniform triad scores already have their
+reported ordering at native scale (Section~\ref{sec:spectral-entropy}).
+
+\paragraph{Regulator and field transfers.}
+Section~\ref{sec:psi-field} of the dynamical companion gives the
+regulator for the particle models. Section~\ref{sec:dyn-field-transfers}
+distinguishes the tie in ZENV-01, the adverse regulator result in CASC-01
+and the stability checks that blocked ZENV-03 and CASC-02. Each result
+concerns the response measured in its own model.
+\paragraph{Simulated emission.}
+The dynamical companion, Section~\ref{sec:semiclassical-emission},
+gives the force, static filter, reservoir, five-seed controls and
+limits of the comparison. The filter participates in the mode-selection
+law whose output is scored.
+\paragraph{Thomson drive regimes.}
+The original drive comparison and its subsequent band- and
+amplitude-matched controls are in Section~\ref{sec:thomson-regimes}
+of the dynamical companion. The simulated energies depend on the drive,
+gate and finite observation interval.
+\section{Geometry-Spectrum Correspondence}
+\label{sec:geometry-spectrum}
+
+The interplay between fractal geometry, spectral asymptotics and
+the Riemann zeta function has been extensively developed in the
+theory of fractal strings \cite{Lapidus2000,LapidusMaier1995}.
+In that framework the zeta function mediates between geometry and
+spectrum. The present work explores a complementary, constructive
+direction: a gap-modulated Dirichlet sum that maps the
+irregularity of the primes onto a spectral energy landscape
+\(E(s)=|T(s)|^2\).
+
+For a one-dimensional fractal string with lengths \(\ell_j\) and normalized
+frequencies \(m/\ell_j\), summing over \(m\ge1\) and \(j\) gives the exact
+identity \(\zeta_{\mathrm{spectral},L}(s)=\zeta(s)\sum_j\ell_j^s\) in
+its half-plane of absolute convergence. Lapidus and Maier's inverse
+spectral problem fails at Minkowski dimension \(D=1/2\); its validity
+for all other \(0<D<1\) is equivalent to RH \cite{LapidusMaier1995}.
+The associated spectral operator is written \(\mathfrak{a}=\zeta(\partial)\).
+
+In the analogy, prime gaps play the role of geometric irregularities; the weights
+\(w_p\) act as an arithmetic spectral filter; and the prime-modulated
+Dirichlet transform~\eqref{eq:T-unified} acts as a spectral probe of
+the log-frequency landscape \(E(s)=|T(s)|^2\).
+Under gap modulation, the critical-line diagnostics of
+Section~\ref{sec:critical-line-diag} show a lower and smoother landscape
+near \(\operatorname{Re}(s)=1/2\) than under uniform weights (raw window
+energy, not budget-equalised; under the \(S1\) budget the linear ratio is
+\(\approx0.91\), core). This supports the analogue at the level of energy geometry.
+
+\section{Connections with Random Matrix Theory}
+\label{sec:rmt}
+
+Montgomery's pair-correlation conjecture concerns pairs of unfolded
+high-lying zeta ordinates. Numerical nearest-neighbour spacing
+comparisons with GUE concern a separate statistic of the zeros. Both
+provide context for the choice of probe heights.
+
+In the present model, prime-gap weights act as an arithmetic filter on the
+interference landscape \(E(s)=|T(s)|^2\). Numerical experiments show that
+gap modulation yields a lower and smoother truncated energy near
+\(\operatorname{Re}(s)=1/2\) than uniform weights
+(Table~\ref{tab:critical-line}, raw window energy). At the design
+anchor the uniform-to-gap ratio on the 30 zero ordinates is \(4.358\)
+at native scale and \(0.914\) at matched \(S_1\). The separate
+zero-versus-midpoint comparison in main-text Section~\ref{sec:not-a-zero-detector}
+found lower mean energy at the midpoints in the audited range.
+
+\subsection{Spectral entropy and constrained randomness}
+\label{sec:spectral-entropy}
+For finite prime support, put \(f(t)=T(1/2+it)\). Distinct prime logarithms
+give the continuous mean-square limit
+\[
+  \lim_{H\to\infty}\frac{1}{H}\int_0^H |f(t)|^2\,dt
+    =\sum_p |w_p|^2/p .
+\]
+This follows by integrating each cross term with a nonzero frequency
+difference. On \(m\) fixed probes \(t_j\), the \(p,q\) cross term instead
+carries \(m^{-1}\sum_j e^{-it_j\log(p/q)}\), which may be nonzero.
+For a nonzero profile the whole-line integral diverges.
+A continuous entropy can be defined on a specified finite window \(I\)
+with density \(P_I(t)=|f(t)|^2/\int_I|f|^2\) and differential entropy
+\(-\int_I P_I\log P_I\,dt\), with window and height units specified.
+
+The measured entropy uses a finite set of ordinates:
+\(P_j=|f(\gamma_j)|^2/\sum_\ell |f(\gamma_\ell)|^2\) and
+\(H=-\sum_{P_j>0}P_j\log P_j\). With 500 primes, \(k=-1/2\),
+the unfloored affine law and the first 100 zero ordinates, the archived
+values were 4.438103 nats for the gap law and 4.472821 for uniform,
+a difference of \(-0.034718\) nat. The profile is invariant under common
+nonzero amplitude rescaling. The concentration difference pertains to these
+100 probe bins and this law. Earlier estimates around 3.75 or 3.3--3.5
+lack a matching protocol. \href{review/supp/records/05_spectral_entropy_np500_g100_zeros.txt}{Finite entropy record}.
+
+\subsection{Logarithmic interference and sine-kernel language (background)}
+The integer harmonic sum below and the normalized zero-spacing pair
+correlation use different sampling measures. In the continuum
+approximation for the former, \(dn/n=d\log n\) gives a nearly rectangular
+log-frequency window. Its Fourier transform has a sinc envelope. Montgomery's
+pair-correlation framework instead concerns differences between unfolded
+zeros and their two-point statistics.
+
+In our truncated audits we only check that the same qualitative ingredients
+remain visible for ordinary Dirichlet sums (near-uniform phases on the
+circle; a peaked two-point sum
+\[
+R(\Delta)=\sum_{n\le N}\frac1n\,e^{-i\Delta\log n}
+\]
+with oscillatory side-lobes).
+
+\paragraph{Quantitative form of the diagnostic, and its amplitude convention.}
+For the integer sum \(R(\Delta)\) with amplitudes \(1/n\), the archived
+shape statistic is the correlation of normalized \(\lvert R(\Delta)\rvert^2\)
+with the normalized squared modulus of the continuous model, proportional
+to \(\operatorname{sinc}^2\). It gives 0.9749 at \(N=10^3\) and 0.9806
+at \(N=2\times10^3\) (\texttt{test\_04}, seed 137). Companion
+phase-histogram mean squared deviations from uniformity (36 bins,
+averaged over 20 ordinates) were \(2.4\times10^{-4}\) for integers and
+\(6.0\times10^{-4}\) for primes at the first size, and \(1.1\times10^{-4}\)
+and \(2.8\times10^{-4}\) at the second.
+
+These figures are \emph{not} measured on the critical-line amplitudes
+\(w_{p}\,p^{-1/2}\) of the present construction. They belong to a different
+object: integer support at \(\sigma=1\), no gap weights, no \(S1\) budget.
+The distinction is not cosmetic. In the same run the peak two-point response
+was \(\max_\Delta |R(\Delta)|^2=56.0323\) for integers at \(1/n\),
+6.0389 for uniform primes at \(1/p\), and 1.0958 for gap-weighted primes.
+For the separate first-80-integer calculation
+at 20 zero ordinates the ratio of the mean absolute off-diagonal term to
+the mean diagonal term was 0.80691. The shape correlation therefore
+cannot establish small off-diagonal contributions on those probes.
+The critical-line energy audit uses \(w_p/\sqrt p\), whereas the
+canonical triad score uses \(w_p/(\sqrt p+1)\). Each has its own
+support, window and statistic.
+\href{review/supp/records/04_Rdelta_N1000_z20.txt}{Integer and prime comparisons}.
+
+The measured discrete entropy and windowed interference scores describe
+finite weight profiles. Neither experiment estimates the pair correlation
+of the zeros.
+
+
+\paragraph{Field slopes.}
+Section~\ref{sec:spectral-attractor} of the dynamical companion gives the
+field propagator, its time window and the two local reversals in the
+reported trend. The \href{Historical_companion.pdf}{historical companion}
+retains the earlier dispersion claim and its correction. The finite
+monotonicity theorem in Section~\ref{sec:supp-finite-proof} concerns the
+triad score.
+\section{Arithmetic Completion via the von Mangoldt Function}
+\label{sec:von-mangoldt}
+
+The prime-only transform studied in the preceding sections admits a natural arithmetic completion through the von Mangoldt function \(\Lambda(n)\). Define
+\begin{equation}
+  T_\Lambda(s)
+  =
+  \sum_{n\le N}
+  w(n)\,
+  \frac{\Lambda(n)}{n^{s}},
+\end{equation}
+For the numerical Option~A comparison the coefficients are
+\begin{equation}
+ w(p)=\max\{0.05,\,1+k\,g_p/\ln p\},\qquad
+ w(p^m)=1\quad(m\ge2).
+\end{equation}
+Use preceding gaps with \(g_2=1\). For unit weights the infinite
+von Mangoldt series represents \(-\zeta'/\zeta\) on \(\Re s>1\).
+On that half-plane the weighted version adds
+\(\sum_p (w(p)-1)(\log p)p^{-s}\), provided the correction converges
+absolutely. The reported measurements evaluate only the finite sums.
+
+\subsection{Numerical comparison}
+
+Both the prime-only ratio \(R_E^{\mathrm{raw},P}\) and the von~Mangoldt ratio \(R_E^{\mathrm{raw},\Lambda}\) were evaluated under identical parameters (\(k=-0.5\), \(C_{\mathrm{floor}}=0.05\), first 100 non-trivial zeros) for truncations ranging from \(N=10^{2}\) to \(N=3\times10^{4}\). The results are collected in Table~\ref{tab:RE_Lambda}.
+
+\begin{table}[htbp]
+\centering
+\caption{Energy ratios for the prime-only and von~Mangoldt formulations
+         (\(k=-0.5\), \(C_{\mathrm{floor}}=0.05\), 100 zeros, preceding-gap convention with \(g_{2}=1\)).}
+\label{tab:RE_Lambda}
+\begin{tabular}{rrrr}
+\toprule
+\(N\) & \(R_E^{\mathrm{raw},P}\) & \(R_E^{\mathrm{raw},\Lambda}\) & \(R_E^{\mathrm{raw},\Lambda}/R_E^{\mathrm{raw},P}\) \\
+\midrule
+100    & 5.41 & 4.03 & 0.75 \\
+300    & 4.89 & 3.47 & 0.71 \\
+1\,000 & 4.43 & 3.05 & 0.69 \\
+3\,000 & 3.91 & 2.60 & 0.66 \\
+10\,000& 3.59 & 2.39 & 0.66 \\
+30\,000& 3.36 & 2.19 & 0.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over the six nested integer cutoffs, spanning 25 to 3,245 primes, the
+mean and population standard deviation of
+\(R_E^{\mathrm{raw},\Lambda}/R_E^{\mathrm{raw},P}\) were 0.688 and
+0.032. Its observed endpoints were 0.74562 and 0.65376.
+The spread describes differences across cutoffs.
+\href{review/supp/records/RE_vonMangoldt_z100_max30000.csv}{Six cutoff rows}.
+
+\subsection{Interpretation}
+
+Two structural observations follow.
+
+\begin{enumerate}
+  \item \textbf{Direction under the two conventions.} Both uniform-to-gap
+  energy ratios remain above one and decrease at the six sampled integer
+  cutoffs. Between \(10^4\) and \(3\times10^4\) they change from 3.59 to
+  3.36 and from 2.39 to 2.19. Their evolution between grid points or
+  beyond the last cutoff is open. The separate core scans vary the number
+  of primes and the set of probe heights.
+  \item \textbf{Size of the change.} The \(\Lambda\)-weighted ratio is
+  smaller at each sampled cutoff. This comparison changes both the
+  coefficient on primes (by \(\log p\)) and the support (by adding prime
+  powers). It gives their joint effect; a separate ablation would be
+  needed to attribute a share to each change.
+\end{enumerate}
+
+The common direction is a finite observation on the raw, unequalised
+linear energies at these 100 ordinates.
+
+\section{Heuristic transfer remarks}
+\label{app:heuristic-gap-weights}
+
+This appendix records a brief, non-arithmetic reading of the gap weights
+when they are viewed as forcing amplitudes. It is not part of the spectral
+core.
+
+For the affine law before flooring,
+\[
+w_p^{\mathrm{raw}} = 1 + k\frac{g_p}{\log p},
+\]
+the branch \(k<0\) gives a larger signed weight to a smaller normalised
+preceding gap \(g_p/\log p\). With a positive floor, modes whose raw
+weights reach or fall below the floor share the same weight before
+conversion to drive amplitudes. Whether such reweighting can be
+exploited for stabilisation, pattern selection, or resonance control in
+concrete physical systems remains an open question for future investigation;
+the present work supplies only the arithmetic construction and the
+exploratory transfer experiments in Section~\ref{app:dynamical-toys} of the dynamical companion.
+
+\section{Heuristic reduced-force model}
+\label{app:heuristic-reduced-force}
+
+This appendix records heuristic one-dimensional reductions previously
+placed in the main text. The scalar restoring sign and the location of
+extrema of \(E(s)\) are separate questions. The scope of the core
+audits is given in Section~\ref{sec:scope-nonclaims}.
+
+A reduced ``Critical Balance'' reading for the real part \(\sigma\) (not
+for the gap parameter \(k\)) compares amplitude decay \(n^{-\sigma}\) with
+phase oscillation on logarithmic scales.  Off \(\sigma=1/2\), either
+large-scale or high-frequency terms dominate in that cartoon.  This is
+not a temperature interpretation of \(k\).
+
+By the functional equation, non-trivial zeros off the line form
+quartets.  In a reduced force \(F(\sigma)\) assembled from such terms,
+the quartet contribution can cancel at \(\sigma=1/2\) by construction;
+linear stiffness signs in that toy model are protocol-dependent and are
+not claimed for \(E(s)\).
+
+For a fixed finite prime set with positive gaps, an antisymmetric residual is
+\[
+\Delta F(\sigma)
+=
+\sum_{p\le P}\frac1{g_p}\Bigl(p^{-\sigma}-p^{-(1-\sigma)}\Bigr),
+\]
+so \(\Delta F(1/2)=0\) and \(\Delta F(\sigma)=-\Delta F(1-\sigma)\).  The
+formal derivative
+\[
+\Delta F'\Bigl(\tfrac12\Bigr)
+=
+-2\sum_{p\le P}\frac{\log p}{g_p\sqrt{p}}
+\]
+is negative by termwise differentiation of the finite sum. For the scalar flow \(\dot\sigma=\Delta F(\sigma)\),
+each summand points towards \(1/2\) throughout the real axis, giving a
+restoring sign for this particular flow. Additional couplings or a different
+right-hand side require a new stability argument. No zero statistic enters
+this identity.
+
+\paragraph{Particle, map and continuum implementations.}
+Section~\ref{app:dynamical-toys} of the dynamical companion gives the
+particle updates, Julia and Mandelbrot iterations, logistic forcing,
+discrete two-mode map and continuum probes. Their escape, kinetic-energy
+and field measurements describe responses of these receivers to chosen
+arithmetic inputs.
+
+\section{Provenance gate (protocol record)}
+\label{sec:provenance-gate}
+
+Every numerical claim that enters the frozen text of Paper~A must pass a
+\emph{provenance gate}: a short, explicit record of origin, protocol, controls,
+and permitted language. The gate does not invent new physics; it blocks silent
+substitution of exploratory runs for canonical ones.
+
+\subsection{Purpose}
+
+The project accumulates many scripts, bands, and metrics. Without a gate,
+tables mix:
+\begin{itemize}
+  \item native vs $S_1$-equalised scales;
+  \item log-frequency vs linear triad definitions;
+  \item zeros as ordinates vs zeros as raw drive frequencies;
+  \item design-valid $k$ vs floor-saturated extremes.
+\end{itemize}
+The provenance gate makes each published number traceable to a single protocol
+family and forbids claims that the supporting run never tested.
+
+\subsection{Gate fields (required metadata)}
+
+For each primary figure or table, the supplement records:
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+\textbf{Field} & \textbf{Content} \\
+\hline
+\texttt{claim\_id} & short label (e.g.\ \texttt{RE.raw.design}) \\
+\texttt{script} & canonical script name $+$ commit / hash \\
+\texttt{protocol} & one of $\{$\texttt{canonical\_S1}, \texttt{native},
+                    \texttt{toy\_exploratory}$\}$ \\
+\texttt{weights} & \texttt{gap\_floor} with $k$, $w_{\min}$; or named
+                   non-canonical \\
+\texttt{budget} & $S_1^{\mathrm{REF}}$ value and whether equalisation was on \\
+\texttt{band} & frequency support (e.g.\ $\{\ln p_n\}$, affine zeros, \ldots) \\
+\texttt{probe} & ordinate list / $N_z$ / role
+                 (\texttt{as\_ordinates} / \texttt{as\_band\_grid}) \\
+\texttt{controls} & uniform, shuffle ($N_{\mathrm{shuf}}$), floor fraction \\
+\texttt{N\_p}, \texttt{seed} & scale and RNG seed(s) \\
+\texttt{status} & \texttt{PASS} / \texttt{DIAGNOSTIC} / \texttt{EXCLUDE} \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent A row with missing fields cannot feed a frozen claim.
+
+\subsection{Decision rules}
+
+\begin{enumerate}
+  \item \textbf{PASS $\rightarrow$ primary claims.} Protocol \texttt{canonical\_S1}
+        (or explicitly labelled \texttt{native} when amplitude is the object),
+        gap weights (main text, Eq.~\eqref{eq:T-unified}), floor $\le 20\%$, log-frequency
+        $R_\delta$ when leakage is cited, and the control stack of
+        the main text (Section~\ref{par:three-baselines}).
+
+  \item \textbf{DIAGNOSTIC $\rightarrow$ context and limitations.} Valid
+        numerics that change a definition (linear triads, non-canonical
+        weights, finite windows, synthetic probes) or that fail a
+        pre-registered ordering. Numbers may be shown; they must not be written
+        as design laws.
+
+  \item \textbf{EXCLUDE $\rightarrow$ not cited as evidence.} Mixed bands under
+        one amplitude label; raw $\gamma_n$ as drive frequencies against
+        $\ln p_n$ without affine mapping; floor-saturated $k$; metrics proven
+        invariant under the transformation they claim to detect; runs without
+        uniform/shuffle when a structural claim is made.
+\end{enumerate}
+
+\subsection{Language lock tied to the gate}
+
+\begin{itemize}
+  \item \texttt{PASS} on $R_E^{\mathrm{raw}}$ and floor audit: permitted ---
+        ``gap modulation reduces native Dirichlet energy relative to uniform at
+        the design point.''
+  \item \texttt{PASS} on $R_\delta^{S_1}$ (log, gap vs uniform): permitted ---
+        ``under equalised $S_1$, gap weights lower log-triad leakage than
+        uniform.''
+  \item Shuffle orderings: permitted only as control outcomes for the stated
+        protocol; not as a universal law across definitions of $R_\delta$.
+  \item Zeros: \texttt{as\_ordinates} --- probe language only;
+        \texttt{as\_band\_grid} --- drive language only after affine map and
+        equal power; never ``zeros suppress because they are zeros of $\zeta$''
+        unless a \texttt{PASS} row against GUE/equispaced surrogates exists.
+  \item Wells, M\"obius sign, free-energy stationary $k$: no \texttt{PASS} path
+        in Paper~A; exploratory wording only.
+\end{itemize}
+
+
+\subsection{Minimal checklist before paste into the manuscript}
+
+\begin{enumerate}
+  \item Is the metric the same function as in the canonical audit (same
+        $R_\delta$ mode, same $S_1$ definition)?
+  \item Is the frequency band identical across arms, or does each arm have its
+        own labelled control band?
+  \item Is $k$ inside the admissible floor window?
+  \item Are uniform and shuffle present when structure is claimed?
+  \item Does the sentence in the text assert only what the \texttt{PASS} row
+        measured?
+\end{enumerate}
+
+\noindent If any answer is no, the gate returns \texttt{DIAGNOSTIC} or
+\texttt{EXCLUDE}, not main-text evidence.
+
+\subsection{Relation to protocol rules Z7--Z9}
+
+The provenance gate \emph{enforces} the locked rules:
+\begin{itemize}
+  \item[Z7] no pre-registered metric without a non-invariance check under the
+        map it claims to detect;
+  \item[Z8] no comparative table without identical bands (or an explicit
+        per-band control);
+  \item[Z9] no temporal average of Dirichlet sums without a window that covers
+        the slowest beat, or an exact multi-index formula.
+\end{itemize}
+A claim that violates Z7--Z9 is \texttt{EXCLUDE} by construction.
+
+\noindent Together, the provenance gate and Z7--Z9 keep Paper~A aligned with a
+single operational stack---gap weights, $S_1$, $T$, $R_E$, $R_\delta$, and
+declared controls---and prevent exploratory machinery from inheriting design
+status by citation proximity alone.
+
+
+\section{Log-address catalog \(A_2\) at the design anchor}
+\label{app:A2-catalog}
+
+The log-frequency index scores each sum address \(\ln(p_i p_j)\)
+against its nearest individual mode \(\ln p_\ell\). The weights
+are compared at common \(S_1=\sum_p |w_p|/\sqrt p\).
+A line-by-line export of that book at the design anchor
+(\(N_p=100\), \(k=-0.5\), \(\delta=0.1\), floored \(S1\)) was recomputed
+on 2026-08-27.
+The exporter is \nolinkurl{scripts/run_braco2_A2_catalog.py}.
+Its output directory is \nolinkurl{scripts/braco2_A2_out/}.
+
+\paragraph{Scalar lock (R1).}
+The catalog reconstructs the locked triad index exactly:
+\(R_\delta^{S1}(\mathrm{gap})=0.2246\) and
+\(R_\delta^{S1}(\mathrm{uniform})=0.3908\)
+(targets \(0.225/0.391\)).
+
+\paragraph{Same book, different occupation (R3).}
+Of \(N_p(N_p+1)/2=5050\) pairs, \textbf{181} fall in the resonance
+band for both gap and uniform---the geometric address set \(A_2\) is
+shared.
+What changes under the gap code is the \emph{weight} of those
+collisions (contribution share), not which composites appear.
+Thus the catalog makes \(R_\delta\) auditably transparent; it does not
+open a new address family beyond the scalar already reported in the
+main text.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Top five \(A_2\) contributors at design (gap vs uniform), same
+\(S1\). Product \(n=p_ip_j\); nearest prime mode \(p_k\); \(\lvert\Delta\ln\rvert\)
+in the log-frequency band \(\delta=0.1\).}
+\label{tab:A2-top5}
+\begin{tabular}{@{}rrrrr l@{}}
+\toprule
+scheme & \(p_i\) & \(p_j\) & \(n\) & \(p_k\) & \(\lvert\Delta\ln\rvert\) \\
+\midrule
+gap & 3 & 13 & 39 & 41 & 0.050 \\
+gap & 2 & 7 & 14 & 13 & 0.074 \\
+gap & 2 & 31 & 62 & 61 & 0.016 \\
+gap & 3 & 61 & 183 & 181 & 0.011 \\
+gap & 7 & 7 & 49 & 47 & 0.042 \\
+\midrule
+uni & 2 & 7 & 14 & 13 & 0.074 \\
+uni & 2 & 11 & 22 & 23 & 0.044 \\
+uni & 2 & 5 & 10 & 11 & 0.095 \\
+uni & 2 & 19 & 38 & 37 & 0.027 \\
+uni & 5 & 7 & 35 & 37 & 0.056 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Decision (R4).}
+No decoding layer (blind demixing of the mixed spectrum) is claimed
+here, and Paper~C is not promoted to a separate addressing theory on
+this evidence.
+Full CSV catalogs and the study note:
+\texttt{braco2\_A2\_out/},
+\texttt{STANDARD\_BRACO2\_LOG\_ADDRESSING.md}.
+
+
+\section{Analytic context (moved from the core, Section~\ref{sec:analytic-context})}
+\label{sec:supp-analytic-context}
+The core paper absorbed these notes and moved them to this supplement
+on 2026-09-19. The full Weil display, zero-density estimates,
+pair-correlation material and Hilbert--P\'olya remarks remain in
+\href{review/lineage/support/2cd6baa3bc54_Apendice_A2_Analytic_Notes.txt}{Appendix A2, analytic notes}.
+Section~\ref{sec:scope-nonclaims} sets the scope of the main paper.
+
+\paragraph{von~Mangoldt and the classical dual.}
+For \(\Re(s)>1\), the absolutely convergent series
+\(-\zeta'(s)/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}\)
+places prime powers on the arithmetic side. The explicit formula
+\cite{Riemann1859,vonMangoldt1895} writes the Chebyshev function as
+\[
+  \psi(x)
+  \;=\;
+  x
+  -
+  \sum_{\rho}\frac{x^{\rho}}{\rho}
+  -
+  \log(2\pi)
+  -
+  \tfrac12\log\bigl(1-x^{-2}\bigr)
+\]
+for nonintegral \(x>1\), with the zero sum taken as the symmetric limit
+\(\lim_{T\to\infty}\sum_{|\Im\rho|\le T}x^\rho/\rho\).
+Weil's smooth form \cite{Weil1952} balances an arithmetic side built from
+\(\Lambda(n)\) against a spectral side summed over zeros, for admissible test
+functions \cite{Davenport2000}. The term from
+\(\rho=\beta+i\gamma\) oscillates at frequency \(\gamma\) on the
+logarithmic scale of the integers, motivating the sampling heights
+of a Dirichlet polynomial built from primes or from \(\Lambda\).
+
+\paragraph{Weil positivity in the cited theorem.}
+\label{par:weil-positivity-elsewhere}
+The Hermitian form attached to Weil's explicit formula is a genuine and
+currently productive tool, and it is worth being precise about whose result
+that is. Theorem~A of Alp\"oge and Furman \cite{AlpogeFurman2026}
+counts zeros with ordinates in \((T,2T]\) and uses their total multiplicity
+as denominator. As \(T\to\infty\), the proportion simple and on the critical
+line is at least \(2/3-o(1)\) (previous unconditional bound \(5/12\)),
+and the distinct count divided by the total is at least \(5/6-o(1)\).
+The Montgomery--Taylor window raises the constants to \(0.6725\) and
+\(0.8362\). The mechanism is a rank--trace inequality applied
+to a \emph{finite compression} of Weil's Hermitian form, with Sylvester's law of
+inertia absorbing hypothetical off-line pairs --- which is what removes the need
+for RH in Montgomery's 1973 deduction. The argument is formally verified in
+Lean~4 and extends to primitive Dirichlet \(L\)-functions; per the authors, the
+proof was found autonomously by an automated system and was then verified and
+communicated by them. The verification establishes the argument
+independently of how it was found.
+
+The second-variation conditions in the dynamical toys
+(\(\delta^2 H_{\mathrm{eff}}\ge 0\) on a two-parameter \((u,v)\) surface)
+describe Hessian signs of a finite classical energy. They have no
+explicit-formula test function, zero side or inertia argument. Earlier
+outlines that drew that link are archived and withdrawn
+(\texttt{04.Notes\_Archive/\allowbreak{}Archive\_Speculative\_RH\_Connes\_
+HilbertPolya\_Attempts.txt}).
+
+Both calculations make a finite reduction. The compression of Weil's
+form is read through eigenvalue inertia, while the finite Dirichlet sum
+here is read through interference amplitudes. The separate truncation of
+the Weil form over primes \(p\le c\) is discussed in
+Paragraph~\ref{par:cvs-truncation-contrast}.
+
+\paragraph{Two homonyms with the resonance-correlation literature.}
+\label{par:resonator-precedent}
+Weighted Dirichlet polynomials are deployed against the zero set elsewhere in
+analytic number theory under vocabulary that collides with ours, and the
+collision is worth disarming explicitly. Inoue \cite{Inoue2026} introduces a
+resonance--correlation method --- Montgomery's pair correlation synthesised
+with the Montgomery--Odlyzko method --- in which a \emph{resonator}
+\(R_L(s)=\sum_{n\le L} r(n)\,n^{-s}\) is paired with an \emph{approximator}
+whose coefficients are those of the Dirichlet series of
+\(\log\zeta(s+ih/2)-\log\zeta(s-ih/2)\). Under RH this gives
+\(\mu<0.50895\) for the liminf of normalised gaps between consecutive
+ordinates, past the practical barrier near \(0.515\); the resonator
+coefficients follow the Bui--Milinovich--Ng choice, itself descended from
+Montgomery--Odlyzko and Conrey--Ghosh--Gonek.
+
+The comparison distinguishes two uses of the terms \emph{gap} and
+\emph{resonator}.
+
+\begin{itemize}
+  \item \textbf{``gap''.} There the resonated object is the gap between
+        consecutive \emph{zeros}, and \(r(n)\) is engineered against a
+        spectral-side functional. Here \(w_p(k)\) is a function of the gap
+        between consecutive \emph{primes}, \(g_p/\log p\), on the arithmetic
+        side. Same word, opposite sides of the explicit formula: no weight law
+        and no value of \(k\) can be read off \(r(n)\).
+  \item \textbf{``resonator''.} Earlier versions of this manuscript used the
+        word for a physical channel whose modes are \(\{\gamma_m\}\) and whose
+        static transmittance is
+        \(\lvert T_w(1/2+i\gamma_m)\rvert^2\). That is \emph{evaluation} of a
+        fixed Dirichlet sum at the ordinates; theirs is \emph{optimisation} of
+        the coefficients of a Dirichlet sum against a target functional. The
+        two are not variants of one construction, so the term has been
+        withdrawn: that quantity is now written \(R_{\mathrm{pr}}\) and called
+        the \emph{probe response}
+        (dynamical companion, Section~\ref{sec:emission-probe},
+        Paragraph~\ref{par:resonator-not-montgomery}).
+\end{itemize}
+
+The cited theorem about \(\mu\) is conditional on RH.
+
+\paragraph{Method note (classical truncation check).}
+As a numerical sanity check on the explicit formula itself---independent of
+the gap-weight architecture---we monitor the r.m.s.\ residual of
+\(\psi(x)-x\) against the truncated oscillatory sum over the first \(K\)
+non-trivial zeros on a fixed window \(x\in[10,150]\).
+The residual falls monotonically,
+\(1.3305\to 0.4293\) as \(K\) runs from \(10\) to \(300\)
+(ratio \(0.323\)), which is the signature of truncation rather than a missing
+main term.
+This validates the classical channel used as motivation above; it does
+\emph{not} assert that the deformed residual
+\(\psi_w(x)-\langle w\rangle x\) under \(w_p(k)\) inherits the same descent
+(Section~\ref{sec:not-a-zero-detector}).
+
+\paragraph{Deformation by gap weights.}
+Replacing \(\Lambda(n)\) by \(w(n)\Lambda(n)\), or restricting the
+arithmetic support to primes with \(w_p(k)\), changes the coefficients
+in the classical identity. Extending the identity to these coefficients
+would require a separate derivation. The comparisons in
+Section~\ref{sec:nonlin-S1-audit} specify the amplitude budget and the
+uniform and shuffle controls (\texttt{NL-CORE}).
+
+\paragraph{Finite catalogues and density.}
+The Riemann--von~Mangoldt asymptotics
+\(N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T)\) fix mean
+spacing \(\delta_{\mathrm{mean}}(T)=2\pi/\log(T/2\pi)\). A working catalogue of
+the first \(N_z\) zeros samples only the low spectrum, where spacings are still
+\(O(1)\) and not yet in the deep GUE regime. The cutoff at \(P\) and
+the list \(\{\gamma_n\}_{n\le N_z}\) specify a finite comparison.
+Truncation error is distinct from the equalised-budget diagnostics
+\(R_E\) and \(R_\delta\).
+
+\paragraph{Zero statistics and the Hilbert--P\'olya programme.}
+After unfolding, numerical nearest-neighbour spacing statistics of
+high-lying zeros agree closely with GUE predictions
+\cite{BerryKeating1999}. Montgomery's pair-correlation conjecture
+concerns all pairs. The bulk spectrum of the divisibility--GCD graph
+in Paper~D is distinct from GUE. The Hilbert--P\'olya programme seeks
+a self-adjoint operator whose eigenvalues would be the zeta ordinates.
+
+\paragraph{M\"obius.}
+Multiplicative sign patterns (e.g.\ M\"obius) were examined in separate
+diagnostics; they are not part of the operational weight law and are not used
+for design claims in this paper
+(Section~\ref{sec:nonlin-S1-audit}; lock \texttt{PM-02b}).
+
+\paragraph{Pointer.}
+Derivations, the full Weil display, density estimates \(N(\sigma,T)\), the
+sine-kernel \(R_2\), and extended Hilbert--P\'olya remarks stay in
+\href{review/lineage/support/2cd6baa3bc54_Apendice_A2_Analytic_Notes.txt}{Appendix A2, analytic notes}. The present subsection is
+the two-to-three-page absorption required by the assembly plan; updating the
+appendix does not silently rewrite Paper~A.
+
+\section{A prime cutoff that is not this prime cutoff (moved from the core, Section~\ref{sec:not-a-zero-detector})}
+\label{sec:supp-prime-cutoff}
+
+\paragraph{A prime cutoff that is not this prime cutoff.}
+\label{par:cvs-truncation-contrast}
+There is an active line of work in which a cutoff over primes \(p\le c\) is
+applied to a genuinely spectral object, and it is worth separating from ours
+because the two share a word and nothing else. The underlying device is the
+spectral-truncation framework of Connes and van~Suijlekom
+\cite{ConnesVanSuijlekom2021}; applied to Weil's quadratic form, a cutoff \(c\)
+restricts the prime terms of the form itself. Groskin \cite{Groskin2026}
+implements the Galerkin matrix and reports the ground-state result
+in Section~2.4, Remark~2.1. It requires a simple smallest eigenvalue
+and an even eigenvector. With the stated normalization, the real
+Fourier--Mellin zeros of this eigenvector give points on the critical
+line in the variable \(s=1/2+it\).
+
+The \href{https://arxiv.org/abs/2511.23257}{Galerkin matrix of Connes
+and van~Suijlekom} is specified in their Proposition~4.1. The
+\href{https://arxiv.org/abs/2511.22755}{ground-state theorem of Connes,
+Consani and Moscovici}, Theorem~1.1(iii), identifies the transform
+zeros with the spectrum of a self-adjoint operator under the preceding
+hypotheses. Groskin distinguishes these assumptions from their numerical
+checks at the cutoffs studied.
+
+The two cutoffs have different objects, amplitudes and numerical
+readouts.
+
+\begin{enumerate}
+  \item \textbf{Different object.} There the primes truncate a Hermitian form
+        on a Hilbert space --- the Weil pairing between the arithmetic and the
+        spectral sides, archimedean factor included --- and the output is an
+        eigenvector. Here \(p\le P\) truncates a one-sided Dirichlet sum with
+        no archimedean completion and no zero side; the output is an
+        interference amplitude \(\lvert T\rvert\).
+  \item \textbf{Different amplitude.} That construction keeps the classical
+        prime amplitude of the Weil form. This one substitutes \(w_p(k)\) for
+        it, and the preceding paragraph measures the substitution
+        (Pearson \(0.114\) over the first \(120\) primes, \(8\%\) of weights on
+        the floor). The distinction that matters is again substitution, not
+        length.
+  \item \textbf{The precision does not transfer.} The error figures reported
+        there are properties of that Galerkin scheme under its own
+        normalisation. Nothing in this manuscript may quote them, scale them,
+        or use them as a benchmark, and no number in this manuscript should be
+        read as comparable to them.
+\end{enumerate}
+
+For Section~\ref{sec:not-a-zero-detector}, the relevant distinction
+is between the location of the transform zeros at a finite cutoff
+where the simple-minimum and even-eigenvector hypotheses hold, and
+their convergence to the ordinates \(\gamma_n\) of \(\zeta\) as the
+cutoff and the Galerkin dimension increase. The latter remains open.
+Agreement with early ordinates to many digits is a finite-cutoff
+observation. The scope of the comparison with \(T_w\) is stated in
+Section~\ref{sec:scope-nonclaims}.
+
+\section{Alphabet control, full record (moved from the core, Paragraph~\ref{par:alphabet-control})}
+\label{sec:supp-alphabet-control-full}
+This record follows the September alphabet comparison, with corrected
+collision definitions and the subsequent congruence controls. See also
+Section~\ref{par:alphabet-control} of the main text.
+\paragraph{Alphabet control: what \(R_\delta\) reads, and what it does not (full record).}
+\label{par:alphabet-control-full}
+The strongest invariance---replacing the prime set \(\{p\}\) itself---was
+tested (S3-01).  For each truncation \(N_p\in\{100,500\}\) we drew 200
+alphabets of \(N_p\) distinct integers from \([2,p_{N_p}]\) without
+replacement with probability \(\propto 1/\ln n\) (a Cram\'er model with
+fixed cardinality and the same logarithmic density), applied the gap law
+\(w_n=\max(1+k\,g_n/\ln n,\,w_{\min})\) to the gaps of the drawn set, and
+scored \(\rho=R_\delta^{\mathrm{gap}}/R_\delta^{\mathrm{uni}}\) on the same
+alphabet with the canonical index (\(\delta=0.1\), log mode).
+All 200 sampled ratios at each size fell below one. The prespecified
+mean-plus-three-sample-SDs gate gave 0.8220 and 0.7418. The prime
+standardized scores were \(+0.43,+0.48\): 133 and 131 of the 200 values
+lay strictly below the primes (ascending ranks 134 and 132 of 201).
+Assuming independent draws from each specified generator, the one-sided
+exact 95\% lower bound on its probability of a ratio below one is
+\(0.05^{1/200}=0.98513\) separately at each size.
+In absolute terms \(R_\delta^{\mathrm{gap}}=0.2246\) for the primes against
+\(0.2229\) for the Cram\'er mean at \(N_p=100\): the same place, not
+``inside by tolerance''.
+
+S3-01 counts pairs \(i\le j\) with \(x_i x_j\in X\)
+(\(C_{2\to1}\), including squares). Over its 200 Cram\'er draws at
+each size the recorded means were 27.915 and 125.195 for \(N_p=100\)
+and 500. The separately reported approximate counts 26 and 150 were
+an ancillary check, with no ensemble statistic specified. For primes
+\(C_{2\to1}=0\) since every pair product is composite.
+In SIDON-RELAX-01, the field called \(C_0\) counts unordered pairs
+of distinct pair representations of one product. If \(r_X(m)\)
+counts the pairs \(i\le j\) with product \(m\), this second count is
+\(C_{2\leftrightarrow2}=\sum_m\binom{r_X(m)}2\). The Cram\'er and
+antichain medians at \(N_p=100\) were 313 and 544. Distinct products
+for all distinct unordered pairs characterize a multiplicative Sidon
+set. For \(\{4,6,8,12\}\), no pair product belongs to the set but
+\(4\cdot12=6\cdot8\); conversely \(\{2,4\}\) has all three products
+distinct although \(2^2=4\) is a mode. Prime alphabets satisfy both
+zero conditions. With \(\delta=0.1\), the triad index uses product-to-mode
+near matches (181 for the first 100 primes and 157 for one random draw).
+Second, claim C3 compares gap and uniform weights on the same
+alphabet. A separate control reassigns the raw gaps. The alphabet
+control changes the alphabet while keeping the weight rule fixed.
+On the prime alphabet the gap-versus-uniform separation
+holds (Section~\ref{par:frozen-claim-map}). One reassignment of the raw
+gaps per sampled alphabet, followed by rebuilding the weights, gave a
+smaller score than the natural order in 184/200 cases at \(N_p=100\) and
+189/200 at \(N_p=500\). See the \href{repro/paper_a/data/s3_trials.csv}{S3-01 trials}.
+At \(\delta=0.1\) in \(\ln n\), the triad score for the initial prime
+segment lies within the distribution for the sampled log-density alphabets.
+That prime segment is reproducible from its size (Section~\ref{par:mdl-weights}).
+Description length was not an outcome of this audit.
+Over the tolerance range tested, scanning \(\delta\) from
+\(0.2\) down to \(0.005\) --- fifteen times below the collision scale
+\(\delta_C=0.077\) at \(N_p=100\) --- the gap weights leak less than flat
+weights on the primes at every \(\delta\) (\(\rho=0.56\)--\(0.69\)) and on
+\(100\%\) of \(200\) Cram\'er alphabets and \(200\) semiprime antichains
+at every sampled \(\delta\ge0.01\). At \(\delta=0.005\) the respective
+counts were 199/200 Cram\'er and 197/200 semiprime antichains, with no
+ties in the \href{review/CONFERENCIA_SOL_FORMULAS.json}{recount}.
+The prime ratio lies within the sampled Cram\'er cloud at every
+tested \(\delta\)
+(rank \(101\)--\(165\) of \(201\)), while against the semiprime antichains
+they sit at the high-\(\rho\) end at \(\delta=0.02\)--\(0.03\) (rank
+\(195\) and \(182\)) and in the bulk elsewhere --- a difference in the gap
+structure of those alphabets, not a collision effect, and not pursued here
+(EXP-RDELTA-SCAN-01). %
+That antichain rank is not interpreted: it reverses (to rank \(22\)--\(201\)
+depending on \(\delta\)) when the antichain cloud is matched in width
+rather than in mean (EXP-ANTICHAIN-SD-01), for the reason stated at the end
+of this paragraph.
+The same holds for the count itself. At \(N_p=100\), beyond the exact-collision
+count \(C_{2\leftrightarrow2}=0\), the number of near-coincident
+second-order addresses of the first \(100\) primes,
+\(0<|\ln(p_ip_j)-\ln(p_kp_l)|<\delta\) --- unordered
+pairs of distinct index pairs \((i\le j)\neq(k\le l)\); \(4276\) at
+\(\delta=10^{-3}\) and \(508\,869\) at \(\delta=10^{-1}\) for the primes ---
+is typical of density-matched Cram\'er alphabets at every \(\delta\) from
+\(10^{-4}\) to \(10^{-1}\) (rank \(16\)--\(92\) of \(201\)); across the
+Cram\'er cloud the count correlated \(-0.80\) with the standard
+deviation of \(\ln m\) (EXP-SIDON-RELAX-01).
+Unique factorisation gives \(C_{2\leftrightarrow2}=0\) on primes.
+The near-coincidence count also depends on the tolerance and log spacing.
+The separation bound of Section~\ref{sec:def-T-v1} (``Why the log axis''), \(\ln(1+1/p_M^2)\approx3.4\times10^{-6}\) at
+\(N_p=100\), lies below every \(\delta\) used here.
+The same statement holds on the zero side, with the mechanism made explicit.
+The arithmetic term of the hermitian identity
+(Paragraph~\ref{par:weil-positivity-elsewhere}) is sensitive to exact
+multiplicative relations in the alphabet, not to primality: among \(200\)
+random alphabets of the same logarithmic density the primes have the
+smallest arithmetic term (rank \(1/201\)), because the sampling points
+\(\log p-\log q=\log n\) are never exact for a prime alphabet; among
+\(200\) antichains of semiprimes with the same density, which have no exact
+relations either, they rank \(120/201\)
+(EXP-WEIL-02/03; \(N_p=100\), \(\sigma=0.02\)); that second rank moves to
+\(1/201\) under a width-matched antichain cloud (EXP-ANTICHAIN-SD-01) and is
+likewise not interpreted.
+The antichain nulls are \(200\) alphabets of \(100\) distinct semiprimes
+\(m\le541\) drawn without replacement with probability \(\propto1/\ln m\)
+(EXP-WEIL-03); the width-matched variant picks, for each prime \(p_i\) in
+random order, one of the three unused semiprimes nearest in \(\ln\) to
+\(\mu+1.2(\ln p_i-\mu)\), with \(\mu\) the mean of \(\ln p\) over the
+alphabet and semiprimes up to \(2000\) (EXP-ANTICHAIN-SD-01).
+The ranks and counts quoted in this paragraph are tabulated in
+Appendix~\ref{app:tables-alphabet-control}.
+Antichain nulls (\(\Omega=2\) semiprimes) cannot reproduce the log-density
+profile of the first primes: their support starts at \(4\), and matching the
+mean leaves the width short while matching the width by stretching dilutes
+the local density by the stretch factor; the near-coincidence observables
+(\(R_\delta\), the address occupancy, the near-product count, the Weil
+\(P\)-term) read that profile first, and the primes' rank against
+\(\Omega=2\) reverses between the two matchings (near-product count at
+\(\delta=0.1\): rank \(16/201\) versus \(201/201\)). Ranks against antichain
+nulls are therefore not reported as evidence; the alphabet-level statements
+of this paper are made against density-matched Cram\'er alphabets only,
+whose support includes \(2\) and \(3\).
+The Cram\'er draws above do not impose small-prime residue constraints.
+Later Cram\'er--Granville comparisons imposed a small-prime sieve.
+In a congruence model, pair densities at an even separation \(d\) have
+a singular-series factor proportional to
+\(\prod_{\ell\mid d,\,\ell>2}(\ell-1)/(\ell-2)\), with prime factors
+\(\ell\). These separate null models answer different questions about
+the source of any residual. See the main-text Section~\ref{sec:limitations}
+and the \href{Historical_companion.pdf}{historical companion}.
+
+\section{Log-addresses and intermodulation, full record (moved from the core, Paragraph~\ref{par:C-address})}
+\label{sec:supp-log-addresses-full}
+\paragraph{Log-addresses and intermodulation (full record).}
+\label{par:C-address-full}
+Linear prime forcing occupies the alphabet
+\(A_1=\{\ln p:p\le P\}\).
+A quadratic interaction maps \(A_1\) onto the composite
+log-addresses
+\(A_2=\{\ln(pq),\ln(p/q),\ln(p^2)\}\).
+The index \(R_\delta\) scores the sum branch against individual modes
+with triad amplitudes \(a_p=w_p/(\sqrt p+1)\). The experimental budget
+is \(S_1=\sum_p |w_p|/\sqrt p\). Counting equal products of two pairs
+is a separate operation.
+A companion note on placement / intermodulation (Paper~C), if opened
+beyond an appendix of this index, must distinguish three layers:
+(i)~addressing (\(A_1\));
+(ii)~composition (\(A_2\), scored by \(R_\delta\));
+(iii)~decoding (inversion of the mixed spectrum),
+which is not part of Paper~A and requires a separately
+pre-registered estimator and a gap-shuffle control on the
+same alphabet
+(\texttt{STANDARD\_BRACO2\_LOG\_ADDRESSING.md}).
+A gap-versus-shuffle win at layer~(ii) is not a decoding
+theorem at layer~(iii).
+A communications transfer (OFDM on a \emph{linear} Hertz grid under
+an \(\ell^2\) power budget---not \(\{\ln p\}\) inside NR/6G) is a
+separate study arm
+(\texttt{STANDARD\_BRACO\_B\_\allowbreak{}RF\_COMMUNICATIONS.md},
+\texttt{STUDY\_ARMS\_\allowbreak{}INDEX.md}); it is not an implementation of this
+Dirichlet controller in the 3GPP standard.
+S3-01 and the dose runner use \(C_{2\to1}\) as the number of pairs
+whose product is present as a mode. At the canonical tolerance,
+injecting forty such matches at fixed density changed \(R_\delta\) by
+\(+12\%\) at \(N_p=100\) and \(-1\%\) at \(N_p=1000\).
+The dose met its separation criterion on the tested grid below \(\delta_C\) (\(0.077,\,0.039,\,0.017,\,0.0057\)
+at \(N_p=100,200,500,1000\); paired dose--response, \(100\) pairs per cell;
+replicated with an independent seed at \(N_p=200\) and \(1000\): \(0.043\)
+and \(0.0053\)). Packing of the sampled log frequencies near the product
+addresses motivates the estimate
+\(\delta_C\approx7\,\mathrm{med}_{p_ip_j\le p_{N_p}}
+\lvert\ln(p_ip_j)-\ln p_{k^*}\rvert\), with
+\(\ln p_{N_p}/p_{N_p}\) as an approximate scale (effective exponent
+\(-1.1\) over the sampled sizes). In these runs an exact product-to-mode
+match carried four to eight times the weight of a nonmatching composite
+of the same size. These doses manipulate \(C_{2\to1}\).
+SIDON-RELAX-01 separately counts coincidences between two pairs.
+The four crossover estimates refer to the dose series
+EXP-SIDON-C0-DOSE-02 (10 September 2026).
+A line-by-line export of the \(A_2\) address book at the design anchor
+(\(N_p=100\), \(k=-0.5\), \(\delta=0.1\)) reconstructs the locked
+\(0.2246/0.3908\) and shows the same \(181\) resonant pairs under gap and
+uniform weights; it is given in
+Section~\ref{app:A2-catalog} of this Supplement.
+Multiplying all amplitudes by a common positive factor leaves the index unchanged.
+The canonical index uses \(a_n=w_n/(\sqrt{p_n}+1)\) and gives
+\(0.22461/0.39082\) (gap/uniform). Replacing the amplitudes by
+\(w_n/\sqrt{p_n}\) gives \(0.21977/0.33752\) on the same 181 pairs.
+The corresponding means for the raw-gap shuffle are \(0.121\) and \(0.145\).
+The separate budget \(S_1=\sum |w_n|/\sqrt{p_n}\) uses the bare square root.
+
+\section{Supplementary probe-energy benchmarks}
+\label{app:supp-probe-benchmarks}
+\subsection{Critical-line diagnostics of the arithmetic energy landscape}
+\label{sec:critical-line-diag}
+
+To assess the effect of prime-gap modulation on the energy landscape
+\[
+E(\sigma,t) = \bigl|T(\sigma+it)\bigr|^2,
+\]
+we evaluate all quantities in a window surrounding the critical line
+($\sigma\in[0.30,0.80]$) and exactly at $\sigma=1/2$. Global argmin
+search over a wide $\sigma$-interval is deliberately avoided, because
+the amplitude decay $p^{-\sigma}$ drives the unconstrained minimum
+toward large $\operatorname{Re}(s)$.
+
+\paragraph{Protocol.}
+Unless otherwise stated, the truncated sum uses the first
+$N_p=10\,000$ primes with \emph{unconstrained} weights
+(no positivity floor; cf.\ main-text section~\ref{sec:k-grid-validation}).
+For the benchmark in this section the unconstrained weights are
+used; at $k=-0.5$ they include $10.3\%$ negative (sign-flipped)
+weights, and the landscape statistics below should be read with that
+convention in mind.
+Probe heights $t$ are the imaginary parts of the first ten
+non-trivial zeros of $\zeta(s)$. Derivatives are obtained
+analytically from $T$ and $\partial_\sigma T$, $\partial_t T$.
+The windowed gradient magnitude is the mean of
+$|\nabla E|=\sqrt{(\partial_\sigma E)^2+(\partial_t E)^2}$
+over a uniform $\sigma$-grid in $[0.30,0.80]$ at each zero, then
+averaged over zeros. The windowed argmin $\sigma^*$ is the
+minimiser of $E(\cdot,t)$ on that same grid.
+
+\paragraph{Weight schemes.}
+\begin{itemize}
+  \item \textbf{Gap:} $w_p=1+k(g_p/\log p)$ with $k=-0.5$.
+  \item \textbf{Uniform:} $w_p=1$.
+  \item \textbf{Logarithmic:} $w_p\propto 1/\log p$, renormalised to
+        mean one (raw landscape comparison).
+  \item \textbf{Random-gap control:} same primes and same $k$, but the
+        multiset of true gaps is randomly permuted before forming
+        $w_p$ (permutes the raw gaps and recomputes the weight on each prime).
+\end{itemize}
+
+Table~\ref{tab:critical-line} summarises the resulting diagnostics
+under this protocol. The published baseline uses $N_p=10\,000$;
+checks at $N_p=10^5$ preserve the same qualitative ordering
+(main-text section~\ref{sec:RE-finite-size}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Critical-line metrics of the energy landscape
+           $E(\sigma,t)=|T(\sigma+it)|^2$ for the first
+           $N_p=10\,000$ primes and the first ten non-trivial zeros
+           (unconstrained weights, window $[0.30,0.80]$).
+           The first and second \(\sigma\) derivatives are evaluated at
+           \(1/2\). The table reports the population SD of the second derivative
+           across the ten probes; the gradient column averages the two-coordinate
+           norm over the entire \(\sigma\) grid and the same probes.
+           $\langle\sigma^*\rangle$ is the mean windowed argmin.
+           Logarithmic weights are $1/\log p$ renormalised to mean one.
+           The random-gap row is a \emph{reference} shuffle (seed $137$);
+           three of the four seed-level M2 means exceeded the ordered
+           mean \(E(1/2)\). This concerns a linear energy measurement and does
+           not automatically extend to the canonical density$+$log
+           $R_\delta^{S1}$ audit of main-text section~\ref{sec:nonlin-S1-audit}.}
+  \label{tab:critical-line}
+  \resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+    \hline
+    Scheme & $\langle E(1/2)\rangle$ & $\langle\partial_\sigma E\rangle$
+           & $\langle\partial_{\sigma\sigma}E\rangle$ & $\operatorname{mean}|\nabla E|$
+           & $\langle\sigma^*\rangle$ \\
+    \hline
+    Gap ($k=-0.5$) & $3.34\pm1.64$ & $-38.3$ & $544\pm358$ & $141.5$ & $0.800$ \\
+    Uniform        & $9.11\pm4.57$ & $-88.9$ & $1249\pm1066$ & $382.0$ & $0.800$ \\
+    Logarithmic (mean $1$) & $266\pm126$ & $-895$ & $5375\pm3547$ & $1439$ & $0.800$ \\
+    Random-gap (ref.\ seed) & $37.1\pm18.6$ & $-50.1$ & $-26\pm688$ & $177.1$ & $0.653$ \\
+    \hline
+  \end{tabular}}
+\end{table}
+
+Two robust distinctions emerge between gap and uniform weights.
+First, the gap-modulated landscape attains a substantially lower
+amplitude on the critical line: under the present protocol,
+$\langle E(1/2)\rangle_{\mathrm{uniform}}/\langle E(1/2)\rangle_{\mathrm{gap}}
+\approx 2.73$.
+(Shorter truncations, e.g.\ $N_p\sim 50$, can produce energy ratios
+near four; at $N_p=10^5$ the ratio is $\approx 3.09$. The qualitative
+ordering Gap${}<{}$Uniform is stable, while the precise ratio is
+truncation-dependent; see main-text section~\ref{sec:RE-finite-size}.)
+Second, the mean gradient magnitude inside the critical window is
+reduced by a factor
+$\operatorname{mean}|\nabla E|_{\mathrm{uniform}}/
+\operatorname{mean}|\nabla E|_{\mathrm{gap}}\approx 2.70$,
+indicating a smoother local geometry.
+Increasing the number of zero probes from ten to 100 in this signed,
+unfloored run changes the energy ratio from 2.73040 to 2.94726 (7.94\%);
+the mean grid minimum remains at the right edge.
+
+The raw \(1/\ln p\) profile had mean energy 2.53602, below the natural
+gap value 3.33524. Rescaling that logarithmic profile to arithmetic mean
+weight one gave 265.97089. This direction changes with the amplitude
+convention. In the four-seed M2 stress test, raw-gap reassignment raised
+mean \(E(1/2)\) over the ten ordinates in three of four draws; seed 999
+gave a shuffle-to-natural ratio of 0.73396. The values are measured
+at \(\sigma=1/2\). At 150 primes, a positive floor and 20 ordinates,
+none of 1,000 rebuilt-gap assignments reached the ordered energy
+(Section~\ref{sec:perm-controls-E}). The designs also differ in truncation
+and probe set, so this comparison alone cannot assign the change to
+flooring. \href{review/supp/records/02h_critical_line_stress.txt}{Stress-test rows}.
+
+Zeta ordinates \(\gamma_n\) are natural \emph{probe heights} for the truncated
+landscape \(E(s)\).  They are \emph{not}, under gap-weighted truncations,
+automatic cancellation nodes of \(\lvert T(1/2+i\gamma)\rvert\)
+(main-text section~\ref{sec:not-a-zero-detector}).
+
+At the same time, the data do not support the stronger claim that
+gap modulation creates a local minimum exactly at $\sigma=1/2$.
+The first derivative $\partial_\sigma E$ remains negative on average,
+and the windowed argmin $\langle\sigma^*\rangle$ saturates at the
+right edge in the stated ten-probe benchmark for the two primary arms
+(\(\langle\sigma^*\rangle=0.800\) on \([0.30,0.80]\)). Sensitivity runs
+also placed the gap and uniform mean minima at the right edges of
+\([0.40,0.70]\) and \([0.20,0.90]\), namely 0.70 and 0.90. The displayed second
+derivatives vary across probes. The reported standard deviation describes
+those values, without assigning it a physical origin or quantifying
+discretisation error.
+The ratio in Table~\ref{tab:critical-line} belongs to the ten-probe
+unfloored run. See main-text Section~\ref{sec:RE-finite-size} for the
+distinct finite-size scans.
+
+The critical-line analysis quantifies how ordered gap weights
+reshape the \emph{linear} interference landscape of the truncated
+Dirichlet polynomial.  It does not, by itself, address near-resonant
+three-mode products or the role of total amplitude in nonlinear
+diagnostics.  The main text compares the same weight
+families to a strict $S1$-equalised setting and evaluates the
+triad leakage index~$R_\delta$, which serves as a nonlinear
+complement to the energy ratio~$R_E^{\mathrm{raw}}$.
+
+\subsection{Amplitude normalisation on the critical strip}
+\label{sec:amp-norm}
+The raw energy landscape
+\[
+  E(\sigma,t)=\lvert T(\sigma+it)\rvert^2,
+  \qquad
+  T(s)=\sum_{p\le P} w_p\,p^{-s},
+\]
+decreases strongly in the measured window. The elementary factors
+\(p^{-\sigma}\) decay with \(\sigma\); cross terms can make the squared
+modulus nonmonotone for individual phases or other windows.
+
+We adopt two canonical normalisations:
+\begin{align}
+  E_{A1}(\sigma,t)
+  &=
+  \Biggl\lvert
+    \frac{T(\sigma+it)}{\sum_{p\le P}p^{-\sigma}}
+  \Biggr\rvert^2,
+  \label{eq:A1}
+  \\
+  E_{A2}(\sigma,t)
+  &=
+  \frac{\lvert T(\sigma+it)\rvert^2}{\lVert a(\sigma)\rVert_2^2},
+  \qquad
+  a_p(\sigma)=w_p\,p^{-\sigma}.
+  \label{eq:A2}
+\end{align}
+In the recorded comparison the normalized profiles have a smaller
+mean slope around \(1/2\) than the raw profile; the sign can depend on
+the profile. Their minima on the sampled grid vary by probe.
+Figure~\ref{fig:E-maps-norm} shows the four profiles used in this check.
+(Diagnostic pipeline: \texttt{scripts/run\_paper\_diag\_pipeline.py},
+\texttt{paper\_diag\_out/}.)
+
+\paragraph{Reflection and amplitude normalisation.}
+\label{sec:reflection-vs-A12}
+Normalisations \(A1\) and \(A2\) compensate the \(p^{-\sigma}\) variation;
+their measured grid minima span several values of \(\sigma\). Reflection in
+Eq.~\eqref{eq:S-sym} imposes stationarity at \(1/2\) for each \(t\).
+Figure~\ref{fig:E-maps-norm} compares all four profiles.
+
+\paragraph{Design anchor and permutation controls.}
+\label{sec:design-anchor-diag}
+\label{sec:perm-controls-E}
+At the design anchor (\(N_p=150\), \(N_z=20\), floor \(0.05\); saturation
+ \(8\%\le20\%\)), the raw-energy grid minimum was at the right edge
+for all 20 probes. Under \(A1\) and \(A2\) the minima varied by probe;
+the reflected profile attained its grid minimum at \(1/2\) on all 20.
+No parameter choice in the tested valid region produced
+cancellation nodes at the zero ordinates \(\gamma_n\). A shuffle ensemble
+(\(N_{\mathrm{boot}}=1000\), gaps permuted, weights rebuilt at the same \(k\)
+and floor) gave zero exceedances in 1,000 draws for
+\(\langle E_{\mathrm{raw}}(1/2,\gamma)\rangle\) relative to the ordered
+value. The gap, uniform and mean rebuilt-gap energies were 1.03608,
+4.34539 and 0.34081, respectively. This is an empirical tail count
+in the specified finite experiment. The ordered pairing is therefore
+unusual for the mean raw energy at these 20 probes in this draw ensemble.
+The separate unfloored ten-probe comparison above measured the same
+coordinate at a different truncation and produced three of four draws
+above the ordered energy. Source:
+\texttt{scripts/paper\_diag\_out/}
+(\texttt{table\_design\_anchor.csv}, \texttt{ksweep\_mid\_over\_z.csv},
+\texttt{bootstrap\_gap\_shuf\_uni.csv}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig_heatmaps_raw_A1_A2_S.png}
+\caption{Energy maps \(E(\sigma,t=\gamma_n)\) for the design weights \(k=-0.5\),
+floor \(0.05\).
+Left to right: raw \(\lvert T\rvert^2\), amplitude normalisation \(A1\),
+modal normalisation \(A2\), and reflection-symmetrised \(\lvert S\rvert^2\).
+The cyan line marks \(\sigma=1/2\).
+Across the 20 probes, the raw grid minimum is at the right edge and
+the grid minimum of the reflected profile is at \(1/2\).}
+\label{fig:E-maps-norm}
+\end{figure}
+
+\paragraph{Matched-budget dynamical benchmarks.}
+Table~\ref{tab:s1-decoupling-dyn} in Section~\ref{app:supp-dynamic-benchmarks}
+of the dynamical companion retains the five-seed comparison at 40 prime
+modes and 20 zero probes, including the exponential-weight control.
+Its trajectory observables and local triad estimator have their own
+definitions and numerical scales.
+\section{Finished-weight permutations and the conditional sieve control}
+\label{sec:supp-perm-mean}
+The bound in main-text equation~\eqref{eq:permutation-jensen} concerns
+the first \(n=100\) and \(1{,}000\) primes. For each prefix set
+\(g_2=1,\ w_i=\max(0.05,1-0.5g_{p_i}/\ln p_i)\), and
+\(c_i=(\sqrt{p_i}+1)^{-1}\). The permutation acts on the labelled
+positions of this already floored list; equal values may occupy
+different positions. For every unordered pair \(i\le j\), including
+squares, choose the index \(h\) nearest to \(\ln(p_i p_j)\) in log
+frequency (the smaller index in a tie). Retain \(d_{ij}=
+|\ln(p_i p_j)-\ln p_h|\leq 0.1\). Let
+\(b_{ij}=\exp[-(d_{ij}/0.1)^2]c_ic_jc_h\) and write \(v_i=w_{\pi(i)}\). Then
+\[
+ U_\pi=\sum_{(i,j)} b_{ij}v_iv_jv_h,\qquad
+ E_\pi=\sum_i c_i^2v_i^2,\qquad R_\pi=U_\pi/E_\pi^{3/2}.
+\]
+
+\paragraph{Proof and finite evaluation.}
+All assignments have positive \(E_\pi\) and \(U_\pi\).
+Tilt their uniform distribution by \(U_\pi/\mathbb E_\pi U_\pi\)
+and denote expectation in this distribution by \(\mathbb E_*\).
+Since \(x^{-3/2}\) is convex on \(x>0\),
+\[
+ \frac{\mathbb E_\pi R_\pi}{\mathbb E_\pi U_\pi}
+ = \mathbb E_*[E_\pi^{-3/2}]
+ \ \ge\ (\mathbb E_* E_\pi)^{-3/2},\qquad
+ \mathbb E_* E_\pi=\frac{\mathbb E_\pi[U_\pi E_\pi]}{\mathbb E_\pi U_\pi}.
+\]
+This proves the bound. Both moments on its right can be evaluated by
+sampling labelled positions without replacement. For powers
+\(\alpha_1,\ldots,\alpha_q\), let \(m_{\alpha_1\ldots\alpha_q}\)
+be the mean of \(\prod_{s=1}^q w_{t_s}^{\alpha_s}\) over all
+\(n(n-1)\cdots(n-q+1)\) ordered distinct index tuples. Set \(d_i=c_i^2\)
+and \(D=\sum_i d_i\). Since \(h\) differs from each input index at
+this tolerance, a pair with \(i<j\) contributes \(b_{ij}m_{111}\)
+to \(\mathbb E_\pi U_\pi\) and
+\[
+ b_{ij}\{(d_i+d_j+d_h)m_{311}+(D-d_i-d_j-d_h)m_{2111}\}
+\]
+to \(\mathbb E_\pi[U_\pi E_\pi]\).
+For a square \(i=j\), the corresponding contributions are
+\(b_{ii}m_{21}\) and
+\(b_{ii}\{d_i m_{41}+d_h m_{32}+(D-d_i-d_h)m_{221}\}\).
+These formulas follow by distinguishing the indices at which the squared
+weight from the energy coincides with an index in the cubic numerator.
+
+The sorted integer products determine the nearest mode by comparison
+with the geometric mean of the neighbouring primes. Interval
+arithmetic at 192 bits verifies the accepted pairs and bounds the
+moments, the natural score and their difference. At \(n=100\), 181 pairs
+are retained, including 7 squares; at \(n=1{,}000\), 2,320 pairs are
+retained, including 22 squares. Lower bounds below are rounded downward.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rccr}
+\toprule
+\(n\) & natural (rounded) & Jensen lower bound &
+  mean minus natural (lower bound)\\
+\midrule
+100 & 0.22461092 & 0.26069088 & 0.03607996\\
+1,000 & 0.28910992 & 0.35111393 & 0.06200401\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 1,000 sampled permutations in each prefix, 63 and 30 respectively
+scored at or below the natural assignment. The bound describes the
+population mean over all labelled assignments. In the sampled contrasts
+the excesses \(0.050073\) and \(0.072286\) account for \(30.13\%\) and \(31.70\%\) of
+the uniform-minus-natural score in the respective prefixes.
+
+\paragraph{Cofactor and neighbour within the same group.}
+For each weight assignment and each nonempty group \(G\) defined by
+the smaller input index \(i\) and the flag \(i=j\), set
+\(B_G=\sum_G b_{ij}\) and let \(\langle\cdot\rangle_G\) be the mean
+with probabilities \(b_{ij}/B_G\). Independently combining the
+cofactor and neighbour marginals within groups gives
+\[
+ H_\pi=E_\pi^{-3/2}\sum_G B_G\langle v_iv_j\rangle_G\langle v_h\rangle_G .
+\]
+Thus \(R_\pi-H_\pi\) is a sum of within-group covariances with the same
+energy normalisation as the original score. Denote by \(K_{\rm nat}\)
+this difference in the natural assignment. Subtracting \(K_{\rm nat}\)
+from the sampled mean of \(R_\pi-H_\pi\) gives the pairing contribution.
+It was \(0.014452\) of \(0.050073\) at \(n=100\) and \(0.009876\) of
+\(0.072286\) at \(n=1{,}000\) (\(28.86\%\) and \(13.66\%\)).
+These percentages use the sampled permutation-minus-natural difference.
+
+\paragraph{Comparison on 100 nearby sieved alphabets.}
+Each control retained the first 21 primes. The remaining 79 elements
+were sampled without replacement from the first 96 integers starting
+at 79 that are coprime to \(2\cdot3\cdot5\cdot7\cdot11\). The resulting
+100-element alphabets shared 83--90 elements with the prime set. We
+used each alphabet's own preceding gaps, the same 1,000 permutations
+of positions, and omitted exact product-to-mode matches throughout.
+This excluded 10--16 triples per control and zero on the primes.
+The pairing contribution was positive in all 100 controls. Its median
+was \(0.011863\) and its 5th--95th percentiles were
+\(0.006612\)--\(0.017039\). For the primes it was \(0.014452\):
+81 controls fell below and 19 above, with no ties. The upper-tail
+fraction with the one-count correction was \(20/101\). This exceeded
+the prespecified \(0.05\) threshold for extending the sieve comparison
+to 1,000 modes. The finite Jensen certificate at that larger prefix
+uses its own weights and requires no sieve comparison. The panel
+shows that the pairing contribution also occurs in these overlapping,
+sieved alphabets; its behaviour on more distant alphabets remains open.
+\section{Two finite certificates for the slope of the triad score}
+\label{sec:supp-finite-proof}
+For the first \(n=100\) or \(1{,}000\) primes write \(x_i=g_i/\ln p_i\)
+with first gap 1, and \(w_i(k)=\max(1/20,1+kx_i)\).
+Use the addresses and factors \(b_{ij}\) in Section~\ref{sec:supp-perm-mean},
+with \(\delta=1/10\) exactly. Take \(U=\sum b_{ij}w_iw_jw_h\),
+\(E=\sum_i c_i^2w_i^2\), \(c_i=1/(\sqrt{p_i}+1)\).
+The following two certificates concern \(R_\delta=U/E^{3/2}\).
+
+\textbf{Proposition.} For $n=100$ and $n=1{,}000$, with
+the definitions above, $R_\delta(k)$ increases strictly
+on $[-1/2,0]$. In particular $R_\delta(k)<R_\delta(0)$ for every
+$-1/2\le k<0$ on these prefixes. The result is a finite,
+computer-assisted inequality for two nested sets.
+
+\textbf{Target selection.} Integer arithmetic suffices to find the nearest
+mode. If $p_s<z=p_i p_j<p_{s+1}$, compare $z^2$ with $p_s p_{s+1}$.
+Above the largest prime the nearest mode is $p_n$; at $z\ge 2p_n$
+the distance is at least $\ln 2>\delta$. Outward-rounded interval
+arithmetic separates each remaining distance from the cutoff. The two
+prefixes have no ties or equality at that cutoff.
+
+\textbf{Derivative and dyadic proof.}
+Between floor crossings, $w_i$ has slope $s_i=0$ or $x_i$.
+Thus $R_\delta'=D/(2E^{5/2})$, where $D=2U'E-3UE'$.
+The nonnegative $w_i$ and their one-sided slopes are nondecreasing.
+The same holds for $U,E,U',E'$ on differentiable points by the product
+rule and $b_{ij}>0$. On an interval $[\ell,r]$ a sufficient bound is
+\[
+ D(k)\ \ge\ 2\,\underline{U'}(\ell)\,E(\ell)
+                   -3\,U(r)\,\overline{E'}(r).
+\]
+Use the smaller one-sided slope for a lower bound and the larger for
+an upper bound if the endpoint may be on a floor knot. Bisect whenever
+this lower bound fails to be strictly positive. The 160-bit Arb certificate
+covers the full interval in 29 and 23 leaves at maximum depths 6 and 5.
+
+\textbf{Independent polynomial proof.}
+Sort all floor knots $(C-1)/x_i$ inside the interval and certify their
+order. On each resulting cell $[a,b]$, $U$ has degree at most three
+and $E$ at most two. The degree-four terms of $2U'E-3UE'$ cancel.
+Set $h=b-a$; the cubic Bernstein coefficients of $D(a+th)$ are
+\[
+ D(a),\quad D(a)+hD'(a)/3,\quad
+ D(b)-hD'(b)/3,\quad D(b),
+ \quad D'=2U''E-U'E'-3UE'' .
+\]
+The endpoint derivatives use the affine branches from inside that cell.
+The four Bernstein basis functions are nonnegative and sum to one on
+$0\le t\le1$. The table gives lower bounds verified for every
+coefficient. Continuity joins the strictly increasing pieces across the knots.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Floor cells & Positive coefficients & $D$ exceeds & $R'_\delta$ exceeds\\
+\midrule
+100 & 11 & 44 & 0.047029370 & 0.015634\\
+1,000 & 114 & 456 & 0.141072760 & 0.025098\\\bottomrule
+\end{tabular}
+\end{center}
+For the derivative column use $E(k)\le E(0)$. These derivative bounds
+apply inside the cells and to their one-sided limits. No differentiability
+assumption at a floor knot is needed.
+
+\paragraph{Reproduction.}
+The \href{repro/monotonicity/CERTIFICATE.json}{dyadic certificate} and
+\href{repro/monotonicity/BERNSTEIN.json}{Bernstein certificate} include
+the finite ranges, rounding precision and bounds. Section~3 of the
+\href{Mathematical_supplement.pdf}{standalone mathematical supplement}
+gives the population bound under permutations, its exact moments and its
+checks, and Section~4 distinguishes the two randomisations. Files and
+run instructions for these comparisons are linked in its final section.
+
+\subsection{A wider interval and an intermediate prefix}\label{sec:supp-expanded}
+Use exactly the foregoing definitions. The dyadic proof now starts
+separately on \([-11/20,-1/2]\) and \([-1/2,0]\) with 160-bit ball
+arithmetic. The independent 192-bit calculation splits the full interval
+at floor crossings. The following counts concern the extended interval,
+including both endpoints.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+\(n\)&Pairs retained&Dyadic leaves&Cells&Coefficients&\(D>\)&\(R'_\delta>\)\\\midrule
+100&181&31&15&60&0.030867978&0.0102616\\
+500&1,081&26&70&280&0.074746902&0.0154922\\
+1,000&2,320&25&144&576&0.098025784&0.0174397\\\bottomrule
+\end{tabular}
+\end{center}
+All retained pairs use \(i\le j\). The last two columns are conservative
+lower bounds from the Bernstein calculation, with derivatives taken on
+each branch. Each calculation gives a strictly positive sign throughout
+every piece. Continuity therefore proves strict increase on
+\([-11/20,0]\) for each prefix. At \(-11/20\), a mode is at the floor
+precisely when \(11g_i\ge19\ln p_i\). The inclusive counts are 14, 69
+and 143. They can only decrease with increasing \(k\).
+The \href{checks/k/check.py}{combined verifier} checks coverage, signs,
+pair counts and endpoint scores. The grid beyond the proof interval is
+a separate numerical comparison.
+
+\paragraph{A direct check of the printed bounds.}
+A \href{checks/independent/README.md}{separate implementation}
+uses the same Arb library at 224 bits. It sets \(t=-k\), orders floor
+crossings by integer powers and updates the products incident to the
+crossing mode. With dots for \(t\)-derivatives, \(D=3U\dot E-2\dot U E\).
+On a subinterval put \(t=m+hu\), where \(m\) is the midpoint,
+\(h\) the half-width and \(|u|\leq1\). Writing \(D(m+hu)=\sum_{j=0}^4 b_j u^j\)
+gives \(D\ge b_0-\sum_{j=1}^4|b_j|\), retaining the enclosure of the
+cancelling quartic term. Since \(0<E(t)\le E(0)\), division of the
+positive lower bound by \(2E(0)^{5/2}\) bounds the slope in \(k\)
+from below. The \href{checks/independent/check.py}{check} verifies both
+printed bounds on 21, 75 and 149 subintervals covering all 229 cells.
+It also checks the two earlier prefixes on \([-1/2,0]\).
+
+\subsection{How the floor changes the two order controls}\label{sec:supp-order}
+For a permutation \(\pi\) mapping each destination to its source, define
+\[
+ u_i^W=1-\frac{g_{\pi(i)}}{2\ln p_{\pi(i)}},\qquad
+ u_i^G=1-\frac{g_{\pi(i)}}{2\ln p_i}.
+\]
+Thus \(W\) permutes finished weights, while \(G\) uses the logarithm at
+the receiving mode. For each rule take \(w=u\), \(w=\max(0,u)\) or
+\(w=\max(0.05,u)\), respectively. In the signed case \(U\) uses
+absolute products and \(E\) uses squares. Keep the same addresses,
+amplitude denominators and log tolerance \(0.1\).
+The retrospective calculation uses the archived floating-point convention
+with machine epsilon in the energy and tolerance.
+
+\paragraph{Changing the floor on fixed draws.}
+Each arm used its own 1,000 permutations per prefix, held fixed across
+floor policies. Let \(D_f=\overline R_W-\overline R_G\) for policy \(f\).
+The last two columns report \(100(1-D_{0.05}/D_f)\) with the indicated baseline.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+\(n\)&Signed&Zero floor&Floor 0.05&From signed&From zero\\\midrule
+100&0.200911&0.195461&0.156627&22.04\%&19.87\%\\
+1,000&0.305014&0.264328&0.219454&28.05\%&16.98\%\\\bottomrule
+\end{tabular}
+\end{center}
+The Monte Carlo standard errors for the absolute changes from signed
+weights are \(0.002495\) and \(0.002562\). The contrast compares two
+randomisations. The 200-mode regression in the main text uses the
+natural order as its reference.
+
+\paragraph{Holding the permutation fixed across arms.}
+For the signed comparison, apply both rules to each of the 2,000 archived
+orders per prefix. At the original amplitude scale, let \(Z=E^{-3/2}\).
+Averaging the two possible orders of replacing the factors gives
+\[
+ R_W-R_G=\tfrac12(U_W-U_G)(Z_W+Z_G)
+         +\tfrac12(Z_W-Z_G)(U_W+U_G).
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+\(n\)&Numerator term&Normalisation term&Mean difference&MC s.e.\\\midrule
+100&\(-0.509383\)&0.707975&0.198592&0.001727\\
+1,000&\(-1.048881\)&1.355504&0.306623&0.001623\\\bottomrule
+\end{tabular}
+\end{center}
+The positive normalisation contribution exceeds the negative numerator
+contribution at both sizes. The two terms depend on the amplitude convention,
+even though the full ratio is invariant to a common positive rescaling.
+Applying both assignments to the same orders changes the sample estimator.
+The \href{checks/order/check.py}{order verifier} can replay all four
+archived streams and check their hashes.
+
+\subsection{A second parameter on a two-gap class}\label{sec:supp-class}
+Fix 1,000 primes and let \(x_i=g_i/\ln p_i\).
+For the 344 ranks \(i\ge3\) with \(x_{i-1}<1\) and \(x_i<1\), replace
+\(k\) by \(k+b\), with \(b\in\{-1/8,0,1/8\}\). Both coefficients
+must lie in \([-1,0]\). Use the step \(0.005\) in \(k\), floor \(0.05\),
+and at most 200 floored weights. Divide the numerator into three parts by
+the rank of the nearest output. Each contribution uses the energy of
+all 1,000 modes. Fit on ranks 1--333 only. The fitted global and
+class rules both select \(k=-0.635\) with 199 weights at the floor.
+The class rule selects \(b=1/8\). A third reference matches the class
+rule's mean raw weight with a single \(k\approx-0.610244\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Output ranks&Pairs&Fitted global&Class rule&Mean matched\\\midrule
+1--333&637&0.125664&0.121201&0.140213\\
+334--666&719&0.037205&0.037698&0.039442\\
+667--1,000&964&0.022413&0.022479&0.024321\\\bottomrule
+\end{tabular}
+\end{center}
+On the two evaluation ranges the class rule reduces the score by
+\(4.42\%\) and \(7.58\%\) against the mean-matched reference, yet
+increases it by \(1.33\%\) and \(0.29\%\) against the fitted global
+rule. Including the fitting range gives a \(2.11\%\) decrease in the
+total relative to the latter. The output sets are disjoint and can share
+input modes. One denominator applies to all three terms within a rule.
+At the uniform \(S_1\) budget it falls from \(1.969983\) to \(1.889316\)
+when the class rule replaces the fitted global rule, a \(4.095\%\) drop.
+The two evaluation numerators fall by only \(2.823\%\) and \(3.814\%\).
+At native scale the denominator instead rises by \(11.48\%\). Scaling
+all amplitudes within a rule multiplies both numerator and denominator
+by the same cubic factor, leaving each score unchanged. The
+\href{checks/curve/check.py}{reconstruction} checks the grid choices
+and the three contributions. We retain the global rule.
+
+\paragraph{What a matched spread leaves open.}
+\label{par:supp-cv}
+On the first 100 primes write \(x_i=g_i/\log p_i\) and
+\(z_i=(g_i-\min g)/(\max g-\min g)\). The floored affine weights
+\(\max(0.05,1-x_i/2)\) have population coefficient of variation
+\(0.511716\) before division by \(1+\sqrt{p_i}\).
+Two exponential profiles, \(\exp(-3.499449z_i)\) and
+\(\exp(-1.092706x_i)\), match that dispersion to the displayed
+precision. In this order the three scores \(R_\delta^{S1}\) are
+\(0.224611\), \(0.212330\) and \(0.229079\).
+Thus matching the spread of the weights leaves room for changes in
+either direction. The \href{checks/curve/check.py}{numerical check}
+uses unrounded coefficients. This comparison concerns one catalogue.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

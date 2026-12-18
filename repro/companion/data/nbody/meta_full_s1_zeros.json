@@ -1,0 +1,37 @@
+{
+  "tag": "full_s1_zeros",
+  "protocol": "B_nbody_gap",
+  "pass_mode": "both",
+  "pass1": [
+    "gap_floor",
+    "uniform",
+    "shuffle"
+  ],
+  "pass2": [
+    "gap_floor",
+    "exp_gap_rms",
+    "uniform",
+    "shuffle"
+  ],
+  "use_psi": false,
+  "use_zeros": true,
+  "n_zeros": 20,
+  "norms": [
+    "S1"
+  ],
+  "spectral_metrics": [
+    "R_E",
+    "H_spec",
+    "R_delta"
+  ],
+  "dynamical_metrics": [
+    "KE_late",
+    "cluster_frac",
+    "escaped"
+  ],
+  "soft_gravity": true,
+  "n_seeds": 5,
+  "n_jobs": 70,
+  "seconds": 295.7792847999999,
+  "note": "Comparative default: zeros ON + S1; R_delta spectral vs KE_late dynamical."
+}

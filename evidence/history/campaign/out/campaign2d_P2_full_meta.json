@@ -1,0 +1,94 @@
+{
+  "experiment": "CAMPAIGN-2D-P2-full",
+  "claim_id": "CAMPAIGN-2D",
+  "status": "FULL_RUN",
+  "plant": "P2",
+  "n_seeds": 40,
+  "seed_base": 20260809,
+  "arms": [
+    "gap",
+    "uniform",
+    "shuffle-gaps",
+    "random-band"
+  ],
+  "n_steps_p2": 4000,
+  "workers": 4,
+  "summary": {
+    "gap": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 0.0255965567825214,
+      "M1_mean": 0.0255965567825214,
+      "M1_std": 0.0,
+      "M1_p5": 0.0255965567825214,
+      "M1_p95": 0.0255965567825214
+    },
+    "uniform": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 0.026207452304148865,
+      "M1_mean": 0.026207452304148865,
+      "M1_std": 1.9778890766513104e-18,
+      "M1_p5": 0.02620745230414886,
+      "M1_p95": 0.026207452304148865
+    },
+    "shuffle-gaps": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 0.023846147005990977,
+      "M1_mean": 0.02386088602695563,
+      "M1_std": 0.0007553972276061723,
+      "M1_p5": 0.022754743047492552,
+      "M1_p95": 0.025281054839787234
+    },
+    "random-band": {
+      "n_ok": 40,
+      "n_blow": 0,
+      "blow_frac": 0.0,
+      "M1_median": 0.029164367816421434,
+      "M1_mean": 0.02909212601077949,
+      "M1_std": 0.0017341386869798034,
+      "M1_p5": 0.026539990325860966,
+      "M1_p95": 0.03140652210134847
+    }
+  },
+  "H1": {
+    "gap_median": 0.0255965567825214,
+    "shuffle_median": 0.023846147005990977,
+    "shuffle_p5": 0.022754743047492552,
+    "gap_lt_shuf_p5": false,
+    "H1_pass": false,
+    "empirical_p_one_sided_shuf_le_gap_med": 0.975,
+    "delta_med_gap_minus_shuf": 0.0017504097765304247,
+    "cohen_d_gap_minus_shuf": 3.2494282910119257,
+    "n_gap": 40,
+    "n_shuf": 40,
+    "note": "H1 expects gap colder (lower M1). Positive delta = gap hotter."
+  },
+  "arm_separation": {
+    "medians": {
+      "gap": 0.0255965567825214,
+      "uniform": 0.026207452304148865,
+      "shuffle-gaps": 0.023846147005990977,
+      "random-band": 0.029164367816421434
+    },
+    "order_cold_to_hot": [
+      "shuffle-gaps",
+      "gap",
+      "uniform",
+      "random-band"
+    ],
+    "spread_abs": 0.005318220810430457,
+    "spread_rel_to_median": 0.2053208199208232,
+    "low_sensitivity": false
+  },
+  "elapsed_s": 6090.387467384338,
+  "csv": "campaign2d_P2_full.csv",
+  "protocol": "PREREGISTRATION_2D_GAP_FORCING.md",
+  "feeds_frozen_text": false,
+  "framing": "falsification of H1; not effect-hunting; Paper A independent",
+  "timestamp": "2026-08-13T17:59:37.909135+00:00"
+}

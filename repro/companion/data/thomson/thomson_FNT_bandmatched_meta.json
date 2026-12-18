@@ -1,0 +1,60 @@
+{
+  "script": "run_thomson_FNT_sweep_bandmatched.py",
+  "run_utc": "2026-08-09T00:12:22.611629+00:00",
+  "supersedes": "supplement/table_zeros_F_x_N_T160.* (legacy raw-gamma drive)",
+  "audit_ref": "ZERO_USAGE_AUDIT_2026-08-08.md",
+  "construction": {
+    "band": "gamma affinely mapped into {ln p} (lock Z1)",
+    "budget": "equal injected power sum a^2 (lock Z2)",
+    "control": "random band-matched, equal cardinality (lock Z3)"
+  },
+  "grid": {
+    "F": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "N": [
+      8,
+      16,
+      30
+    ],
+    "T": [
+      40.0,
+      160.0
+    ],
+    "n_seeds": 6,
+    "n_z": 8,
+    "seed0": 4200
+  },
+  "weights": {
+    "k": -0.5,
+    "floor_pct": 0.0,
+    "primes": [
+      2.0,
+      3.0,
+      5.0,
+      7.0,
+      11.0,
+      13.0,
+      17.0,
+      19.0,
+      23.0,
+      29.0
+    ]
+  },
+  "zeros": {
+    "path": "C:\\Users\\user\\Desktop\\Paper\\Drafting\\Paper_A_Arithmetic_Spectral\\data\\zeta_zeros_500.txt",
+    "sha256": "69cbcdf8f37f6818788c943501c7362df2b0af3373d2a13bb94a526d4a3d8a46",
+    "n_available": 500,
+    "range": [
+      14.134725141734695,
+      811.1843588465063
+    ],
+    "is_proxy": false
+  },
+  "numpy": "2.5.1"
+}
